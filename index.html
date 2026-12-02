@@ -154,7 +154,7 @@ body{font-family:Pretendard,"Noto Sans KR",Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){.fade-in{animation:none}.business-card,.home-partnership-links a{transition:none}}
 
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261126-8">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-2">
 <style id="s2h-public-redesign">
 /* Public website redesign — compact editorial layout */
 body main .s2h-page-heading{width:min(var(--site-max,1440px),calc(100% - var(--site-gutter,32px)*2));margin:0 auto;padding:42px 0 26px;border-bottom:1px solid #e3e8eb;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:none;min-height:0}
@@ -182,6 +182,39 @@ body main .product-v3 .catalog-name{line-height:1.45}
 body main .contact-form{border-radius:12px;box-shadow:none}
 @media(max-width:760px){body main .s2h-page-heading{padding:26px 0 20px;gap:16px}body main .s2h-page-heading p{font-size:14px}body main :is(.home-intro,.company-intro,.partnership-benefits,.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:32px!important}body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:28px 48px}body main :is(.business-card,.partner-feature,.service-card){padding:20px}}
 </style>
+<style id="s2h-home-phase2">
+body main .home-products{padding-block:38px 48px!important;background:#fff}
+body main .home-products-heading{margin-bottom:22px;align-items:end;gap:16px}
+body main .home-products-heading h1{font-size:clamp(28px,3vw,42px);font-weight:650;letter-spacing:-.045em;line-height:1.25;margin:0 0 8px}
+body main .home-products-heading p{color:#515b61;font-size:15px;line-height:1.6}
+body main .home-products-track{gap:18px}
+body main .home-product-card{flex:0 0 calc((100% - 54px)/4)}
+body main .home-product-image{aspect-ratio:3/4;border:0;border-radius:0;background:#f5f5f5}
+body main .home-product-image img{object-fit:cover;object-position:center}
+body main .home-product-category{font-size:12px;color:#626b70;margin-top:10px}
+body main .home-product-name{font-size:15px;line-height:1.45;margin-top:3px;font-weight:600}
+body main .home-products-actions button{border:1px solid #dce1e3;border-radius:4px}
+body main .home-products-bottom{border:0;margin-top:22px;padding-top:0}
+body main .home-products-bottom>a{border:1px solid #ced6da;padding:11px 20px;color:#171c20;border-radius:4px}
+body main .home-products-bottom>a:hover{color:var(--blue);border-color:var(--blue)}
+body main .home-partnership{background:#f5f7f8;color:var(--ink);border-block:1px solid #e6e9eb}
+body main .home-partnership-inner{padding-block:40px;gap:40px}
+body main .home-partnership-copy h2{font-size:clamp(25px,2.5vw,34px);margin:0 0 10px;color:var(--ink)}
+body main .home-partnership-copy p{color:#515b61;opacity:1;margin:0;font-size:15px}
+body main .home-partnership-links a{border:0;border-bottom:1px solid #d9dfe2;border-radius:0;background:none;padding:14px 0;color:var(--ink)}
+body main .home-partnership-links a:hover{background:none;padding-left:0;color:var(--blue)}
+body main .home-partnership-links a>span:first-child{color:#515b61;font-size:12px}
+body main .home-partnership-links strong{font-size:18px}
+body main .home-intro{padding-block:48px!important}
+body main .home-intro .section-title{font-size:clamp(26px,2.8vw,36px);margin:12px 0}
+body main .home-intro .statement{font-size:18px;line-height:1.6}
+body main .business{background:#fff;border-top:1px solid #e6e9eb}
+body main .business-grid{gap:24px;margin-top:22px}
+body main .business-card{border:0;border-top:1px solid #cfd7db;border-radius:0;padding:20px 0;gap:16px;min-height:0;box-shadow:none;transform:none}
+body main .business-card .num{font-size:12px}
+@media(max-width:900px){body main .home-product-card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:760px){body main .home-products{padding-block:24px 32px!important}body main .home-products-heading{align-items:start}body main .home-products-heading p{font-size:14px}body main .home-products-track{gap:12px}body main .home-product-card{flex-basis:calc((100% - 12px)/2)}body main .home-product-name{font-size:14px}body main .home-partnership-inner{padding-block:30px;gap:20px}body main .home-intro{padding-block:32px!important}body main .business-grid{gap:12px;grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
@@ -189,18 +222,18 @@ body main .contact-form{border-radius:12px;box-shadow:none}
 <header class="top"><div class="top-inner"><a href="index.html" aria-current="page" class="logo" aria-label="S2H 홈페이지"><img src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></a><nav class="desktop-nav" aria-label="주요 메뉴"><a href="company.html">COMPANY</a><a href="product.html">PRODUCT</a><a href="seller.html">SELLER</a><a href="brand.html">BRAND</a><a href="contact.html">CONTACT</a></nav></div></header>
 <main id="main-content" tabindex="-1">
 <div class="route active" data-route="home">
-<header class="s2h-page-heading"><div><h1>S2H CORPORATION</h1><p>브랜드와 셀러를 연결하는 인플루언서 커머스 파트너.</p></div><div class="s2h-page-actions"><a class="btn" href="product.html">제품 살펴보기</a><a class="btn" href="company.html">회사 소개</a></div></header>
-<section class="panel home-intro"><div class="wrap intro-layout"><div><div class="eyebrow">ABOUT S2H</div><h2 class="section-title">Beyond<br>Commerce.</h2><div class="statement">브랜드와 사람을 연결하고,<br><em>새로운 커머스의 가능성</em>을 만듭니다.</div></div><div><p class="desc">S2H CORPORATION은 인플루언서 커머스를 중심으로 브랜드와 소비자가 만나는 접점을 만들어 갑니다. 상품의 가치를 발견하고, 콘텐츠와 마케팅을 통해 더 많은 고객에게 전달합니다.</p><a class="btn" href="company.html">ABOUT COMPANY <span>›</span></a></div></div></section>
-<section class="panel business"><div class="wrap"><div class="business-head"><div><div class="eyebrow">OUR BUSINESS</div><h2 class="section-title">What We Do.</h2></div><p class="desc">커머스의 시작부터 고객과 만나는 순간까지.</p></div><div class="business-grid"><article class="business-card"><span class="num">COMMERCE</span><div><h3>Influencer Commerce</h3><p>인플루언서와 브랜드를 연결해 상품의 가치를 효과적으로 전달합니다.</p></div></article><article class="business-card"><span class="num">PRODUCT</span><div><h3>Product Curation</h3><p>식품, 뷰티, 생활용품 등 다양한 카테고리의 상품을 소개합니다.</p></div></article><article class="business-card"><span class="num">MARKETING</span><div><h3>Brand Marketing</h3><p>콘텐츠 기획부터 프로모션 디자인까지 브랜드에 맞는 커뮤니케이션을 추구합니다.</p></div></article></div></div></section>
 <section class="home-products" aria-labelledby="homeProductsTitle"><div class="wrap">
-<div class="home-products-heading"><div><h2 id="homeProductsTitle">S2H의 다양한 제품을 만나보세요.</h2><p>식품부터 뷰티, 라이프스타일까지. 새로운 공동구매 기회를 발견해 보세요.</p></div>
+<div class="home-products-heading"><div><h1 id="homeProductsTitle">제품 큐레이션</h1><p>브랜드와 셀러를 연결하는 S2H의 공동구매 상품을 만나보세요.</p></div>
 <div class="home-products-actions"><button type="button" id="homeProductsPause" aria-label="제품 자동 롤링 일시정지" aria-pressed="false">일시정지</button><button type="button" id="homeProductsPrev" aria-label="이전 상품 보기">←</button><button type="button" id="homeProductsNext" aria-label="다음 상품 보기">→</button></div></div>
 <div class="home-products-window" id="homeProductsWindow" tabindex="0" aria-label="제품 목록 가로 슬라이더"><div class="home-products-track" id="homeProductsTrack"></div></div>
-<div class="home-products-bottom"><a href="product.html">전체 제품 보기 <span aria-hidden="true">›</span></a></div>
+<div class="home-products-bottom"><a href="product.html">전체 제품 보기</a></div>
 </div></section>
 <section class="home-partnership" aria-labelledby="homePartnerTitle"><div class="wrap home-partnership-inner">
-<div class="home-partnership-copy"><h2 id="homePartnerTitle">함께 만드는 더 좋은 커머스.</h2><p>판매할 상품을 찾는 셀러와 새로운 판로를 찾는 브랜드.<br>서로에게 필요한 기회를 S2H가 연결합니다.</p></div>
-<div class="home-partnership-links"><a href="seller.html"><span>셀러 파트너십</span><strong>공동구매 상품 제안받기</strong><span aria-hidden="true">›</span></a><a href="brand.html"><span>브랜드 파트너십</span><strong>우리 제품 입점 제안하기</strong><span aria-hidden="true">›</span></a></div></div></section>
+<div class="home-partnership-copy"><h2 id="homePartnerTitle">S2H와 함께하세요.</h2><p>판매할 상품을 찾는 셀러와 새로운 판로를 찾는 브랜드.<br>서로에게 필요한 기회를 S2H가 연결합니다.</p></div>
+<div class="home-partnership-links"><a href="seller.html"><span>셀러 파트너십</span><strong>공동구매 상품 제안받기</strong></a><a href="brand.html"><span>브랜드 파트너십</span><strong>우리 제품 입점 제안하기</strong></a></div></div></section>
+<section class="panel home-intro"><div class="wrap intro-layout"><div><div class="eyebrow">ABOUT S2H</div><h2 class="section-title">브랜드와 셀러를<br>연결합니다.</h2><div class="statement">브랜드와 사람을 연결하고,<br><em>새로운 커머스의 가능성</em>을 만듭니다.</div></div><div><p class="desc">S2H CORPORATION은 인플루언서 커머스를 중심으로 브랜드와 소비자가 만나는 접점을 만들어 갑니다. 상품의 가치를 발견하고, 콘텐츠와 마케팅을 통해 더 많은 고객에게 전달합니다.</p><a class="btn" href="company.html">회사 소개</a></div></div></section>
+<section class="panel business"><div class="wrap"><div class="business-head"><div><div class="eyebrow">OUR BUSINESS</div><h2 class="section-title">S2H의 사업영역</h2></div><p class="desc">커머스의 시작부터 고객과 만나는 순간까지.</p></div><div class="business-grid"><article class="business-card"><span class="num">COMMERCE</span><div><h3>인플루언서 커머스</h3><p>인플루언서와 브랜드를 연결해 상품의 가치를 효과적으로 전달합니다.</p></div></article><article class="business-card"><span class="num">PRODUCT</span><div><h3>상품 큐레이션</h3><p>식품, 뷰티, 생활용품 등 다양한 카테고리의 상품을 소개합니다.</p></div></article><article class="business-card"><span class="num">MARKETING</span><div><h3>브랜드 마케팅</h3><p>콘텐츠 기획부터 프로모션 디자인까지 브랜드에 맞는 커뮤니케이션을 추구합니다.</p></div></article></div></div></section>
+
 </div>
 
 </main>
@@ -229,7 +262,7 @@ window.addEventListener("scroll",()=>document.querySelector(".top").classList.to
 
 
 
-const featuredProducts=[{"id":63,"name":"아빠가만든 꿀고구마","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012357-image-132d1f86.webp"},{"id":64,"name":"앱솔루트 불가리안 로즈 오일","category":"뷰티","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012358-image-0a79dcd2.webp"},{"id":74,"name":"우리쌀 어포튀각","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012402-image-709a333d.webp"},{"id":75,"name":"윈드스토리 휴대용 선풍기","category":"패션·리빙","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012402-image-27e9e4ae.webp"},{"id":76,"name":"이투비 샐러드캔디","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012402-image-dbd121cd.webp"},{"id":77,"name":"이투비 슈퍼오일3","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012404-3-4c0d5809.webp"},{"id":78,"name":"이투비 헤링오일 오메가11","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012404-11-91744935.webp"},{"id":80,"name":"잇데이 올리브오일","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012405-image-943099b8.webp"},{"id":81,"name":"잇데이 진저샷","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012650-image-78253fe0.webp"},{"id":7,"name":"가쉬 에어버블 마스크팩","category":"뷰티","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-010740-image-8ee91a5f.webp"},{"id":13,"name":"김미떡","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-010743-5-b5c67efa.webp"},{"id":58,"name":"수제먹태","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011542-image-e94b80e3.webp"},{"id":59,"name":"싱싱쭈꾸미","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011542-image-6f12297d.webp"},{"id":44,"name":"바른호떡 7종","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011536-7-785e18c7.webp"},{"id":28,"name":"르프로우 탄탄스틱","category":"뷰티","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011204-image-0f1a9a4c.webp"},{"id":53,"name":"사노셀 애사비 구미","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011540-image-a26c42ab.webp"}];
+const featuredProducts=[{"id":77,"name":"이투비 슈퍼오일3","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012404-3-4c0d5809.webp"},{"id":88,"name":"피타니 리얼비네 애사비 핏","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012652-image-49ea8476.webp"},{"id":61,"name":"쎄담 프로더마 포켓패드","category":"뷰티","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012356-image-5fff2d10.webp"},{"id":26,"name":"똑순이 아구찜","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011204-image-6f016b73.webp"},{"id":76,"name":"이투비 샐러드캔디","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012402-image-dbd121cd.webp"},{"id":63,"name":"아빠가만든 꿀고구마","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012357-image-132d1f86.webp"},{"id":64,"name":"앱솔루트 불가리안 로즈 오일","category":"뷰티","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012358-image-0a79dcd2.webp"},{"id":74,"name":"우리쌀 어포튀각","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012402-image-709a333d.webp"},{"id":75,"name":"윈드스토리 휴대용 선풍기","category":"패션·리빙","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012402-image-27e9e4ae.webp"},{"id":78,"name":"이투비 헤링오일 오메가11","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012404-11-91744935.webp"},{"id":80,"name":"잇데이 올리브오일","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012405-image-943099b8.webp"},{"id":81,"name":"잇데이 진저샷","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012650-image-78253fe0.webp"},{"id":7,"name":"가쉬 에어버블 마스크팩","category":"뷰티","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-010740-image-8ee91a5f.webp"},{"id":13,"name":"김미떡","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-010743-5-b5c67efa.webp"},{"id":58,"name":"수제먹태","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011542-image-e94b80e3.webp"},{"id":59,"name":"싱싱쭈꾸미","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011542-image-6f12297d.webp"},{"id":44,"name":"바른호떡 7종","category":"식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011536-7-785e18c7.webp"},{"id":28,"name":"르프로우 탄탄스틱","category":"뷰티","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011204-image-0f1a9a4c.webp"},{"id":53,"name":"사노셀 애사비 구미","category":"건강식품","image":"https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011540-image-a26c42ab.webp"}];
 const productTrack=document.getElementById("homeProductsTrack");
 const productWindow=document.getElementById("homeProductsWindow");
 let carouselOffset=0,lastFrame=0,impulse=0,cachedStep=0,raf=0,visible=false,userPaused=false,hovered=false,focused=false,touching=false;
