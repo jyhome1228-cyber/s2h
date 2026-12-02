@@ -85,7 +85,7 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 .product-request-notice{font-size:11px;line-height:1.8;color:#7f8b92;margin-top:13px}
 @media(max-width:750px){.product-modal{padding:10px}.product-dialog{max-height:94dvh}.product-dialog-layout{grid-template-columns:1fr}.product-dialog-preview{padding:22px}.product-dialog-photo{max-width:210px;margin:0 auto}.product-dialog-category{margin-top:14px}.product-dialog-preview h2{font-size:19px}.product-dialog-preview>p:last-child{margin-top:13px}.product-dialog-formarea{padding:26px 22px 28px}.product-dialog-formarea h3{font-size:22px}}
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-2">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-4">
 <style>
 
 /* PRODUCT v3 — catalog discovery and compact request dialog */
@@ -293,7 +293,7 @@ for(const p of productData){
  const card=document.createElement("article");card.className="catalog-card";card.dataset.productId=String(p.id);
  const button=document.createElement("button");button.type="button";button.className="catalog-card-button";button.setAttribute("aria-label",p.name+" 제품 상세 보기");
  const visual=document.createElement("div");visual.className="catalog-photo";
- const img=document.createElement("img");img.src=p.image;img.alt="";img.loading="lazy";img.decoding="async";img.width=480;img.height=480;
+ const img=document.createElement("img");img.src=p.image;img.alt="";img.loading=cards.size<4?"eager":"lazy";img.decoding="async";img.width=480;img.height=480;
  img.addEventListener("error",()=>{img.remove();const fallback=document.createElement("span");fallback.className="catalog-placeholder";fallback.textContent="이미지 준비 중";visual.append(fallback)},{once:true});
  visual.append(img);
  const info=document.createElement("div");info.className="catalog-info";
@@ -348,5 +348,5 @@ requestForm.addEventListener("submit",async e=>{
  finally{setBusy(false)}
 });
 </script>
-<script src="assets/s2h-motion.js?v=20261126-8" defer></script>
+<script src="assets/s2h-motion.js?v=20261202-4" defer></script>
 </body></html>
