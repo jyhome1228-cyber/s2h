@@ -157,14 +157,41 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 @media(prefers-reduced-motion:reduce){.catalog-card-button,.catalog-photo img{transition:none}}
 
 </style>
+<style id="s2h-public-redesign">
+/* Public website redesign — compact editorial layout */
+body main .s2h-page-heading{width:min(var(--site-max,1440px),calc(100% - var(--site-gutter,32px)*2));margin:0 auto;padding:42px 0 26px;border-bottom:1px solid #e3e8eb;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:none;min-height:0}
+body main .s2h-page-heading h1{font-size:clamp(28px,3vw,42px);line-height:1.2;letter-spacing:-.045em;margin:0;font-weight:700}
+body main .s2h-page-heading p{margin:9px 0 0;font-size:15px;line-height:1.65;color:#46565f;word-break:keep-all}
+body main .s2h-page-actions{display:flex;gap:8px;flex-wrap:wrap}
+body main .s2h-page-actions .btn{border-radius:8px;padding:12px 18px;min-height:44px;font-size:14px;gap:8px}
+body main .s2h-page-actions .partner-primary-cta{background:var(--blue);color:#fff;border-color:var(--blue)}
+body .top .desktop-nav a::after{display:none!important}
+body .top .desktop-nav a:hover,body .top .desktop-nav a[aria-current="page"]{color:var(--blue)}
+body main :is(.section-title,.partner-head,.service-heading){font-size:clamp(27px,3vw,40px);letter-spacing:-.04em;line-height:1.3}
+body main :is(.home-intro,.company-intro,.partnership-benefits){padding-block:40px 56px!important}
+body main :is(.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:56px!important}
+body main :is(.business-card,.partner-feature,.partner-step,.service-card,.metric-select){border:1px solid #e2e7ea;border-radius:10px;box-shadow:none;background:#fff}
+body main :is(.business-card,.partner-feature,.service-card){min-height:0;padding:26px}
+body main :is(.business-card,.partner-feature,.service-card) h3{font-size:20px;line-height:1.4;letter-spacing:-.025em}
+body main :is(.partner-feature,.business-card,.catalog-card):hover{border-color:#a7cbd5}
+body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:42px 70px}
+body main .product-v3 .product-page-title{font-size:clamp(28px,3vw,42px);line-height:1.2;margin:0 0 10px;letter-spacing:-.045em}
+body main .product-v3 .product-toolbar{margin-top:22px;gap:16px}
+body main .product-v3 .product-filters button{background:#fff;border:1px solid #dfe5e8;color:#34434a;border-radius:8px;min-height:42px}
+body main .product-v3 .product-filters button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+body main .product-v3 .catalog-card{border-radius:10px;border:1px solid #e2e7ea;box-shadow:none}
+body main .product-v3 .catalog-name{line-height:1.45}
+body main .contact-form{border-radius:12px;box-shadow:none}
+@media(max-width:760px){body main .s2h-page-heading{padding:26px 0 20px;gap:16px}body main .s2h-page-heading p{font-size:14px}body main :is(.home-intro,.company-intro,.partnership-benefits,.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:32px!important}body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:28px 48px}body main :is(.business-card,.partner-feature,.service-card){padding:20px}}
+</style>
 </head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
 <a class="s2h-skip" href="#main-content">본문 바로가기</a>
 <header class="top"><div class="top-inner"><a href="index.html" class="logo" aria-label="S2H 홈페이지"><img src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></a><nav class="desktop-nav" aria-label="주요 메뉴"><a href="company.html">COMPANY</a><a href="product.html" aria-current="page">PRODUCT</a><a href="seller.html">SELLER</a><a href="brand.html">BRAND</a><a href="contact.html">CONTACT</a></nav></div></header>
 <main id="main-content" tabindex="-1">
-<div class="route active product-v3" data-route="product"><section class="catalog-hero"><div class="wrap catalog-hero-inner"><div><div class="eyebrow">PRODUCT</div><h1>다양한 상품,<br>새로운 커머스의 기회.</h1><p>식품부터 뷰티, 건강식품, 라이프스타일까지 S2H의 다양한 취급 상품을 소개합니다.</p></div><div class="catalog-hero-count"><strong id="productTotal">62</strong><span>취급 상품</span></div></div></section><section class="content-section catalog-section"><div class="wrap">
-<div class="product-heading-line"><div><h2 class="product-page-title">전체 제품</h2><p class="desc">관심 있는 제품을 선택해 공동구매를 제안해 보세요.</p></div></div>
+<div class="route active product-v3" data-route="product"><section class="content-section catalog-section"><div class="wrap">
+<div class="product-heading-line"><div><h1 class="product-page-title">전체 제품</h1><p class="desc">관심 있는 제품을 선택해 공동구매를 제안해 보세요.</p></div></div>
 <div class="product-toolbar"><div class="product-filters" role="group" aria-label="상품 카테고리"><button type="button" class="active" data-filter="전체" aria-pressed="true">전체</button><button type="button" data-filter="식품" aria-pressed="false">식품</button><button type="button" data-filter="건강식품" aria-pressed="false">건강식품</button><button type="button" data-filter="뷰티" aria-pressed="false">뷰티</button><button type="button" data-filter="패션·리빙" aria-pressed="false">패션·리빙</button><button type="button" data-filter="기타" aria-pressed="false">기타</button></div><div class="product-search-wrap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4" stroke-linecap="round"/></svg><input id="productSearch" type="search" placeholder="제품명 검색" autocomplete="off" aria-label="제품명 검색"><button type="button" id="clearProductSearch" aria-label="검색어 지우기" hidden>×</button></div></div>
 <div class="catalog-results-bar"><p id="productResults" class="product-results" role="status" aria-live="polite">전체 62개 상품</p><label class="catalog-sort"><span>정렬</span><select id="productSort" aria-label="상품 정렬"><option value="default">기본순</option><option value="name">상품명순</option></select></label></div>
 <div id="productGrid" class="product-grid"></div><noscript><p>제품 상세 및 공동구매 요청을 이용하려면 JavaScript를 활성화해 주세요.</p><ul><li>EMS 자주파자극 오마이턱 · 뷰티</li><li>NGT 오늘은 애플페논 · 건강식품</li><li>NGT 잇츠 라인 · 건강식품</li><li>NGT 잇츠 버닝 CLA · 건강식품</li><li>NGT 잇츠 차전자피 · 건강식품</li><li>NGT 잇츠 크랜베리 · 건강식품</li><li>가쉬 에어버블 마스크팩 · 뷰티</li><li>김미떡 · 식품</li><li>달링브라 갓벽브라 + 팬티 2.0 · 패션·리빙</li><li>달링브라 라운지웨어(원피스&amp;투피스) · 패션·리빙</li><li>달링브라 시크릿티 2.0 · 패션·리빙</li><li>달링브라 육각하이팬티 컴핏 · 패션·리빙</li><li>달링브라 착붙팬티 · 패션·리빙</li><li>더하이라인 드라이시트 · 패션·리빙</li><li>도파밍 모기기피제 · 패션·리빙</li><li>듀얼테트라 · 기타</li><li>똑순이 아구찜 · 식품</li><li>레모니즈백 · 패션·리빙</li><li>르프로우 탄탄스틱 · 뷰티</li><li>리메스카 흉터스틱 · 뷰티</li><li>리투 에어 데일리 크루 삭스 · 패션·리빙</li><li>리투 에어 데일리 키즈 크루 삭스 · 패션·리빙</li><li>릴렉_PVC 투명 주방매트 · 패션·리빙</li><li>마음먹은김 · 식품</li><li>맥스메이드 100만 파로효소 · 건강식품</li><li>맥스메이드 스노우칼마디K2 · 건강식품</li><li>맥스메이드 아이언츄 · 건강식품</li><li>바른호떡 7종 · 식품</li><li>바사삭먹태 · 식품</li><li>비타민하우스 데일리낙산균 · 건강식품</li><li>비타민하우스 키글키글 덴탈케어치약액 · 뷰티</li><li>사노셀 애사비 구미 · 건강식품</li><li>사노셀 애사비 콤부차 2종 · 식품</li><li>새싹보리굴비 · 식품</li><li>새우앤먹태 · 식품</li><li>수제먹태 · 식품</li><li>싱싱쭈꾸미 · 식품</li><li>쎄담 프로 더마 클리너 항균패드 · 뷰티</li><li>쎄담 프로더마 포켓패드 · 뷰티</li><li>아바노바 드뉴 마스크 패치 · 뷰티</li><li>아빠가만든 꿀고구마 · 식품</li><li>앱솔루트 불가리안 로즈 오일 · 뷰티</li><li>우리쌀 어포튀각 · 식품</li><li>윈드스토리 휴대용 선풍기 · 패션·리빙</li><li>이투비 샐러드캔디 · 건강식품</li><li>이투비 슈퍼오일3 · 건강식품</li><li>이투비 헤링오일 오메가11 · 건강식품</li><li>잇데이 올리브오일 · 식품</li><li>잇데이 진저샷 · 식품</li><li>작영 셀룰라이트 스틱 · 뷰티</li><li>천호앤케어 흑염소프리미엄 · 건강식품</li><li>피타니 그래니스미스 애사비 플로라 · 건강식품</li><li>피타니 리얼비네 애사비 핏 · 건강식품</li><li>피타니 리포멜팅 화이톤C · 건강식품</li><li>피타니 유기농 리얼 애플 애사비 · 건강식품</li><li>피타니 제니스칼 팻아웃 브루 · 건강식품</li><li>피타니 제니스칼 팻킬 슬림 (정제) · 건강식품</li><li>피타니 제니스칼 팻킬 슬림 샷(분말) · 건강식품</li><li>피타니 화이톤 로젠지 · 건강식품</li><li>홍익낙지 · 식품</li><li>홍익동태탕 · 식품</li><li>홍익시래기코다리조림 · 식품</li></ul></noscript><div id="productNoResults" class="product-no-results" hidden><strong>검색 결과가 없습니다.</strong><p>다른 제품명이나 카테고리로 다시 찾아보세요.</p><button type="button" id="resetProductFilters" class="btn">전체 제품 보기</button></div>
@@ -229,7 +256,7 @@ const productModal=document.getElementById("productModal"),productDialog=product
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 let selectedProduct=null,previousFocus=null,previousOverflow="",submitting=false;
 const normalize=value=>String(value).normalize("NFKC").toLocaleLowerCase("ko").replace(/\s+/g,"");
-document.getElementById("productTotal").textContent=productData.length;
+
 filterButtons.forEach(button=>{const category=button.dataset.filter;const n=category==="전체"?productData.length:productData.filter(p=>p.category===category).length;const count=document.createElement("span");count.className="filter-count";count.textContent=n;button.append(count)});
 function selectCategory(category){activeProductCategory=category;filterButtons.forEach(b=>{const yes=b.dataset.filter===category;b.classList.toggle("active",yes);b.setAttribute("aria-pressed",String(yes))})}
 const cards=new Map();
