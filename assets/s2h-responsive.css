@@ -245,3 +245,19 @@ body .site-footer :focus-visible{outline-color:var(--blue)}
 @media(max-width:520px){body .site-footer .foot-primary{grid-template-columns:1fr;gap:22px}body .site-footer .foot-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){:root{--site-gutter:16px}}
 @media(prefers-reduced-motion:reduce){body .top .desktop-nav a{transition:none}}
+
+
+/* Phase 4 — gallery reliability, interaction and responsive safeguards */
+body main :is(.catalog-photo,.home-product-image,.s2h-gallery-photo){position:relative;isolation:isolate;min-width:0}
+body main .s2h-gallery-photo img[hidden]{display:none!important}
+body main .s2h-gallery-photo.s2h-image-error{display:grid;place-items:center}
+body main .s2h-gallery-photo .s2h-gallery-fallback{font-size:13px;color:#52656e;margin:0;text-align:center;padding:12px}
+body main .product-v3 .catalog-photo .catalog-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#52656e;font-size:13px}
+body main :is(.catalog-card-button,.home-product-card,.s2h-gallery-item):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+body main :is(.catalog-photo,.home-product-image,.s2h-gallery-photo) img{max-width:100%;display:block}
+body main :is(.partner-modal-dialog,.product-dialog){max-width:100%;overscroll-behavior:contain}
+body main :is(.s2h-page-actions,.company-partner-actions,.home-products-actions){flex-wrap:wrap}
+body main :is(.partner-form-submit,.product-request-submit,.contact-submit):disabled{opacity:.65;cursor:wait}
+@media(max-width:1050px){body .top .desktop-nav{gap:clamp(10px,2vw,22px)}}
+@media(max-width:760px){body main :is(.catalog-card-button,.s2h-gallery-item,.home-product-card){min-width:0}body main :is(.s2h-gallery-heading,.home-products-heading){gap:12px}body main .s2h-gallery-heading>div{min-width:0}body main :is(.product-dialog,.partner-modal-dialog){max-height:calc(100dvh - 24px)}body main :is(.product-request-field,.partner-form-field,.field) :is(input,textarea,select){font-size:16px}body main .s2h-page-actions{width:100%;gap:8px}body main .s2h-page-actions .btn{justify-content:center;flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){body main :is(.s2h-gallery-photo,.catalog-photo,.home-product-image) img{transition:none!important;transform:none!important}}
