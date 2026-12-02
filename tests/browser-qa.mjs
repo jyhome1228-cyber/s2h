@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 const base = process.env.S2H_TEST_BASE || "http://127.0.0.1:8000/";
 const pages = ["index.html","company.html","product.html","seller.html","brand.html","contact.html","privacy.html","terms.html","admin/index.html"];
-const sizes = [320,390,768,1440];
+const sizes = [320,390,768,1024,1440];
 const report = [];
 await mkdir("qa-results",{recursive:true});
 const browser = await chromium.launch({headless:true});
@@ -36,11 +36,15 @@ try {
      }
     }
     if(path==="index.html"){
-     const old=await page.locator("#heroTitle").innerText();
-     await page.locator("#heroNext").click();
-     assert.notEqual(await page.locator("#heroTitle").innerText(),old);
-     assert.equal(await page.locator("#homeProductsTrack .home-product-card").count(),32);
+     assert.equal(await page.locator("#heroTitle").count(),0);
+     assert.equal(await page.locator("main .route > section").first().getAttribute("class"),"home-products");
+     const originals=page.locator("#homeProductsTrack .home-product-card:not([aria-hidden=true])");
+     assert.ok(await originals.count()>=4);
+     assert.equal(await page.locator("#homeProductsTrack .home-product-card").count(),2*await originals.count());
+     const track=page.locator("#homeProductsTrack");
+     const old=await track.evaluate(el=>el.style.transform);
      await page.locator("#homeProductsNext").click();
+     assert.notEqual(await track.evaluate(el=>el.style.transform),old);
     }
     if(path==="company.html"){
      assert.equal(await page.locator(".metric-card").count(),5);
@@ -50,6 +54,11 @@ try {
     if(path==="product.html"){
      await page.locator(".catalog-card").first().waitFor();
      assert.equal(await page.locator(".catalog-card").count(),62);
+     const cols=await page.locator("#productGrid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
+     assert.equal(cols,width<=760?2:width<=1050?3:4);
+     await page.locator(".product-filters button[data-filter=식품]").click();
+     assert.ok(await page.locator(".catalog-card").count()>0 && await page.locator(".catalog-card").count()<62);
+     await page.locator(".product-filters button[data-filter=전체]").click();
      await page.locator("#productSearch").fill("아빠가만든");
      assert.equal(await page.locator(".catalog-card").count(),1);
      await page.locator(".catalog-card button").first().click();
@@ -61,6 +70,9 @@ try {
      assert.equal(await page.locator(".catalog-card").count(),62);
     }
     if(["seller.html","brand.html"].includes(path)){
+     assert.equal(await page.locator(".s2h-gallery-item").count(),4);
+     const href=await page.locator(".s2h-gallery-item").first().getAttribute("href");
+     assert.match(href,/^product\.html\?product=\d+$/);
      await page.locator(".partner-apply-trigger").first().click();
      await page.locator("#partnerModal").waitFor({state:"visible"});
      assert.equal(await page.locator("#partnerRequestForm").evaluate(f=>f.checkValidity()),false);
