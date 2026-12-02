@@ -109,7 +109,7 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 .partner-form-note{font-size:11px;line-height:1.75;color:#72828a;margin:14px 0 0}
 @media(max-width:650px){.partner-modal{padding:10px}.partner-modal-dialog{padding:34px 22px 27px;max-height:95dvh}.partner-modal-dialog h2{font-size:24px}.partner-form-grid{grid-template-columns:1fr;gap:15px}.partner-form-field.wide{grid-column:auto}}
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261126-8">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-2">
 <style>
 /* BRAND v5 — coordinated partnership design */
 .brand-v5 .brand-hero{width:min(var(--site-max),calc(100% - var(--site-gutter)*2));margin:24px auto 0;border-radius:16px;background:#edf6f8;padding:0;overflow:hidden}
@@ -226,6 +226,51 @@ body main .product-v3 .catalog-name{line-height:1.45}
 body main .contact-form{border-radius:12px;box-shadow:none}
 @media(max-width:760px){body main .s2h-page-heading{padding:26px 0 20px;gap:16px}body main .s2h-page-heading p{font-size:14px}body main :is(.home-intro,.company-intro,.partnership-benefits,.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:32px!important}body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:28px 48px}body main :is(.business-card,.partner-feature,.service-card){padding:20px}}
 </style>
+<style id="s2h-phase3">
+body main .s2h-page-heading{padding:36px 0 24px;align-items:end}
+body main .s2h-page-heading h1{font-size:clamp(28px,3vw,40px);font-weight:650}
+body main .s2h-page-heading p{font-size:15px;color:#515b61}
+body main .s2h-page-actions .btn{border-radius:4px;gap:8px}
+body main .s2h-partner-gallery{padding:32px 0 48px}
+body main .s2h-gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+body main .s2h-gallery-heading h2{font-size:clamp(24px,2.3vw,32px);margin:0 0 6px;letter-spacing:-.035em;line-height:1.3}
+body main .s2h-gallery-heading p{font-size:15px;color:#515b61;margin:0}
+body main .s2h-text-link{font-size:14px;white-space:nowrap;padding:8px 0;border-bottom:1px solid #cbd2d6}
+body main .s2h-text-link:hover{color:var(--blue);border-color:var(--blue)}
+body main .s2h-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+body main .s2h-gallery-item{min-width:0;display:block;color:inherit}
+body main .s2h-gallery-photo{aspect-ratio:3/4;background:#f5f5f5;overflow:hidden}
+body main .s2h-gallery-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s var(--s2h-ease)}
+body main .s2h-gallery-item span{display:block;font-size:12px;color:#626b70;margin-top:10px}
+body main .s2h-gallery-item strong{display:block;font-size:15px;font-weight:600;line-height:1.4;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+@media(hover:hover){body main .s2h-gallery-item:hover img{transform:scale(1.04)}body main .s2h-gallery-item:hover strong{color:var(--blue)}}
+body main:is(.seller-v4,.brand-v5) .partnership-benefits{padding-block:44px!important;border-top:1px solid #e4e8ea}
+body main:is(.seller-v4,.brand-v5) .partner-head{font-size:clamp(24px,2.4vw,34px);margin:0 0 8px;line-height:1.3}
+body main:is(.seller-v4,.brand-v5) :is(.seller-section-heading,.brand-section-heading){margin-bottom:24px}
+body main:is(.seller-v4,.brand-v5) .partner-features{gap:24px}
+body main:is(.seller-v4,.brand-v5) .partner-feature{background:transparent;border:0;border-top:1px solid #d3dade;border-radius:0;padding:22px 0;min-height:0;box-shadow:none;transform:none;justify-content:flex-start}
+body main:is(.seller-v4,.brand-v5) .partner-feature h3{font-size:20px;margin:0 0 8px}
+body main:is(.seller-v4,.brand-v5) .partner-feature p{font-size:15px;color:#515b61;line-height:1.7;margin:0}
+body main:is(.seller-v4,.brand-v5) :is(.seller-feature-icon,.brand-feature-icon){width:40px;height:40px;margin-bottom:16px;border:0;background:none;padding:0;color:var(--blue)}
+body main:is(.seller-v4,.brand-v5) .partner-section--soft{background:#f6f7f8}
+body main:is(.seller-v4,.brand-v5) .partner-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+body main:is(.seller-v4,.brand-v5) .partner-step{min-height:0;border:0;border-top:1px solid #cbd4d8;border-radius:0;background:transparent;padding:18px 0;position:relative}
+body main:is(.seller-v4,.brand-v5) .partner-step strong{display:block;width:auto;height:auto;background:none;border-radius:0;font-size:26px;line-height:1.2;font-weight:600;color:var(--blue);margin-bottom:16px}
+body main:is(.seller-v4,.brand-v5) .partner-step h3{font-size:18px;margin:0 0 8px}
+body main:is(.seller-v4,.brand-v5) .partner-step p{font-size:14px;color:#515b61;margin:0}
+body main:is(.seller-v4,.brand-v5) .partner-apply{background:#fff;border:0;border-top:1px solid #d3dade;border-radius:0;padding:26px 0;color:var(--ink)}
+body main:is(.seller-v4,.brand-v5) .partner-apply h2{font-size:clamp(24px,2.4vw,32px);color:var(--ink);margin:0 0 8px}
+body main:is(.seller-v4,.brand-v5) .partner-apply p{color:#515b61}
+body main:is(.seller-v4,.brand-v5) .partner-apply .btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:4px}
+body main:is(.seller-v4,.brand-v5) .partner-modal-dialog{border-radius:8px;box-shadow:0 16px 48px #0002}
+body main:is(.seller-v4,.brand-v5) .partner-form-field :is(input,textarea,select){border-radius:4px}
+body main.brand-v5 .brand-preparation{padding:44px 0 0}
+body main.brand-v5 .brand-preparation-inner{background:#fff;border:0;border-radius:0;padding:0;gap:32px}
+body main.brand-v5 .brand-preparation-list div{border-color:#e2e6e8}
+@media(max-width:1050px){body main:is(.seller-v4,.brand-v5) .partner-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){body main .s2h-page-heading{padding:24px 0 20px}body main .s2h-partner-gallery{padding:24px 0 32px}body main .s2h-gallery-heading{align-items:start;flex-wrap:wrap}body main .s2h-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}body main .s2h-gallery-item strong{font-size:14px}body main:is(.seller-v4,.brand-v5) .partner-features{grid-template-columns:1fr;gap:12px}body main:is(.seller-v4,.brand-v5) .partner-steps{grid-template-columns:1fr;gap:0}body main:is(.seller-v4,.brand-v5) .partner-step{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;row-gap:4px;padding:16px 0}body main:is(.seller-v4,.brand-v5) .partner-step strong{grid-row:1/3;margin:0;font-size:22px}body main:is(.seller-v4,.brand-v5) .partner-step h3{margin:0}body main:is(.seller-v4,.brand-v5) .partner-step p{grid-column:2}body main:is(.seller-v4,.brand-v5) .partnership-benefits{padding-block:32px!important}body main.brand-v5 .brand-preparation{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){body main .s2h-gallery-photo img{transition:none}}
+</style>
 </head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
@@ -233,6 +278,7 @@ body main .contact-form{border-radius:12px;box-shadow:none}
 <header class="top"><div class="top-inner"><a href="index.html" class="logo" aria-label="S2H 홈페이지"><img src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></a><nav class="desktop-nav" aria-label="주요 메뉴"><a href="company.html">COMPANY</a><a href="product.html">PRODUCT</a><a href="seller.html">SELLER</a><a href="brand.html" aria-current="page">BRAND</a><a href="contact.html">CONTACT</a></nav></div></header>
 <main class="brand-v5" id="main-content" tabindex="-1">
 <header class="s2h-page-heading"><div><h1>브랜드 입점 제안</h1><p>제품에 맞는 셀러와 새로운 판매 채널을 연결합니다.</p></div><div class="s2h-page-actions"><button class="btn partner-primary-cta partner-apply-trigger" type="button">브랜드 입점 제안</button><a class="btn" href="product.html">취급 상품 보기</a></div></header>
+<section class="s2h-partner-gallery" aria-labelledby="partnerGalleryTitle"><div class="wrap"><div class="s2h-gallery-heading"><div><h2 id="partnerGalleryTitle">S2H 취급 제품 포트폴리오</h2><p>다양한 카테고리의 제품을 소개하고 있습니다.</p></div><a href="product.html" class="s2h-text-link">전체 제품 보기</a></div><div class="s2h-gallery-grid"><a href="product.html?product=76" class="s2h-gallery-item"><div class="s2h-gallery-photo"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012402-image-dbd121cd.webp" alt="이투비 샐러드캔디" width="480" height="640" loading="lazy" decoding="async"></div><span>건강식품</span><strong>이투비 샐러드캔디</strong></a><a href="product.html?product=63" class="s2h-gallery-item"><div class="s2h-gallery-photo"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012357-image-132d1f86.webp" alt="아빠가만든 꿀고구마" width="480" height="640" loading="lazy" decoding="async"></div><span>식품</span><strong>아빠가만든 꿀고구마</strong></a><a href="product.html?product=64" class="s2h-gallery-item"><div class="s2h-gallery-photo"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012358-image-0a79dcd2.webp" alt="앱솔루트 불가리안 로즈 오일" width="480" height="640" loading="lazy" decoding="async"></div><span>뷰티</span><strong>앱솔루트 불가리안 로즈 오일</strong></a><a href="product.html?product=75" class="s2h-gallery-item"><div class="s2h-gallery-photo"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012402-image-27e9e4ae.webp" alt="윈드스토리 휴대용 선풍기" width="480" height="640" loading="lazy" decoding="async"></div><span>패션·리빙</span><strong>윈드스토리 휴대용 선풍기</strong></a></div></div></section>
 <section class="partner-section partnership-benefits"><div class="wrap"><div class="brand-section-heading"><h2 class="partner-head">제품 제안에서 새로운 판매 기회까지.</h2><p>브랜드의 상품 특성과 판매 조건을 바탕으로 함께 협업 방향을 검토합니다.</p></div><div class="partner-features"><article class="partner-feature"><div class="brand-feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="16" r="5"/><circle cx="32" cy="17" r="4"/><path d="M7 36v-4c0-6 5-9 11-9s11 3 11 9v4H7Zm25-12c5 0 9 3 9 8v4h-8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>제품에 맞는 셀러를 함께 찾습니다</h3><p>상품 특성과 타깃에 맞는 공동구매 채널과 협업 가능성을 검토합니다.</p></article><article class="partner-feature"><div class="brand-feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="9" width="32" height="30" rx="4"/><path d="M15 31l8-8 5 4 7-10m-6 0h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>판매 기회를 넓혀갑니다</h3><p>기존 유통 채널 밖에서도 제품의 매력을 전달할 새로운 판매 접점을 모색합니다.</p></article><article class="partner-feature"><div class="brand-feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M17 16h14M17 23h14m-14 9 4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>운영 과정도 함께 설계합니다</h3><p>공급 조건, 판매 일정, 콘텐츠, 물류 및 정산 등 공동구매 진행 사항을 협의합니다.</p></article></div></div></section>
 <section class="partner-section partner-section--soft brand-process"><div class="wrap"><div class="brand-section-heading"><h2 class="partner-head">상품 제안부터 공동구매까지.</h2><p>입점 문의부터 판매 채널 검토 및 공동구매 운영까지의 기본 절차입니다.</p></div><div class="partner-steps"><article class="partner-step"><strong>01</strong><h3>입점 제안</h3><p>브랜드 및 제품 정보를 전달해 주세요.</p></article><article class="partner-step"><strong>02</strong><h3>상품 검토</h3><p>상품 특성·판매 조건 등을 확인합니다.</p></article><article class="partner-step"><strong>03</strong><h3>조건 협의</h3><p>공급가와 공동구매 진행 조건을 논의합니다.</p></article><article class="partner-step"><strong>04</strong><h3>셀러 제안</h3><p>적합한 협업 채널을 검토하고 제안합니다.</p></article><article class="partner-step"><strong>05</strong><h3>공동구매 운영</h3><p>일정 확정 후 진행 및 정산을 협의합니다.</p></article></div></div></section>
 <section class="brand-preparation"><div class="wrap brand-preparation-inner"><div><h2>입점 제안 전 준비해 주세요.</h2><p>아래 내용을 신청 시 함께 전달해 주시면 협업 검토에 도움이 됩니다.</p></div><div class="brand-preparation-list"><div><strong>브랜드 정보</strong><span>회사 또는 브랜드명, 담당자 연락처</span></div><div><strong>제품 정보</strong><span>제품명, 상품 특징, 제품 소개 링크(선택)</span></div><div><strong>공급 조건</strong><span>공급 가능 수량, 희망 일정 및 협의 사항</span></div></div></div></section><section class="partner-section partnership-last"><div class="wrap"><div class="partner-apply"><div><h2>좋은 제품, 더 많은 고객에게 소개해 보세요.</h2><p>브랜드명, 제품 정보와 판매 링크를 보내주시면 제안을 검토하겠습니다.</p></div><button class="btn partner-primary-cta partner-apply-trigger" type="button">브랜드 입점 제안</button></div></div></section><div id="partnerModal" class="partner-modal" hidden><div class="partner-modal-backdrop" data-close-partner></div><section class="partner-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1">
