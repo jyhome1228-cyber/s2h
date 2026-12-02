@@ -206,3 +206,42 @@ body main :is(.btn,.catalog-card-button,.metric-select):active{transform:scale(.
  body main :is(.btn,.catalog-card-button,.metric-select):active{transform:none}
  .product-modal .product-dialog,.partner-modal .partner-modal-dialog,.product-modal .product-modal-backdrop,.partner-modal .partner-modal-backdrop{animation:none!important}
 }
+
+
+/* S2H editorial system — Phase 1 / 2026-12-02 */
+:root{--blue:#0089b3;--ink:#171c20;--muted:#515b61;--line:#e2e6e8;--paper:#f6f7f8;--bg:#fff;--site-max:1440px;--site-gutter:48px;--header:80px;--section-space:72px;--section-space-mobile:40px;--s2h-radius:6px;--s2h-body-size:16px;--s2h-title-size:clamp(28px,2.6vw,40px);--s2h-label-size:13px}
+body{font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;color:var(--ink);font-size:var(--s2h-body-size);line-height:1.6;letter-spacing:-.015em}
+body .top{--header:80px;background:#fff;border-bottom:1px solid var(--line);box-shadow:none}
+body .top.scrolled{box-shadow:none}
+body .top-inner{gap:48px}
+body .top .logo{width:132px;flex-basis:132px}
+body .top .desktop-nav{gap:clamp(26px,3.1vw,52px)}
+body .top .desktop-nav a{font-size:14px;font-weight:600;letter-spacing:.015em;color:#242c30;transition:color .18s ease}
+body .top .desktop-nav a::after{display:none!important}
+body .top .desktop-nav a:is(:hover,[aria-current="page"]){color:var(--blue)}
+body main :is(.eyebrow,.seller-kicker,.brand-kicker){font-size:var(--s2h-label-size);letter-spacing:.06em;font-weight:600}
+body main :is(.section-title,.partner-head,.service-heading){font-size:var(--s2h-title-size);line-height:1.25;letter-spacing:-.04em}
+body main :is(.desc,.partner-feature p,.partner-step p,.business-card p,.service-card p){color:var(--muted);line-height:1.7}
+body main .btn,body main .partner-form-submit,body main .product-request-submit{border-radius:var(--s2h-radius);font-size:14px;min-height:44px;font-weight:600;letter-spacing:-.01em}
+body main :is(.field,.partner-form-field,.product-request-field) :is(input,select,textarea){border-radius:var(--s2h-radius)}
+body .site-footer{background:#f6f7f8;color:var(--ink);border-top:1px solid var(--line);padding:54px 0 26px}
+body .site-footer .foot-primary{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);gap:40px;padding-bottom:34px}
+body .site-footer .foot-brand-logo{width:144px;filter:none}
+body .site-footer .foot-tagline{color:#515b61;font-size:14px;line-height:1.7}
+body .site-footer .foot-label{color:#262e32;font-size:12px;letter-spacing:.05em;font-weight:700;margin-bottom:12px}
+body .site-footer .foot-nav{gap:4px 16px}
+body .site-footer .foot-nav a{color:#303a40;font-size:14px;font-weight:500;min-height:34px}
+body .site-footer .foot-contact>a:not(.btn){color:var(--ink);font-size:22px;font-weight:650;letter-spacing:-.035em}
+body .site-footer .foot-contact .foot-mail{color:#515b61;font-size:14px!important;letter-spacing:0}
+body .site-footer .foot-contact .foot-cta{color:var(--ink);border:1px solid #cbd2d6;border-radius:var(--s2h-radius);background:transparent}
+body .site-footer .foot-contact .foot-cta:hover{color:#fff;background:var(--blue);border-color:var(--blue)}
+body .site-footer .foot-rule{border:0;border-top:1px solid #dbe0e3}
+body .site-footer .foot-legal-info,body .site-footer .foot-legal-copy{color:#59646a;font-size:12px;line-height:1.8}
+body .site-footer .foot-policy-links a{color:#303a40}
+body .site-footer :is(.foot-nav,.foot-policy-links) a:hover{color:var(--blue)}
+body .site-footer :focus-visible{outline-color:var(--blue)}
+@media(max-width:1050px){:root{--site-gutter:32px;--section-space:56px}body .top-inner{gap:24px}body .top .desktop-nav{gap:22px}body .site-footer .foot-primary{gap:24px}}
+@media(max-width:760px){:root{--header:64px;--site-gutter:20px;--section-space:40px}body .top{--header:64px}body .top .logo{width:116px;flex-basis:116px}body .top-inner{gap:12px}.s2h-nav-ready body .s2h-mobile-toggle{border:0;border-radius:4px}.s2h-nav-ready body .top .desktop-nav{box-shadow:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.s2h-nav-ready body .top .desktop-nav a[aria-current="page"]{background:none;color:var(--blue);border-radius:0}:root:not(.s2h-nav-ready){--header:106px}:root:not(.s2h-nav-ready) body .top{--header:106px}:root:not(.s2h-nav-ready) body .top .desktop-nav a{font-size:clamp(10px,2.7vw,13px)}body .site-footer{padding:32px 0 20px}body .site-footer .foot-primary{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:24px}body .site-footer .foot-contact>a:not(.btn){font-size:18px}}
+@media(max-width:520px){body .site-footer .foot-primary{grid-template-columns:1fr;gap:22px}body .site-footer .foot-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){:root{--site-gutter:16px}}
+@media(prefers-reduced-motion:reduce){body .top .desktop-nav a{transition:none}}
