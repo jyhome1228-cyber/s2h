@@ -20,7 +20,7 @@
  if(entry){setTimeout(()=>{if(entry.isConnected&&!entry.classList.contains("is-hidden")){entry.classList.add("is-hidden");entry.setAttribute("aria-hidden","true");setTimeout(()=>entry.remove(),350)}},900)}
  // Only animate when entering the viewport. Content remains visible if JS fails.
  if(!reduced.matches&&"IntersectionObserver" in window){
-  const selectors=".intro-layout>div,.company-intro-grid>div,.business-head,.business-card,.home-products-heading,.home-partnership-copy,.home-partnership-links,.performance-header,.metric-card,.service-heading,.service-card,.product-heading-line,.seller-section-heading,.brand-section-heading,.partner-feature,.partner-step,.brand-preparation-inner,.partner-apply,.contact-info,.contact-form,.info-table";
+  const selectors=".s2h-gallery-heading,.intro-layout>div,.company-intro-grid>div,.business-head,.business-card,.home-products-heading,.home-partnership-copy,.home-partnership-links,.performance-header,.metric-card,.service-heading,.service-card,.product-heading-line,.seller-section-heading,.brand-section-heading,.partner-feature,.partner-step,.brand-preparation-inner,.partner-apply,.contact-info,.contact-form,.info-table";
   const items=[...document.querySelectorAll(selectors)].filter(el=>el.getBoundingClientRect().top>innerHeight+12);
   const observer=new IntersectionObserver(entries=>{for(const item of entries){if(!item.isIntersecting)continue;observer.unobserve(item.target);if(reduced.matches||document.hidden||item.target.contains(document.activeElement))continue;const index=Array.from(item.target.parentElement.children).indexOf(item.target);item.target.style.setProperty("--s2h-delay",Math.min(index,3)*(mobile.matches?25:45)+"ms");item.target.classList.add("s2h-entering");item.target.addEventListener("animationend",()=>item.target.classList.remove("s2h-entering"),{once:true});}},{threshold:.04});
   items.forEach(el=>observer.observe(el));
@@ -29,6 +29,11 @@
  window.S2HMotion=Object.freeze({
   closeDialog(modal,finish){if(!modal||modal.hidden||modal.classList.contains("s2h-closing"))return;if(reduced.matches||document.hidden){finish();return}modal.classList.add("s2h-closing");const dialog=modal.querySelector('[role="dialog"]');let done=false;function complete(){if(done)return;done=true;modal.classList.remove("s2h-closing");finish()}if(dialog)dialog.addEventListener("animationend",complete,{once:true});setTimeout(complete,220);}
  });
+ // Static partner-gallery images: accessible fallback without layout shifts.
+ for(const img of document.querySelectorAll(".s2h-gallery-photo img")){
+  const fallback=()=>{const photo=img.parentElement;if(!photo||photo.classList.contains("s2h-image-error"))return;photo.classList.add("s2h-image-error");img.hidden=true;const label=document.createElement("span");label.className="s2h-gallery-fallback";label.textContent="이미지 준비 중";photo.append(label);};
+  img.addEventListener("error",fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();
+ }
  const title=document.getElementById("heroTitle");
  if(title&&"MutationObserver" in window){let animation;new MutationObserver(()=>{if(reduced.matches||document.hidden||!title.animate)return;animation?.cancel();animation=title.animate([{opacity:.35,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],{duration:340,easing:"cubic-bezier(.22,.7,.2,1)"});}).observe(title,{childList:true,subtree:true});reduced.addEventListener?.("change",()=>{if(reduced.matches)animation?.cancel()})}
 })();
