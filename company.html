@@ -133,7 +133,7 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 }
 @media(prefers-reduced-motion:reduce){.service-section .service-card,.service-section .service-card::before,.service-section .service-card .service-icon{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261126-8">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-2">
 <style>
 
 /* COMPANY v2 — clean editorial composition and stable KPI grid */
@@ -234,6 +234,41 @@ body main .product-v3 .catalog-name{line-height:1.45}
 body main .contact-form{border-radius:12px;box-shadow:none}
 @media(max-width:760px){body main .s2h-page-heading{padding:26px 0 20px;gap:16px}body main .s2h-page-heading p{font-size:14px}body main :is(.home-intro,.company-intro,.partnership-benefits,.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:32px!important}body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:28px 48px}body main :is(.business-card,.partner-feature,.service-card){padding:20px}}
 </style>
+<style id="s2h-phase3">
+body main .s2h-page-heading{padding:36px 0 24px}
+body main .company-v2 .company-intro{padding-block:36px 48px!important}
+body main .company-v2 .company-intro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:7%;align-items:start}
+body main .company-v2 .company-intro-grid h2{font-size:clamp(29px,3vw,42px);margin:0;line-height:1.3}
+body main .company-v2 .company-copy p{font-size:16px;line-height:1.8;margin:0 0 16px;color:#515b61}
+body main .company-v2 .company-stats{background:#f6f7f8;border-block:1px solid #e2e6e8}
+body main .company-v2 .performance-header h2{font-size:clamp(26px,2.6vw,36px);margin:0 0 8px}
+body main .company-v2 .metric-grid{gap:20px;grid-template-columns:repeat(5,minmax(0,1fr))}
+body main .company-v2 .metric-select{min-height:150px;background:none;border:0;border-top:2px solid #cbd4d8;border-radius:0;padding:18px 0;gap:12px;color:var(--ink)}
+body main .company-v2 .metric-select.is-active{border-top-color:var(--blue);background:none;color:var(--ink)}
+body main .company-v2 .metric-value,body main .company-v2 .metric-select.is-active .metric-value{color:var(--blue);font-size:clamp(30px,3vw,44px)}
+body main .company-v2 .metric-label{font-size:14px;color:var(--ink)}
+body main .company-v2 .metric-sub,body main .company-v2 .metric-select.is-active .metric-sub{color:#515b61;font-size:13px}
+body main .company-v2 .metric-select:not(.is-active):hover{background:none;border-top-color:var(--blue)}
+body main .company-v2 .metric-detail{border:0;border-left:2px solid var(--blue);background:#fff;border-radius:0;padding:18px 20px;margin:8px 0 0}
+body main .company-v2 .service-cards{gap:24px}
+body main .company-v2 .service-section .service-card{background:none;border:0;border-top:1px solid #d3dade;border-radius:0;padding:24px 0;min-height:0;box-shadow:none;transform:none}
+body main .company-v2 .service-section .service-card:hover{transform:none;border-top-color:var(--blue)}
+body main .company-v2 .service-section .service-card .service-icon{width:42px;height:42px;margin-bottom:16px}
+body main .company-v2 .service-section .service-card h3{font-size:20px;margin:0 0 10px}
+body main .company-v2 .service-section .service-card p{font-size:15px;line-height:1.7}
+body main .company-v2 .company-information{border-top:1px solid #e2e6e8;background:white}
+body main .company-v2 .company-information h2{font-size:clamp(26px,2.5vw,34px)}
+body main .company-v2 .info-table{margin-top:0;border-top:1px solid #cbd4d8}
+body main .company-v2 .info-table :is(th,td){padding:16px 12px;font-size:15px;background:none}
+body main .company-v2 .company-partner{background:#f6f7f8;color:var(--ink);border-top:1px solid #e2e6e8}
+body main .company-v2 .company-partner-inner{padding-block:36px}
+body main .company-v2 .company-partner h2{color:var(--ink);font-size:clamp(25px,2.4vw,32px)}
+body main .company-v2 .company-partner p{color:#515b61}
+body main .company-v2 .company-partner-actions .btn{background:white;border:1px solid #cbd4d8;color:var(--ink);border-radius:4px}
+body main .company-v2 .company-partner-actions .btn:hover{color:var(--blue);border-color:var(--blue)}
+@media(max-width:1050px){body main .company-v2 .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){body main .s2h-page-heading{padding:24px 0 20px}body main .company-v2 .company-intro{padding-block:28px 32px!important}body main .company-v2 .company-intro-grid{grid-template-columns:1fr;gap:20px}body main .company-v2 .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}body main .company-v2 .metric-select{min-height:120px;padding:14px 0}body main .company-v2 .service-cards{grid-template-columns:1fr;gap:12px}body main .company-v2 .info-table :is(th,td){font-size:13px;padding:12px 6px}}
+</style>
 </head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
@@ -242,11 +277,11 @@ body main .contact-form{border-radius:12px;box-shadow:none}
 <main id="main-content" tabindex="-1">
 <div class="route active company-v2" data-route="company">
 <header class="s2h-page-heading"><div><h1>회사소개</h1></div></header>
-<section class="content-section company-intro"><div class="wrap company-intro-grid"><div><div class="eyebrow">ABOUT S2H</div><h2 class="section-title">브랜드와 셀러가<br>함께 성장하는 커머스.</h2></div><div class="company-copy"><p>저희 S2H Corporation은 식품, 리빙, 뷰티 등 제조사들의 상품을 판매자(셀러)에게 공동구매로 제안하고 운영하는 <strong>온라인 벤더 사업 법인 회사</strong>입니다.</p><p>판매자의 이익을 극대화할 수 있도록 <strong>100여 개 이상의 상품군</strong>을 보유하고 있으며, 끊임없이 다양한 상품들을 발굴하고 새로운 분야에 도전하고 있습니다.</p></div></div></section>
+<section class="content-section company-intro"><div class="wrap company-intro-grid"><div><h2 class="section-title">브랜드와 셀러가<br>함께 성장하는 커머스.</h2></div><div class="company-copy"><p>저희 S2H Corporation은 식품, 리빙, 뷰티 등 제조사들의 상품을 판매자(셀러)에게 공동구매로 제안하고 운영하는 <strong>온라인 벤더 사업 법인 회사</strong>입니다.</p><p>판매자의 이익을 극대화할 수 있도록 <strong>100여 개 이상의 상품군</strong>을 보유하고 있으며, 끊임없이 다양한 상품들을 발굴하고 새로운 분야에 도전하고 있습니다.</p></div></div></section>
 <section class="company-stats content-section" aria-labelledby="performanceTitle">
 <div class="wrap">
   <div class="performance-header company-reveal">
-    <div><h2 id="performanceTitle">S2H가 만들어 온 연결의 규모</h2><p class="performance-heading-desc">실제 협업 현장에서 쌓아온 성과를 숫자로 소개합니다.</p></div>
+    <div><h2 id="performanceTitle">주요 사업 성과</h2><p class="performance-heading-desc">실제 협업 현장에서 쌓아온 성과를 숫자로 소개합니다.</p></div>
     <p class="performance-helper">지표를 선택해 자세한 내용을 확인할 수 있습니다.</p>
   </div>
   <div class="metric-grid" id="performanceCards" aria-label="S2H 성과 지표">
@@ -258,12 +293,12 @@ body main .contact-form{border-radius:12px;box-shadow:none}
 </div><div id="metricDetail" class="metric-detail" hidden aria-live="polite"><div><strong id="metricDetailTitle"></strong><p id="metricDetailText"></p></div></div>
   <p class="performance-note">기존 S2H 회사소개 자료에 기재된 성과입니다. 수치별 집계 시점과 기준은 확인 후 업데이트할 예정입니다.</p>
 </div></section>
-<section class="content-section service-section"><div class="wrap"><div class="eyebrow">OUR SERVICES</div><h2 class="service-heading">공동구매의 전 과정을<br>체계적으로 운영합니다.</h2><div class="service-cards">
+<section class="content-section service-section"><div class="wrap"><h2 class="service-heading">공동구매 운영 서비스</h2><div class="service-cards">
 <article class="service-card"><div class="service-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="12" y="12" width="40" height="40" rx="5"/><path d="M20 23h24M20 32h17M20 41h10"/><path d="m37 40 5 5 10-12"/></svg></div><h3>판매피드 필터링</h3><p>진행 전·진행 중·진행 후의 판매 피드를 모니터링해 공동구매 운영 상황을 점검합니다.</p></article>
 <article class="service-card"><div class="service-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 25 32 11l24 14v27H8V25Z"/><path d="M8 25h48M22 52V34h20v18M16 31h4M44 31h4"/></svg></div><h3>자체 물류 운영과<br>안전한 결제 시스템</h3><p>자체 물류와 결제 시스템을 기반으로 공동구매의 운영 안정성을 높입니다.</p></article>
 <article class="service-card"><div class="service-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="13" y="9" width="38" height="46" rx="4"/><path d="M21 22h22M21 32h22M21 42h10m6 0 4 4 7-9"/></svg></div><h3>투명한 정산 시스템</h3><p>판매자와 파트너가 신뢰할 수 있도록 투명하고 빠른 정산 시스템을 운영합니다.</p></article>
 </div></div></section>
-<section class="content-section company-information"><div class="wrap company-information-layout"><div><div class="eyebrow">COMPANY INFORMATION</div><h2>기업정보</h2></div><table class="info-table"><tbody><tr><th scope="row">법인명</th><td>주식회사 에스투에이치 코퍼레이션</td></tr><tr><th scope="row">대표자</th><td>채희철</td></tr><tr><th scope="row">사업자등록번호</th><td>463-87-02632</td></tr><tr><th scope="row">개업일</th><td>2023. 01. 06.</td></tr><tr><th scope="row">주소</th><td>경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호 (다산동, 현대프리미어캠퍼스)</td></tr><tr><th scope="row">대표번호</th><td><a href="tel:18005112">1800-5112</a></td></tr></tbody></table></div></section><section class="company-partner"><div class="wrap company-partner-inner"><div><h2>함께하는 커머스의 시작.</h2><p>셀러와 브랜드를 위한 S2H의 제휴 서비스를 만나보세요.</p></div><div class="company-partner-actions"><a href="seller.html" class="btn">셀러 파트너십</a><a href="brand.html" class="btn">브랜드 파트너십</a></div></div></section></div>
+<section class="content-section company-information"><div class="wrap company-information-layout"><div><h2>기업정보</h2></div><table class="info-table"><tbody><tr><th scope="row">법인명</th><td>주식회사 에스투에이치 코퍼레이션</td></tr><tr><th scope="row">대표자</th><td>채희철</td></tr><tr><th scope="row">사업자등록번호</th><td>463-87-02632</td></tr><tr><th scope="row">개업일</th><td>2023. 01. 06.</td></tr><tr><th scope="row">주소</th><td>경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호 (다산동, 현대프리미어캠퍼스)</td></tr><tr><th scope="row">대표번호</th><td><a href="tel:18005112">1800-5112</a></td></tr></tbody></table></div></section><section class="company-partner"><div class="wrap company-partner-inner"><div><h2>함께하는 커머스의 시작.</h2><p>셀러와 브랜드를 위한 S2H의 제휴 서비스를 만나보세요.</p></div><div class="company-partner-actions"><a href="seller.html" class="btn">셀러 파트너십</a><a href="brand.html" class="btn">브랜드 파트너십</a></div></div></section></div>
 
 </main>
 <footer class="site-footer" id="footer">
