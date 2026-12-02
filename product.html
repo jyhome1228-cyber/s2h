@@ -85,7 +85,7 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 .product-request-notice{font-size:11px;line-height:1.8;color:#7f8b92;margin-top:13px}
 @media(max-width:750px){.product-modal{padding:10px}.product-dialog{max-height:94dvh}.product-dialog-layout{grid-template-columns:1fr}.product-dialog-preview{padding:22px}.product-dialog-photo{max-width:210px;margin:0 auto}.product-dialog-category{margin-top:14px}.product-dialog-preview h2{font-size:19px}.product-dialog-preview>p:last-child{margin-top:13px}.product-dialog-formarea{padding:26px 22px 28px}.product-dialog-formarea h3{font-size:22px}}
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261126-8">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-2">
 <style>
 
 /* PRODUCT v3 — catalog discovery and compact request dialog */
@@ -184,6 +184,35 @@ body main .product-v3 .catalog-name{line-height:1.45}
 body main .contact-form{border-radius:12px;box-shadow:none}
 @media(max-width:760px){body main .s2h-page-heading{padding:26px 0 20px;gap:16px}body main .s2h-page-heading p{font-size:14px}body main :is(.home-intro,.company-intro,.partnership-benefits,.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:32px!important}body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:28px 48px}body main :is(.business-card,.partner-feature,.service-card){padding:20px}}
 </style>
+<style id="s2h-gallery-phase2">
+body main .product-v3 .catalog-section{padding:38px 0 76px}
+body main .product-v3 .product-heading-line{margin-bottom:22px}
+body main .product-v3 .product-page-title{font-size:clamp(26px,2.5vw,36px);font-weight:650;letter-spacing:-.04em}
+body main .product-v3 .product-heading-line .desc{font-size:15px;color:#515b61;margin:6px 0}
+body main .product-v3 .product-toolbar{margin:0;padding:0 0 12px;border:0;align-items:center;gap:20px}
+body main .product-v3 .product-filters{display:flex;gap:26px;padding:0;align-items:center;flex-wrap:wrap}
+body main .product-v3 .product-filters button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 0 12px;min-height:44px;color:#626b70;font-size:15px;font-weight:500;gap:5px}
+body main .product-v3 .product-filters button.active{background:none;color:var(--ink);border-color:var(--blue);font-weight:650}
+body main .product-v3 .product-filters button:hover{color:var(--blue);background:none}
+body main .product-v3 .filter-count{font-size:11px;color:inherit;opacity:.8}
+body main .product-v3 .product-search-wrap{border:0;border-bottom:1px solid #d8dfe2;border-radius:0;padding:0 4px;max-width:250px}
+body main .product-v3 .catalog-results-bar{border-top:1px solid #e6e9eb;padding:15px 0 18px}
+body main .product-v3 .catalog-sort select{border:0;background:#fff;font-size:14px}
+body main .product-v3 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+body main .product-v3 .catalog-card{border:0;border-radius:0;box-shadow:none;background:transparent;min-width:0;overflow:visible}
+body main .product-v3 .catalog-card-button{border:0;border-radius:0;box-shadow:none;background:transparent;padding:0;gap:0;display:flex;overflow:visible;height:auto;width:100%}
+body main .product-v3 .catalog-card-button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+body main .product-v3 .catalog-photo{width:100%;height:auto;aspect-ratio:3/4;border:0;border-radius:0;background:#f5f5f5;overflow:hidden;position:relative}
+body main .product-v3 .catalog-photo img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+body main .product-v3 .catalog-info{padding:10px 0 0;gap:3px;display:flex;align-items:flex-start}
+body main .product-v3 .catalog-tag{font-size:12px;color:#626b70}
+body main .product-v3 .catalog-name{font-size:15px;font-weight:600;line-height:1.4;letter-spacing:-.02em}
+body main .product-v3 .catalog-action{display:none}
+@media(hover:hover) and (pointer:fine){body main .product-v3 .catalog-card-button:hover .catalog-photo img{transform:scale(1.04)}body main .product-v3 .catalog-card-button:hover .catalog-name{color:var(--blue)}}
+@media(max-width:1050px){body main .product-v3 .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}body main .product-v3 .product-toolbar{align-items:stretch}body main .product-v3 .product-search-wrap{max-width:none}}
+@media(max-width:760px){body main .product-v3 .catalog-section{padding:24px 0 48px}body main .product-v3 .product-filters{flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:thin}body main .product-v3 .product-filters button{font-size:14px;flex:none}body main .product-v3 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}body main .product-v3 .catalog-info{padding:8px 0 0}body main .product-v3 .catalog-name{font-size:14px}}
+@media(prefers-reduced-motion:reduce){body main .product-v3 .catalog-photo img{transition:none}}
+</style>
 </head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
@@ -270,8 +299,8 @@ for(const p of productData){
  const info=document.createElement("div");info.className="catalog-info";
  const tag=document.createElement("span");tag.className="catalog-tag";tag.textContent=p.category;
  const name=document.createElement("strong");name.className="catalog-name";name.textContent=p.name;
- const action=document.createElement("span");action.className="catalog-action";action.textContent="제품 상세 보기";
- info.append(tag,name,action);button.append(visual,info);card.append(button);button.addEventListener("click",()=>openProduct(p));cards.set(p.id,card);
+ 
+ info.append(tag,name);button.append(visual,info);card.append(button);button.addEventListener("click",()=>openProduct(p));cards.set(p.id,card);
 }
 function renderProducts(){
  const query=normalize(queryInput.value);const items=productData.filter(p=>(activeProductCategory==="전체"||p.category===activeProductCategory)&&normalize(p.name).includes(query));
