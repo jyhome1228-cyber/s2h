@@ -23,3 +23,80 @@ body main :is(.co-product-triptych a,.sl-visual>a) img[hidden]{display:none!impo
 body main .s2h-r08-fallback{color:#52656e;font-size:13px;text-align:center;padding:12px}
 @media(max-width:760px){body main .company-r02 .co-product-triptych{gap:5px}body main.seller-r04 .sl-visual-copy{padding:12px}body main.seller-r04 .sl-visual-copy strong{font-size:16px}body main:is(.seller-r04,.brand-r06) .s2h-gallery-photo{aspect-ratio:4/3}body main:is(.seller-r04,.brand-r06) .s2h-gallery-item>strong{font-size:14px}body main .company-r02 .service-visual,body main.seller-r04 .sl-support-visual{aspect-ratio:16/8}}
 @media(prefers-reduced-motion:reduce){body main :is(.co-product-triptych,.sl-visual,.s2h-gallery-photo) img{transition:none!important;transform:none!important}}
+
+/* R09 — typography, spacing, responsive alignment */
+body main .company-r02,body main.seller-r04,body main.brand-r06{--s2h-r09-space:48px;--s2h-r09-gap:24px;--s2h-r09-h1:28px;--s2h-r09-h2:24px}
+body main .company-r02>section,body main.seller-r04>section,body main.brand-r06>section{padding-block:var(--s2h-r09-space)}
+body main .company-r02 .co-intro,body main.seller-r04 .sl-intro,body main.brand-r06 .br-intro{padding-block:30px var(--s2h-r09-space)}
+body main .company-r02 h1,body main.seller-r04 h1,body main.brand-r06 h1{font-size:var(--s2h-r09-h1);line-height:1.3;letter-spacing:-.035em;margin:0 0 24px}
+body main .company-r02 h2,body main.seller-r04>section h2,body main.brand-r06>section h2{font-size:var(--s2h-r09-h2);font-weight:650;line-height:1.4;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+body main :is(.co-intro-copy,.sl-copy,.br-copy) h2{margin-bottom:12px}
+body main .company-r02 :is(.co-heading,.co-identity),body main.seller-r04 .sl-heading,body main.brand-r06 .br-heading{min-width:0}
+body main .company-r02 .co-heading,body main.seller-r04 .sl-heading,body main.brand-r06 .br-heading{margin-bottom:20px}
+body main :is(.company-r02,.seller-r04,.brand-r06) :is(h3,p,dt,dd,strong){word-break:keep-all;overflow-wrap:anywhere}
+body main :is(.co-intro-layout,.sl-intro-grid,.br-intro-layout,.co-information-layout,.sl-prep-layout,.br-prep-layout,.br-value-layout)>*{min-width:0}
+body main .company-r02 .co-intro-layout,body main.seller-r04 .sl-intro-grid,body main.brand-r06 .br-intro-layout{gap:clamp(24px,5vw,64px)}
+body main .company-r02 .co-model{padding-block:var(--s2h-r09-space)}
+body main .company-r02 .metric-select{padding:20px;min-height:174px;gap:8px}
+body main .company-r02 .metric-card:nth-child(1) .metric-select,body main .company-r02 .metric-card:nth-child(5) .metric-select{min-height:188px}
+body main .company-r02 .metric-label,body main .company-r02 .metric-sub{max-width:100%;word-break:keep-all}
+body main .company-r02 .metric-visual{width:36%;right:10px;bottom:8px;opacity:.68}
+body main .company-r02 .metric-select:focus-visible{outline-offset:2px}
+body main .company-r02 .metric-detail{min-height:0}
+body main .company-r02 .co-identity img{margin:20px 0 12px}
+body main .company-r02 .co-information-layout{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(24px,5vw,64px)}
+body main .company-r02 .info-table{table-layout:fixed}
+body main .company-r02 .info-table th{width:28%}
+body main .company-r02 .info-table :is(th,td){overflow-wrap:anywhere;word-break:keep-all}
+body main .company-r02 .co-operations-grid,body main.seller-r04 .sl-support-grid{gap:var(--s2h-r09-gap)}
+body main.seller-r04 .sl-steps,body main.brand-r06 .br-steps{gap:16px}
+body main.seller-r04 .sl-steps li:not(:last-child)::after,body main.brand-r06 .br-steps li:not(:last-child)::after{z-index:0}
+body main.seller-r04 .sl-step-mark,body main.brand-r06 .br-step-mark{z-index:1}
+body main.seller-r04 .sl-final,body main.brand-r06 .br-final{padding-block:28px}
+body main.seller-r04 .sl-final-layout>div,body main.brand-r06 .br-final-layout>div{min-width:0}
+body main.seller-r04 .sl-final-layout .btn,body main.brand-r06 .br-final-layout .btn{flex-shrink:0}
+body main :is(.seller-r04,.brand-r06) .s2h-gallery-item:focus-visible,body main .co-product-triptych a:focus-visible{outline-offset:2px}
+@media(min-width:761px) and (max-width:1050px){
+ body main .company-r02,body main.seller-r04,body main.brand-r06{--s2h-r09-space:40px;--s2h-r09-gap:18px;--s2h-r09-h1:26px;--s2h-r09-h2:23px}
+ body main .company-r02 .co-intro-layout,body main.seller-r04 .sl-intro-grid{grid-template-columns:1fr 1fr;gap:24px}
+ body main .company-r02 .co-flow{gap:5px;grid-template-columns:minmax(0,1fr) 14px minmax(0,1.15fr) 14px minmax(0,1fr) 14px minmax(0,1fr)}
+ body main .company-r02 .co-node{padding-inline:5px;min-height:180px}
+ body main .company-r02 .co-node strong{font-size:15px}
+ body main .company-r02 .co-node p{font-size:12px}
+ body main .company-r02 .co-node .co-node-visual{width:58px;height:50px}
+ body main .company-r02 .metric-select{padding:16px}
+ body main.seller-r04 .sl-visual-copy{padding:12px}
+ body main.seller-r04 .sl-visual-copy strong{font-size:17px}
+ body main.seller-r04 .sl-steps h3,body main.brand-r06 .br-steps h3{font-size:16px}
+ body main.brand-r06 .br-value-list article{grid-template-columns:110px minmax(0,1fr);gap:14px}
+}
+@media(max-width:760px){
+ body main .company-r02,body main.seller-r04,body main.brand-r06{--s2h-r09-space:30px;--s2h-r09-gap:18px;--s2h-r09-h1:24px;--s2h-r09-h2:21px}
+ body main .company-r02 .co-intro,body main.seller-r04 .sl-intro,body main.brand-r06 .br-intro{padding-block:24px 30px}
+ body main .company-r02 h1,body main.seller-r04 h1,body main.brand-r06 h1{margin-bottom:18px}
+ body main .company-r02 .co-intro-layout,body main.seller-r04 .sl-intro-grid,body main.brand-r06 .br-intro-layout,body main .company-r02 .co-information-layout{grid-template-columns:1fr;gap:20px}
+ body main :is(.co-intro-copy,.sl-copy,.br-copy) h2 br{display:none}
+ body main .company-r02 .co-heading,body main.seller-r04 .sl-heading,body main.brand-r06 .br-heading{margin-bottom:16px}
+ body main .company-r02 .co-flow .co-connector::before{animation:none!important}
+ body main .company-r02 .metric-select,body main .company-r02 .metric-card:nth-child(1) .metric-select,body main .company-r02 .metric-card:nth-child(5) .metric-select{padding:14px 12px;min-height:148px}
+ body main .company-r02 .metric-visual{width:42%;max-width:85px;right:4px;bottom:4px;opacity:.55}
+ body main .company-r02 .metric-label{font-size:13px}
+ body main .company-r02 .metric-sub{font-size:12px}
+ body main .company-r02 .info-table th{width:32%}
+ body main .company-r02 .co-identity img{width:128px;margin-top:14px}
+ body main .company-r02 .co-path-grid a{padding:18px 14px}
+ body main.seller-r04 .sl-actions,body main.brand-r06 .br-actions{gap:8px}
+ body main.seller-r04 .sl-actions .btn,body main.brand-r06 .br-actions .btn{flex:1 1 auto;padding:11px 12px;font-size:13px}
+ body main.seller-r04 .sl-visual-copy p{font-size:12px}
+ body main.seller-r04 .sl-steps,body main.brand-r06 .br-steps{gap:16px}
+ body main.seller-r04 .sl-prep-list>div,body main.brand-r06 .br-checklist>div{grid-template-columns:88px minmax(0,1fr);gap:10px}
+ body main.seller-r04 .sl-prep-list dd,body main.brand-r06 .br-checklist dd{font-size:14px}
+ body main.seller-r04 .sl-gallery-heading,body main.brand-r06 .br-gallery-heading{align-items:start;gap:8px}
+ body main.seller-r04 .sl-final-layout,body main.brand-r06 .br-final-layout{gap:14px}
+}
+@media(max-width:360px){
+ body main.seller-r04 .sl-visual{grid-template-columns:1fr}
+ body main.seller-r04 .sl-visual>a{aspect-ratio:16/9}
+ body main.brand-r06 .br-value-list article{grid-template-columns:82px minmax(0,1fr);gap:10px}
+ body main .company-r02 .metric-select{padding:12px 9px}
+}
