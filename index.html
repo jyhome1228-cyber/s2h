@@ -154,7 +154,7 @@ body{font-family:Pretendard,"Noto Sans KR",Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){.fade-in{animation:none}.business-card,.home-partnership-links a{transition:none}}
 
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-2">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-4">
 <style id="s2h-public-redesign">
 /* Public website redesign — compact editorial layout */
 body main .s2h-page-heading{width:min(var(--site-max,1440px),calc(100% - var(--site-gutter,32px)*2));margin:0 auto;padding:42px 0 26px;border-bottom:1px solid #e3e8eb;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:none;min-height:0}
@@ -270,7 +270,7 @@ const motion=matchMedia("(prefers-reduced-motion: reduce)"),finePointer=matchMed
 for(const item of featuredProducts){
  const card=document.createElement("a");card.className="home-product-card";card.href="product.html?product="+encodeURIComponent(item.id);card.setAttribute("aria-label",item.name+" 제품 상세 보기");
  const photo=document.createElement("div");photo.className="home-product-image";
- const img=document.createElement("img");img.src=item.image;img.alt="";img.loading="lazy";img.decoding="async";img.width=480;img.height=480;
+ const img=document.createElement("img");img.src=item.image;img.alt="";img.loading=productTrack.children.length<4?"eager":"lazy";img.decoding="async";img.width=480;img.height=480;
  img.addEventListener("error",()=>{photo.textContent="이미지 준비 중";photo.style.display="grid";photo.style.placeItems="center";photo.style.color="#52656e"},{once:true});
  photo.append(img);const category=document.createElement("span");category.className="home-product-category";category.textContent=item.category;const name=document.createElement("strong");name.className="home-product-name";name.textContent=item.name;card.append(photo,category,name);productTrack.append(card);
 }
@@ -303,5 +303,5 @@ document.addEventListener("visibilitychange",schedule);window.addEventListener("
 if("ResizeObserver" in window)new ResizeObserver(()=>{measure();schedule()}).observe(productWindow);
 measure();syncPause();
 </script>
-<script src="assets/s2h-motion.js?v=20261126-8" defer></script>
+<script src="assets/s2h-motion.js?v=20261202-4" defer></script>
 </body></html>
