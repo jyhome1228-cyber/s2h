@@ -207,155 +207,85 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 @media(prefers-reduced-motion:reduce){.metric-select,.company-v2 .service-section .service-card{transition:none}.company-v2 .service-section .service-card.s2h-pending{opacity:1;translate:none}}
 
 </style>
-<style id="s2h-public-redesign">
-/* Public website redesign — compact editorial layout */
-body main .s2h-page-heading{width:min(var(--site-max,1440px),calc(100% - var(--site-gutter,32px)*2));margin:0 auto;padding:42px 0 26px;border-bottom:1px solid #e3e8eb;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:none;min-height:0}
-body main .s2h-page-heading h1{font-size:clamp(28px,3vw,42px);line-height:1.2;letter-spacing:-.045em;margin:0;font-weight:700}
-body main .s2h-page-heading p{margin:9px 0 0;font-size:15px;line-height:1.65;color:#46565f;word-break:keep-all}
-body main .s2h-page-actions{display:flex;gap:8px;flex-wrap:wrap}
-body main .s2h-page-actions .btn{border-radius:8px;padding:12px 18px;min-height:44px;font-size:14px;gap:8px}
-body main .s2h-page-actions .partner-primary-cta{background:var(--blue);color:#fff;border-color:var(--blue)}
-body .top .desktop-nav a::after{display:none!important}
-body .top .desktop-nav a:hover,body .top .desktop-nav a[aria-current="page"]{color:var(--blue)}
-body main :is(.section-title,.partner-head,.service-heading){font-size:clamp(27px,3vw,40px);letter-spacing:-.04em;line-height:1.3}
-body main :is(.home-intro,.company-intro,.partnership-benefits){padding-block:40px 56px!important}
-body main :is(.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:56px!important}
-body main :is(.business-card,.partner-feature,.partner-step,.service-card,.metric-select){border:1px solid #e2e7ea;border-radius:10px;box-shadow:none;background:#fff}
-body main :is(.business-card,.partner-feature,.service-card){min-height:0;padding:26px}
-body main :is(.business-card,.partner-feature,.service-card) h3{font-size:20px;line-height:1.4;letter-spacing:-.025em}
-body main :is(.partner-feature,.business-card,.catalog-card):hover{border-color:#a7cbd5}
-body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:42px 70px}
-body main .product-v3 .product-page-title{font-size:clamp(28px,3vw,42px);line-height:1.2;margin:0 0 10px;letter-spacing:-.045em}
-body main .product-v3 .product-toolbar{margin-top:22px;gap:16px}
-body main .product-v3 .product-filters button{background:#fff;border:1px solid #dfe5e8;color:#34434a;border-radius:8px;min-height:42px}
-body main .product-v3 .product-filters button.active{background:var(--blue);border-color:var(--blue);color:#fff}
-body main .product-v3 .catalog-card{border-radius:10px;border:1px solid #e2e7ea;box-shadow:none}
-body main .product-v3 .catalog-name{line-height:1.45}
-body main .contact-form{border-radius:12px;box-shadow:none}
-@media(max-width:760px){body main .s2h-page-heading{padding:26px 0 20px;gap:16px}body main .s2h-page-heading p{font-size:14px}body main :is(.home-intro,.company-intro,.partnership-benefits,.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:32px!important}body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:28px 48px}body main :is(.business-card,.partner-feature,.service-card){padding:20px}}
-</style>
-<style id="s2h-phase3">
-body main .s2h-page-heading{padding:36px 0 24px}
-body main .company-v2 .company-intro{padding-block:36px 48px!important}
-body main .company-v2 .company-intro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:7%;align-items:start}
-body main .company-v2 .company-intro-grid h2{font-size:clamp(29px,3vw,42px);margin:0;line-height:1.3}
-body main .company-v2 .company-copy p{font-size:16px;line-height:1.8;margin:0 0 16px;color:#515b61}
-body main .company-v2 .company-stats{background:#f6f7f8;border-block:1px solid #e2e6e8}
-body main .company-v2 .performance-header h2{font-size:clamp(26px,2.6vw,36px);margin:0 0 8px}
-body main .company-v2 .metric-grid{gap:20px;grid-template-columns:repeat(5,minmax(0,1fr))}
-body main .company-v2 .metric-select{min-height:150px;background:none;border:0;border-top:2px solid #cbd4d8;border-radius:0;padding:18px 0;gap:12px;color:var(--ink)}
-body main .company-v2 .metric-select.is-active{border-top-color:var(--blue);background:none;color:var(--ink)}
-body main .company-v2 .metric-value,body main .company-v2 .metric-select.is-active .metric-value{color:var(--blue);font-size:clamp(30px,3vw,44px)}
-body main .company-v2 .metric-label{font-size:14px;color:var(--ink)}
-body main .company-v2 .metric-sub,body main .company-v2 .metric-select.is-active .metric-sub{color:#515b61;font-size:13px}
-body main .company-v2 .metric-select:not(.is-active):hover{background:none;border-top-color:var(--blue)}
-body main .company-v2 .metric-detail{border:0;border-left:2px solid var(--blue);background:#fff;border-radius:0;padding:18px 20px;margin:8px 0 0}
-body main .company-v2 .service-cards{gap:24px}
-body main .company-v2 .service-section .service-card{background:none;border:0;border-top:1px solid #d3dade;border-radius:0;padding:24px 0;min-height:0;box-shadow:none;transform:none}
-body main .company-v2 .service-section .service-card:hover{transform:none;border-top-color:var(--blue)}
-body main .company-v2 .service-section .service-card .service-icon{width:42px;height:42px;margin-bottom:16px}
-body main .company-v2 .service-section .service-card h3{font-size:20px;margin:0 0 10px}
-body main .company-v2 .service-section .service-card p{font-size:15px;line-height:1.7}
-body main .company-v2 .company-information{border-top:1px solid #e2e6e8;background:white}
-body main .company-v2 .company-information h2{font-size:clamp(26px,2.5vw,34px)}
-body main .company-v2 .info-table{margin-top:0;border-top:1px solid #cbd4d8}
-body main .company-v2 .info-table :is(th,td){padding:16px 12px;font-size:15px;background:none}
-body main .company-v2 .company-partner{background:#f6f7f8;color:var(--ink);border-top:1px solid #e2e6e8}
-body main .company-v2 .company-partner-inner{padding-block:36px}
-body main .company-v2 .company-partner h2{color:var(--ink);font-size:clamp(25px,2.4vw,32px)}
-body main .company-v2 .company-partner p{color:#515b61}
-body main .company-v2 .company-partner-actions .btn{background:white;border:1px solid #cbd4d8;color:var(--ink);border-radius:4px}
-body main .company-v2 .company-partner-actions .btn:hover{color:var(--blue);border-color:var(--blue)}
-@media(max-width:1050px){body main .company-v2 .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){body main .s2h-page-heading{padding:24px 0 20px}body main .company-v2 .company-intro{padding-block:28px 32px!important}body main .company-v2 .company-intro-grid{grid-template-columns:1fr;gap:20px}body main .company-v2 .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}body main .company-v2 .metric-select{min-height:120px;padding:14px 0}body main .company-v2 .service-cards{grid-template-columns:1fr;gap:12px}body main .company-v2 .info-table :is(th,td){font-size:13px;padding:12px 6px}}
-</style>
-<style id="s2h-company-editorial-v4">
-body main .company-v2 .company-intro{padding-block:36px 46px!important}
-body main .company-v2 .company-intro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;align-items:start}
-body main .company-v2 .company-intro-grid h2{font-size:28px!important;line-height:1.45!important;font-weight:650!important;margin:0 0 14px}
-body main .company-v2 .company-intro-lead{font-size:15px;color:var(--blue);font-weight:600;margin:0}
-body main .company-v2 .company-copy p{font-size:16px;line-height:1.75;color:#414b51;margin:0 0 14px}
-body main .company-inline-link{font-size:14px;display:inline-flex;border-bottom:1px solid #b9c6cc;padding:5px 0;font-weight:600}
-body main .company-inline-link:hover{color:var(--blue);border-color:var(--blue)}
-body main .company-connection{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1.2fr) 48px minmax(0,1fr);align-items:center;margin-top:36px;padding:26px 0;border-block:1px solid #e1e6e8;gap:12px}
-body main .connection-unit{text-align:center;min-width:0;padding:15px 8px}
-body main .connection-unit>span{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;color:#657078;margin-bottom:8px}
-body main .connection-unit strong{display:block;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:-.03em}
-body main .connection-unit p{font-size:13px;color:#515b61;margin:8px 0 0}
-body main .connection-core{background:#f1f7f9;padding:24px 12px;border-radius:4px}
-body main .connection-core img{display:block;width:120px;height:auto;margin:0 auto}
-body main .connection-line{height:1px;background:#9eb9c3;position:relative}
-body main .connection-line::before,body main .connection-line::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);position:absolute;top:-2px}
-body main .connection-line::before{left:0}body main .connection-line::after{right:0}
-body main .company-v2 .company-stats{background:#f6f7f8;padding-block:44px!important;border:0}
-body main .company-v2 .performance-header{margin-bottom:24px}
-body main .company-v2 .metric-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#dde3e6;border:1px solid #dde3e6}
-body main .company-v2 .metric-card{grid-column:span 2;background:#fff}
-body main .company-v2 .metric-card:nth-child(1),body main .company-v2 .metric-card:nth-child(5){grid-column:span 3;grid-row:1}
-body main .company-v2 .metric-select{background:#fff;border:0;border-radius:0;padding:22px 24px;min-height:142px;gap:10px;justify-content:flex-start;position:relative}
-body main .company-v2 .metric-select.is-active{background:#edf6f8;border:0}
-body main .company-v2 .metric-select.is-active::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--blue)}
-body main .company-v2 .metric-label{font-size:14px;font-weight:600}
-body main .company-v2 .metric-value,body main .company-v2 .metric-select.is-active .metric-value{font-size:32px!important;color:#007a9e}
-body main .company-v2 .metric-card:nth-child(1) .metric-value,body main .company-v2 .metric-card:nth-child(5) .metric-value{font-size:40px!important}
-body main .company-v2 .metric-sub{font-size:13px}
-body main .company-v2 .metric-detail{background:transparent;border:0;padding:14px 0 0;margin:0;min-height:68px}
-body main .company-v2 .metric-detail strong{font-size:14px}
-body main .company-v2 .metric-detail p{font-size:14px;margin:4px 0;color:#515b61}
-body main .company-v2 .performance-note{font-size:12px;margin:12px 0 0}
-body main .company-v2 .service-section{padding-block:44px!important}
-body main .company-v2 .service-heading{margin:0 0 24px}
-body main .company-v2 .service-cards{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid #dce2e5}
-body main .company-v2 .service-section .service-card{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.8fr);gap:24px;align-items:center;border:0;border-bottom:1px solid #dce2e5;background:#fff;padding:22px 0}
-body main .company-v2 .service-section .service-card .service-icon{margin:0;width:38px;height:38px}
-body main .company-v2 .service-section .service-card h3{font-size:18px;margin:0}
-body main .company-v2 .service-section .service-card p{margin:0;font-size:15px}
-@media(max-width:760px){body main .company-v2 .company-intro-grid{grid-template-columns:1fr;gap:20px}body main .company-v2 .company-intro-grid h2{font-size:24px!important}body main .company-connection{grid-template-columns:1fr;gap:4px;margin-top:24px;padding:14px 0}body main .connection-line{height:18px;width:1px;justify-self:center}body main .connection-line::before,body main .connection-line::after{left:-2px;right:auto;top:0}body main .connection-line::after{top:auto;bottom:0}body main .connection-unit{padding:10px}body main .connection-core{padding:16px}body main .company-v2 .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body main .company-v2 .metric-card{grid-column:span 1;grid-row:auto}body main .company-v2 .metric-card:nth-child(1),body main .company-v2 .metric-card:nth-child(5){grid-column:span 1;grid-row:1}body main .company-v2 .metric-select{padding:16px 12px;min-height:120px}body main .company-v2 .metric-card:nth-child(1) .metric-value,body main .company-v2 .metric-card:nth-child(5) .metric-value{font-size:30px!important}body main .company-v2 .service-section .service-card{grid-template-columns:40px minmax(0,1fr);gap:8px 12px;padding:18px 0}body main .company-v2 .service-section .service-card .service-icon{grid-row:1/3}body main .company-v2 .service-section .service-card p{grid-column:2}}
-</style>
-<style id="s2h-company-infographic">
-body main .company-v2 .company-stats{background:#fff;border-top:1px solid #e3e9ec;padding-block:48px!important}
-body main .company-v2 .metric-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;background:none;border:0}
-body main .company-v2 .metric-card{background:none;grid-column:span 2}
-body main .company-v2 .metric-card:nth-child(1),body main .company-v2 .metric-card:nth-child(5){grid-column:span 3;grid-row:1}
-body main .company-v2 .metric-select{position:relative;overflow:hidden;min-height:202px;padding:23px;gap:8px;border:1px solid #e0e9ed;border-radius:10px;background:linear-gradient(145deg,#f6fbfc,#eaf4f7);justify-content:flex-start}
-body main .company-v2 .metric-select.is-active{border:1px solid #0089b3;background:linear-gradient(145deg,#f3fafc,#dbeef4)}
-body main .company-v2 .metric-select.is-active::after{display:none}
-body main .company-v2 .metric-select:not(.is-active):hover{background:#e8f4f7;border-color:#0089b3}
-body main .company-v2 .metric-label,body main .company-v2 .metric-value,body main .company-v2 .metric-sub{position:relative;z-index:1;max-width:100%}
-body main .company-v2 .metric-value{font-size:34px!important}
-body main .company-v2 .metric-card:nth-child(1) .metric-value,body main .company-v2 .metric-card:nth-child(5) .metric-value{font-size:40px!important}
-body main .company-v2 .metric-visual{display:block;position:absolute;right:10px;bottom:8px;width:42%;max-width:220px;color:#0089b3;pointer-events:none;opacity:.9}
-body main .company-v2 .metric-visual svg{display:block;width:100%;height:auto}
-body main .company-v2 .metric-detail{padding:16px 0 0;min-height:64px}
-body main .company-v2 .service-section{background:#f6f8f9;padding-block:48px!important}
-body main .company-v2 .service-heading{margin:0 0 8px}
-body main .company-v2 .service-lead{font-size:15px;color:#515b61;margin:0 0 24px}
-body main .company-v2 .service-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border:0}
-body main .company-v2 .service-section .service-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;background:#fff;border:1px solid #e2e9ec;border-radius:10px;overflow:hidden;padding:0;min-height:0}
-body main .company-v2 .service-section .service-card:hover{border-color:#99c9d7;transform:none}
-body main .company-v2 .service-visual{background:linear-gradient(145deg,#eff8fa,#e1eff4);aspect-ratio:16/8;display:grid;place-items:center}
-body main .company-v2 .service-visual svg{width:100%;height:100%;max-height:180px}
-body main .company-v2 .service-section .service-card h3{padding:20px 22px 0;font-size:19px;margin:0}
-body main .company-v2 .service-section .service-card p{padding:8px 22px 22px;margin:0;font-size:15px}
-@media(max-width:1050px){body main .company-v2 .metric-visual{width:37%;opacity:.75}}
-@media(max-width:760px){body main .company-v2 .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body main .company-v2 .metric-card,body main .company-v2 .metric-card:nth-child(1),body main .company-v2 .metric-card:nth-child(5){grid-column:span 1;grid-row:auto}body main .company-v2 .metric-card:last-child{grid-column:1/-1}body main .company-v2 .metric-select{min-height:165px;padding:15px 12px}body main .company-v2 .metric-value,body main .company-v2 .metric-card:nth-child(1) .metric-value,body main .company-v2 .metric-card:nth-child(5) .metric-value{font-size:28px!important}body main .company-v2 .metric-visual{width:46%;right:5px;bottom:3px;max-width:120px;opacity:.8}body main .company-v2 .service-cards{grid-template-columns:1fr;gap:14px}body main .company-v2 .service-visual{aspect-ratio:16/7}body main .company-v2 .company-stats,body main .company-v2 .service-section{padding-block:32px!important}}
+
+
+
+
+<style id="s2h-company-r02">
+body main .company-r02{--co-line:#e1e6e8;--co-text:#49545b;color:#171c20}
+body main .company-r02 section{padding:48px 0}
+body main .company-r02 .co-intro{padding:32px 0 48px}
+body main .company-r02 h1{font-size:28px;line-height:1.3;letter-spacing:-.04em;margin:0 0 24px;font-weight:650}
+body main .company-r02 h2{font-size:25px;line-height:1.4;letter-spacing:-.04em;font-weight:650;margin:0 0 8px}
+body main .company-r02 p{font-size:15px;line-height:1.75;color:var(--co-text);margin:0}
+body main .co-intro-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:7%}
+body main .co-intro-copy h2{margin-bottom:16px}
+body main .co-intro-copy p{max-width:520px;font-size:16px}
+body main .co-link{display:inline-flex;padding:8px 0;margin-top:14px;font-size:14px;font-weight:600;border-bottom:1px solid #b8c7ce}
+body main .co-link:hover{color:var(--blue);border-color:var(--blue)}
+body main .co-product-triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body main .co-product-triptych a{display:block;aspect-ratio:4/5;overflow:hidden;background:#f5f6f7}
+body main .co-product-triptych img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+body main .co-product-triptych a:hover img{transform:scale(1.035)}
+body main .co-heading{margin-bottom:24px}
+body main .co-model{border-block:1px solid var(--co-line);background:#f6f8f9}
+body main .co-flow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr) 24px minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:10px}
+body main .co-node{min-width:0;padding:20px 10px;text-align:center;background:white;border:1px solid var(--co-line);min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+body main .co-node span{font-size:11px;color:#626f75;letter-spacing:.05em}
+body main .co-node strong{font-size:17px;line-height:1.45;font-weight:650}
+body main .co-node p{font-size:13px}
+body main .co-node.co-core{background:#eaf5f8;border-color:#b9dce5}
+body main .co-core img{width:105px;height:auto}
+body main .co-connector{height:1px;background:#8cb7c5}
+body main .company-r02 .metric-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+body main .company-r02 .metric-card{min-width:0;background:none}
+body main .company-r02 .metric-select{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;width:100%;min-height:180px;height:100%;border:1px solid var(--co-line);background:#fff;border-radius:6px;padding:18px;text-align:left;color:#171c20;position:relative;overflow:hidden}
+body main .company-r02 .metric-select.is-active{border-color:#0089b3;background:#f2f9fb;color:#171c20}
+body main .company-r02 .metric-label{font-size:14px;font-weight:600}
+body main .company-r02 .metric-value,body main .company-r02 .metric-select.is-active .metric-value{color:#007a9e;font-size:32px;line-height:1.15;letter-spacing:-.045em;font-weight:650}
+body main .company-r02 .metric-value small{font-size:13px;font-weight:500}
+body main .company-r02 .metric-sub,body main .company-r02 .metric-select.is-active .metric-sub{font-size:12px;color:var(--co-text)}
+body main .company-r02 .metric-visual{display:block;width:90px;margin-left:auto;margin-top:auto;opacity:.8}
+body main .company-r02 .metric-visual svg{width:100%;height:auto;display:block}
+body main .company-r02 .metric-detail{border:0;border-left:2px solid #0089b3;border-radius:0;background:#f6f8f9;padding:12px 16px;margin-top:14px}
+body main .company-r02 .metric-detail strong{font-size:14px}
+body main .company-r02 .metric-detail p{font-size:14px;margin:4px 0 0}
+body main .company-r02 .performance-note{font-size:12px;margin-top:12px}
+body main .co-operations{background:#f6f8f9;border-block:1px solid var(--co-line)}
+body main .co-operations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+body main .company-r02 .service-card{display:block;opacity:1;translate:none;transform:none;background:transparent;border:0;padding:0;min-height:0;box-shadow:none;color:#171c20}
+body main .company-r02 .service-card::before{display:none}
+body main .company-r02 .service-card:hover{transform:none;box-shadow:none;color:#171c20}
+body main .company-r02 .service-visual{background:#e8f3f7;aspect-ratio:16/8;display:grid;place-items:center}
+body main .company-r02 .service-visual svg{width:100%;height:100%;max-height:180px}
+body main .company-r02 .service-card h3{font-size:19px;margin:16px 0 7px;font-weight:650}
+body main .company-r02 .service-card p,body main .company-r02 .service-card:hover p{font-size:15px;color:var(--co-text)}
+body main .co-information-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:7%;align-items:start}
+body main .co-identity img{display:block;width:155px;height:auto;margin:28px 0 16px}
+body main .co-identity strong{display:block;font-size:17px;margin-bottom:4px}
+body main .company-r02 .info-table{width:100%;border:0;border-top:1px solid #b9c6cc;border-collapse:collapse;margin:0}
+body main .company-r02 .info-table :is(th,td){border:0;border-bottom:1px solid var(--co-line);background:none;padding:14px 8px;font-size:14px;line-height:1.65;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+body main .company-r02 .info-table th{width:26%;font-weight:500;color:#52616a}
+body main .co-pathways{border-top:1px solid var(--co-line);background:#f6f8f9}
+body main .co-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+body main .co-path-grid a{display:block;border-top:1px solid #b9c7ce;background:#fff;padding:22px;transition:border-color .2s}
+body main .co-path-grid a:hover{border-color:var(--blue)}
+body main .co-path-grid span{display:block;font-size:12px;color:var(--blue);font-weight:600;margin-bottom:8px}
+body main .co-path-grid strong{font-size:19px;display:block;margin-bottom:10px;letter-spacing:-.03em}
+body main .co-path-grid p{font-size:14px}
+@media(max-width:1050px){body main .company-r02 .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){body main .company-r02 section{padding:32px 0}body main .company-r02 .co-intro{padding:24px 0 32px}body main .company-r02 h1{font-size:24px;margin-bottom:20px}body main .company-r02 h2{font-size:22px}body main .co-intro-layout,body main .co-information-layout{grid-template-columns:1fr;gap:22px}body main .co-product-triptych{gap:8px}body main .co-flow{grid-template-columns:1fr;gap:6px}body main .co-node{min-height:0;padding:14px}body main .co-connector{height:15px;width:1px;justify-self:center}body main .company-r02 .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body main .company-r02 .metric-card:last-child{grid-column:1/-1}body main .company-r02 .metric-select{padding:14px;min-height:156px}body main .company-r02 .metric-value,body main .company-r02 .metric-select.is-active .metric-value{font-size:28px}body main .co-operations-grid,body main .co-path-grid{grid-template-columns:1fr;gap:18px}body main .co-identity img{margin-top:16px}body main .company-r02 .info-table :is(th,td){font-size:13px;padding:10px 4px}}
+@media(prefers-reduced-motion:reduce){body main .co-product-triptych img{transition:none}}
 </style>
 </head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
 <a class="s2h-skip" href="#main-content">본문 바로가기</a>
 <header class="top"><div class="top-inner"><a href="index.html" class="logo" aria-label="S2H 홈페이지"><img src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></a><nav class="desktop-nav" aria-label="주요 메뉴"><a href="company.html" aria-current="page">COMPANY</a><a href="product.html">PRODUCT</a><a href="seller.html">SELLER</a><a href="brand.html">BRAND</a><a href="contact.html">CONTACT</a></nav></div></header>
-<main id="main-content" tabindex="-1">
-<div class="route active company-v2" data-route="company">
-<header class="s2h-page-heading"><div><h1>회사소개</h1></div></header>
-<section class="content-section company-intro"><div class="wrap company-intro-grid"><div><h2 class="section-title">상품의 가치를 발견하고,<br>새로운 판매 기회를 연결합니다.</h2><p class="company-intro-lead">인플루언서 커머스 전문 파트너</p></div><div class="company-copy"><p>S2H Corporation은 식품, 리빙, 뷰티 등 제조사의 상품을 셀러에게 공동구매로 제안하고 운영하는 온라인 벤더 사업 법인입니다.</p><p>100여 개 이상의 상품군을 바탕으로 다양한 제품을 발굴하고, 브랜드와 셀러의 공동 성장을 지원합니다.</p><a class="company-inline-link" href="product.html">취급 제품 보기</a></div></div><div class="wrap company-connection"><div class="connection-unit"><span>BRAND</span><strong>브랜드·제조사</strong><p>상품 및 공급 제안</p></div><div class="connection-line" aria-hidden="true"></div><div class="connection-unit connection-core"><img src="assets/logo.svg" alt="S2H Corporation" width="132" height="46"><p>상품 소싱 · 매칭 · 운영</p></div><div class="connection-line" aria-hidden="true"></div><div class="connection-unit"><span>SELLER</span><strong>셀러·인플루언서</strong><p>콘텐츠 및 공동구매 판매</p></div></div></section>
-<section class="company-stats content-section" aria-labelledby="performanceTitle">
-<div class="wrap">
-  <div class="performance-header company-reveal">
-    <div><h2 id="performanceTitle">주요 사업 성과</h2><p class="performance-heading-desc">S2H의 파트너 네트워크 및 사업 실적</p></div>
-    
-  </div>
-  <div class="metric-grid" id="performanceCards" aria-label="S2H 성과 지표">
+<main id="main-content" tabindex="-1"><div class="route active company-r02" data-route="company">
+<section class="co-intro"><div class="wrap"><h1>회사소개</h1><div class="co-intro-layout"><div class="co-intro-copy"><h2>상품의 가치를 발견하고,<br>브랜드와 셀러를 연결합니다.</h2><p>S2H Corporation은 제조사의 상품을 셀러에게 공동구매로 제안하고 운영하는 인플루언서 커머스 전문 기업입니다. 식품, 건강식품, 뷰티, 리빙 등 다양한 제품을 발굴하고 새로운 판매 기회를 연결합니다.</p><a class="co-link" href="product.html">취급 제품 살펴보기</a></div><div class="co-product-triptych"><a href="product.html?product=26" aria-label="똑순이 아구찜 제품 보기"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011204-image-6f016b73.webp" alt="똑순이 아구찜" width="480" height="600" decoding="async"></a><a href="product.html?product=77" aria-label="이투비 슈퍼오일3 제품 보기"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012404-3-4c0d5809.webp" alt="이투비 슈퍼오일3" width="480" height="600" decoding="async"></a><a href="product.html?product=61" aria-label="쎄담 프로더마 포켓패드 제품 보기"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012356-image-5fff2d10.webp" alt="쎄담 프로더마 포켓패드" width="480" height="600" decoding="async"></a></div></div></div></section>
+<section class="co-model"><div class="wrap"><div class="co-heading"><h2>비즈니스 모델</h2><p>상품 공급부터 소비자에게 전달되는 과정까지 연결합니다.</p></div><div class="co-flow"><div class="co-node"><span>BRAND</span><strong>브랜드·제조사</strong><p>제품 및 공급 조건</p></div><div class="co-connector" aria-hidden="true"></div><div class="co-node co-core"><img src="assets/logo.svg" alt="S2H" width="132" height="46"><strong>소싱 · 매칭 · 운영</strong><p>공동구매 협업 지원</p></div><div class="co-connector" aria-hidden="true"></div><div class="co-node"><span>SELLER</span><strong>셀러·인플루언서</strong><p>콘텐츠 및 판매</p></div><div class="co-connector" aria-hidden="true"></div><div class="co-node"><span>CUSTOMER</span><strong>소비자</strong><p>상품 구매</p></div></div></div></section>
+<section class="co-performance" aria-labelledby="performanceTitle"><div class="wrap"><div class="co-heading"><h2 id="performanceTitle">사업 성과</h2><p>파트너 네트워크와 기존 사업 실적</p></div><div class="metric-grid" id="performanceCards" aria-label="S2H 성과 지표">
 <article class="metric-card"><button type="button" class="metric-select is-active" aria-pressed="true" aria-controls="metricDetail"><span class="metric-label">인플루언서 네트워크</span><span class="metric-value"><span data-count="2000">2,000</span><small>명</small></span><span class="metric-sub">진행 인플루언서 수</span><span class="metric-visual"><svg viewBox="0 0 220 116" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1" opacity=".32"><path d="M110 58 43 24M110 58 177 24M110 58 34 88M110 58 186 88M110 58 110 12M110 58 110 104"/><circle cx="110" cy="58" r="38"/><circle cx="110" cy="58" r="52" stroke-dasharray="2 5"/></g><g fill="#d9edf3" stroke="#0089b3"><circle cx="43" cy="24" r="12"/><circle cx="177" cy="24" r="12"/><circle cx="34" cy="88" r="12"/><circle cx="186" cy="88" r="12"/><circle cx="110" cy="12" r="7"/><circle cx="110" cy="104" r="7"/></g><circle cx="110" cy="58" r="24" fill="#0089b3"/><g stroke="white" stroke-width="2"><circle cx="110" cy="51" r="6"/><path d="M98 70v-3a12 12 0 0 1 24 0v3"/></g></svg></span></button><p class="metric-source">S2H 소개자료에 기재된 진행 인플루언서 수입니다. 다양한 셀러 채널과의 공동구매 협업을 소개하는 지표입니다.</p></article>
 <article class="metric-card"><button type="button" class="metric-select" aria-pressed="false" aria-controls="metricDetail"><span class="metric-label">인플루언서 평균 팔로워</span><span class="metric-value"><span data-count="8">8</span><small>만 명</small></span><span class="metric-sub">1인당 평균 팔로워 수</span><span class="metric-visual"><svg viewBox="0 0 220 116" fill="none" aria-hidden="true"><g stroke="#0089b3" stroke-width="1.5"><rect x="89" y="12" width="48" height="88" rx="9" fill="#e4f2f6"/><path d="M101 23h24M106 90h14"/><circle cx="113" cy="49" r="9" fill="#fff"/><path d="M97 73a16 16 0 0 1 32 0" fill="#fff"/><path d="M60 37h22M145 37h22M53 77h29M145 77h28" stroke-dasharray="3 4"/></g><g fill="#0089b3"><circle cx="51" cy="37" r="6"/><circle cx="176" cy="37" r="6"/><circle cx="44" cy="77" r="6"/><circle cx="182" cy="77" r="6"/></g></svg></span></button><p class="metric-source">소개자료에 기재된 인플루언서 1인당 평균 팔로워 규모입니다. 채널과 고객의 특성에 맞는 상품 제안을 지향합니다.</p></article>
 <article class="metric-card"><button type="button" class="metric-select" aria-pressed="false" aria-controls="metricDetail"><span class="metric-label">거래처 판매 성과</span><span class="metric-value"><span data-count="5">5</span><small>억 원</small></span><span class="metric-sub">거래처 월 평균 매출액</span><span class="metric-visual"><svg viewBox="0 0 220 116" fill="none" aria-hidden="true"><g stroke="#0089b3" stroke-width="1.5"><rect x="59" y="25" width="102" height="78" rx="8" fill="#e5f2f6"/><path d="M59 46h102M83 16v18M137 16v18"/><rect x="79" y="59" width="62" height="30" rx="4" fill="white"/><path d="M88 74h44"/><circle cx="110" cy="74" r="9" fill="#e5f2f6"/><path d="m106 74 3 3 6-6"/></g></svg></span></button><p class="metric-source">기존 소개자료 기준 거래처 월 평균 매출액입니다. 개별 거래처의 실적이나 향후 매출을 보장하는 수치는 아닙니다.</p></article>
@@ -364,14 +294,10 @@ body main .company-v2 .service-section .service-card p{padding:8px 22px 22px;mar
 </div><div id="metricDetail" class="metric-detail" hidden aria-live="polite"><div><strong id="metricDetailTitle"></strong><p id="metricDetailText"></p></div></div>
   <p class="performance-note">S2H 기존 회사소개 자료 기준. 지표별 집계 기간 및 산정 기준은 확인 중입니다.</p>
 </div></section>
-<section class="content-section service-section"><div class="wrap"><h2 class="service-heading">공동구매 운영 서비스</h2><p class="service-lead">판매 운영부터 물류·결제, 정산까지 연결되는 지원 체계</p><div class="service-cards">
-<article class="service-card"><div class="service-visual"><svg viewBox="0 0 280 160" fill="none" aria-hidden="true"><rect x="65" y="22" width="150" height="112" rx="10" fill="#fff" stroke="#86b9cb"/><path d="M65 44h150" stroke="#86b9cb"/><g fill="#8fc7d8"><circle cx="77" cy="33" r="3"/><circle cx="88" cy="33" r="3"/><circle cx="99" cy="33" r="3"/></g><rect x="81" y="58" width="45" height="56" rx="4" fill="#e4f2f6"/><path d="M139 63h58M139 76h43M139 89h58M139 102h30" stroke="#9ab9c5" stroke-width="3" stroke-linecap="round"/><circle cx="125" cy="112" r="19" fill="#0089b3"/><path d="m117 112 5 5 10-10" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg></div><h3>판매 피드 모니터링</h3><p>진행 전·진행 중·진행 후의 판매 피드를 모니터링해 공동구매 운영 상황을 점검합니다.</p></article>
-<article class="service-card"><div class="service-visual"><svg viewBox="0 0 280 160" fill="none" aria-hidden="true"><path d="m60 61 80-37 80 37v72H60z" fill="#fff" stroke="#86b9cb" stroke-width="1.5"/><path d="M60 61h160M110 133V81h60v52M120 94h40M120 107h40M120 120h40" stroke="#86b9cb" stroke-width="1.5"/><rect x="180" y="84" width="55" height="35" rx="5" fill="#0089b3"/><path d="M180 95h55" stroke="#fff" stroke-width="4"/><path d="M190 109h13" stroke="white" stroke-width="2"/></svg></div><h3>물류 및 결제 관리</h3><p>자체 물류와 결제 시스템을 기반으로 공동구매의 운영 안정성을 높입니다.</p></article>
-<article class="service-card"><div class="service-visual"><svg viewBox="0 0 280 160" fill="none" aria-hidden="true"><rect x="81" y="21" width="118" height="116" rx="8" fill="#fff" stroke="#86b9cb" stroke-width="1.5"/><path d="M97 45h86M97 61h86M97 77h62M97 93h46" stroke="#9ab9c5" stroke-width="3" stroke-linecap="round"/><circle cx="190" cy="114" r="27" fill="#0089b3"/><path d="m178 114 8 8 16-17" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>투명한 정산 시스템</h3><p>판매자와 파트너가 신뢰할 수 있도록 투명하고 빠른 정산 시스템을 운영합니다.</p></article>
-</div></div></section>
-<section class="content-section company-information"><div class="wrap company-information-layout"><div><h2>기업정보</h2></div><table class="info-table"><tbody><tr><th scope="row">법인명</th><td>주식회사 에스투에이치 코퍼레이션</td></tr><tr><th scope="row">대표자</th><td>채희철</td></tr><tr><th scope="row">사업자등록번호</th><td>463-87-02632</td></tr><tr><th scope="row">개업일</th><td>2023. 01. 06.</td></tr><tr><th scope="row">주소</th><td>경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호 (다산동, 현대프리미어캠퍼스)</td></tr><tr><th scope="row">대표번호</th><td><a href="tel:18005112">1800-5112</a></td></tr></tbody></table></div></section><section class="company-partner"><div class="wrap company-partner-inner"><div><h2>함께하는 커머스의 시작.</h2><p>셀러와 브랜드를 위한 S2H의 제휴 서비스를 만나보세요.</p></div><div class="company-partner-actions"><a href="seller.html" class="btn">셀러 파트너십</a><a href="brand.html" class="btn">브랜드 파트너십</a></div></div></section></div>
 
-</main>
+<section class="co-operations"><div class="wrap"><div class="co-heading"><h2>공동구매 운영 역량</h2><p>판매 운영에서 물류·결제와 정산까지.</p></div><div class="co-operations-grid"><article class="service-card"><div class="service-visual"><svg viewBox="0 0 280 160" fill="none" aria-hidden="true"><rect x="65" y="22" width="150" height="112" rx="10" fill="#fff" stroke="#86b9cb"/><path d="M65 44h150" stroke="#86b9cb"/><g fill="#8fc7d8"><circle cx="77" cy="33" r="3"/><circle cx="88" cy="33" r="3"/><circle cx="99" cy="33" r="3"/></g><rect x="81" y="58" width="45" height="56" rx="4" fill="#e4f2f6"/><path d="M139 63h58M139 76h43M139 89h58M139 102h30" stroke="#9ab9c5" stroke-width="3" stroke-linecap="round"/><circle cx="125" cy="112" r="19" fill="#0089b3"/><path d="m117 112 5 5 10-10" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg></div><h3>판매 피드 모니터링</h3><p>진행 전·진행 중·진행 후의 판매 피드를 모니터링해 공동구매 운영 상황을 점검합니다.</p></article><article class="service-card"><div class="service-visual"><svg viewBox="0 0 280 160" fill="none" aria-hidden="true"><path d="m60 61 80-37 80 37v72H60z" fill="#fff" stroke="#86b9cb" stroke-width="1.5"/><path d="M60 61h160M110 133V81h60v52M120 94h40M120 107h40M120 120h40" stroke="#86b9cb" stroke-width="1.5"/><rect x="180" y="84" width="55" height="35" rx="5" fill="#0089b3"/><path d="M180 95h55" stroke="#fff" stroke-width="4"/><path d="M190 109h13" stroke="white" stroke-width="2"/></svg></div><h3>물류 및 결제 관리</h3><p>자체 물류와 결제 시스템을 기반으로 공동구매의 운영 안정성을 높입니다.</p></article><article class="service-card"><div class="service-visual"><svg viewBox="0 0 280 160" fill="none" aria-hidden="true"><rect x="81" y="21" width="118" height="116" rx="8" fill="#fff" stroke="#86b9cb" stroke-width="1.5"/><path d="M97 45h86M97 61h86M97 77h62M97 93h46" stroke="#9ab9c5" stroke-width="3" stroke-linecap="round"/><circle cx="190" cy="114" r="27" fill="#0089b3"/><path d="m178 114 8 8 16-17" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>투명한 정산 시스템</h3><p>판매자와 파트너가 신뢰할 수 있도록 투명하고 빠른 정산 시스템을 운영합니다.</p></article></div></div></section>
+<section class="co-information"><div class="wrap"><div class="co-information-layout"><div class="co-identity"><h2>기업정보</h2><img src="assets/logo.svg" alt="S2H Corporation" width="170" height="60"><strong>주식회사 에스투에이치 코퍼레이션</strong><p>2023. 01. 06. 개업</p></div><table class="info-table"><tbody><tr><th scope="row">법인명</th><td>주식회사 에스투에이치 코퍼레이션</td></tr><tr><th scope="row">대표자</th><td>채희철</td></tr><tr><th scope="row">사업자등록번호</th><td>463-87-02632</td></tr><tr><th scope="row">개업일</th><td>2023. 01. 06.</td></tr><tr><th scope="row">주소</th><td>경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호 (다산동, 현대프리미어캠퍼스)</td></tr><tr><th scope="row">대표번호</th><td><a href="tel:18005112">1800-5112</a></td></tr></tbody></table></div></div></section>
+<section class="co-pathways"><div class="wrap"><h2>S2H와 함께하는 비즈니스</h2><div class="co-path-grid"><a href="seller.html"><span>SELLER</span><strong>공동구매 상품을 찾고 계신가요?</strong><p>셀러 파트너십 알아보기</p></a><a href="brand.html"><span>BRAND</span><strong>새로운 판매 채널을 찾고 계신가요?</strong><p>브랜드 입점 제안 알아보기</p></a></div></div></section></div></main>
 <footer class="site-footer" id="footer">
 <div class="foot-wrap">
   <div class="foot-primary">
