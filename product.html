@@ -214,6 +214,14 @@ body main .product-v3 .catalog-action{display:none}
 @media(prefers-reduced-motion:reduce){body main .product-v3 .catalog-photo img{transition:none}}
 </style>
 <style id="s2h-refine-product">body main .product-v3 .product-page-title{font-size:28px}body main .product-v3 .catalog-photo{aspect-ratio:4/5;background:#f6f7f8}body main .product-v3 .catalog-photo img{mix-blend-mode:multiply}body main .product-v3 .catalog-info{padding-top:8px}body main .product-v3 .product-grid{gap:22px 18px}@media(max-width:760px){body main .product-v3 .product-page-title{font-size:24px}body main .product-v3 .product-grid{gap:18px 12px}}</style>
+<style id="s2h-close-refinement">
+body main :is(.product-dialog-top,.seller-dialog-top,.brand-dialog-top) :is(.product-modal-close,.partner-modal-close){position:static;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:4px;background:transparent;color:#20282d;box-shadow:none;outline:none;transition:background .18s,color .18s}
+body main :is(.product-modal-close,.partner-modal-close) svg{display:block;pointer-events:none}
+body main :is(.product-modal-close,.partner-modal-close):hover{background:#f0f3f4;color:#0089b3}
+body main :is(.product-modal-close,.partner-modal-close):focus-visible{outline:2px solid #0089b3;outline-offset:0;border-radius:4px}
+body main :is(.product-dialog,.partner-modal-dialog){border-radius:8px}
+body main .product-dialog-photo{border-radius:2px}
+</style>
 </head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
@@ -231,7 +239,7 @@ body main .product-v3 .catalog-action{display:none}
 <div class="product-modal" id="productModal" hidden>
   <div class="product-modal-backdrop" data-close-product></div>
   <section class="product-dialog" role="dialog" aria-modal="true" aria-labelledby="modalProductName" aria-describedby="modalProductGuide" tabindex="-1">
-    <div class="product-dialog-top"><strong>제품 상세</strong><button type="button" class="product-modal-close" id="productModalClose" aria-label="닫기">×</button></div>
+    <div class="product-dialog-top"><strong>제품 상세</strong><button type="button" class="product-modal-close" id="productModalClose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <div class="product-dialog-layout">
       <div class="product-dialog-preview">
         <div class="product-dialog-photo"><img id="modalProductImage" alt=""><span id="modalImageFallback" hidden>이미지 준비 중</span></div><div class="product-dialog-summary">
