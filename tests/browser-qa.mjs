@@ -38,13 +38,12 @@ try {
     if(path==="index.html"){
      assert.equal(await page.locator("#heroTitle").count(),0);
      assert.equal(await page.locator("main .route > section").first().getAttribute("class"),"home-products");
-     const originals=page.locator("#homeProductsTrack .home-product-card:not([aria-hidden=true])");
-     assert.ok(await originals.count()>=4);
-     assert.equal(await page.locator("#homeProductsTrack .home-product-card").count(),2*await originals.count());
-     const track=page.locator("#homeProductsTrack");
-     const old=await track.evaluate(el=>el.style.transform);
+     const items=page.locator("#homeProductsTrack .home-product-card");
+     assert.equal(await items.count(),width<=760?2:4);
+     const old=await items.first().getAttribute("href");
      await page.locator("#homeProductsNext").click();
-     assert.notEqual(await track.evaluate(el=>el.style.transform),old);
+     assert.notEqual(await items.first().getAttribute("href"),old);
+     assert.equal(await items.count(),width<=760?2:4);
     }
     if(path==="company.html"){
      assert.equal(await page.locator(".metric-card").count(),5);
@@ -54,6 +53,7 @@ try {
     if(path==="product.html"){
      await page.locator(".catalog-card").first().waitFor();
      assert.equal(await page.locator(".catalog-card").count(),62);
+     assert.equal(await page.locator(".catalog-tag").first().innerText(),"식품");
      const cols=await page.locator("#productGrid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
      assert.equal(cols,width<=760?2:width<=1050?3:4);
      await page.locator(".product-filters button[data-filter=식품]").click();
