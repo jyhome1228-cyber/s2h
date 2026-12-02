@@ -109,7 +109,7 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 .partner-form-note{font-size:11px;line-height:1.75;color:#72828a;margin:14px 0 0}
 @media(max-width:650px){.partner-modal{padding:10px}.partner-modal-dialog{padding:34px 22px 27px;max-height:95dvh}.partner-modal-dialog h2{font-size:24px}.partner-form-grid{grid-template-columns:1fr;gap:15px}.partner-form-field.wide{grid-column:auto}}
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261126-8">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261202-2">
 <style>
 
 /* SELLER v4 — product-led partnership and clear application journey */
@@ -201,6 +201,51 @@ body main .product-v3 .catalog-name{line-height:1.45}
 body main .contact-form{border-radius:12px;box-shadow:none}
 @media(max-width:760px){body main .s2h-page-heading{padding:26px 0 20px;gap:16px}body main .s2h-page-heading p{font-size:14px}body main :is(.home-intro,.company-intro,.partnership-benefits,.business,.home-products,.service-section,.company-stats,.seller-process,.brand-process){padding-block:32px!important}body main .product-v3 .catalog-section,body main.contact-v6>.content-section{padding-block:28px 48px}body main :is(.business-card,.partner-feature,.service-card){padding:20px}}
 </style>
+<style id="s2h-phase3">
+body main .s2h-page-heading{padding:36px 0 24px;align-items:end}
+body main .s2h-page-heading h1{font-size:clamp(28px,3vw,40px);font-weight:650}
+body main .s2h-page-heading p{font-size:15px;color:#515b61}
+body main .s2h-page-actions .btn{border-radius:4px;gap:8px}
+body main .s2h-partner-gallery{padding:32px 0 48px}
+body main .s2h-gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+body main .s2h-gallery-heading h2{font-size:clamp(24px,2.3vw,32px);margin:0 0 6px;letter-spacing:-.035em;line-height:1.3}
+body main .s2h-gallery-heading p{font-size:15px;color:#515b61;margin:0}
+body main .s2h-text-link{font-size:14px;white-space:nowrap;padding:8px 0;border-bottom:1px solid #cbd2d6}
+body main .s2h-text-link:hover{color:var(--blue);border-color:var(--blue)}
+body main .s2h-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+body main .s2h-gallery-item{min-width:0;display:block;color:inherit}
+body main .s2h-gallery-photo{aspect-ratio:3/4;background:#f5f5f5;overflow:hidden}
+body main .s2h-gallery-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s var(--s2h-ease)}
+body main .s2h-gallery-item span{display:block;font-size:12px;color:#626b70;margin-top:10px}
+body main .s2h-gallery-item strong{display:block;font-size:15px;font-weight:600;line-height:1.4;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+@media(hover:hover){body main .s2h-gallery-item:hover img{transform:scale(1.04)}body main .s2h-gallery-item:hover strong{color:var(--blue)}}
+body main:is(.seller-v4,.brand-v5) .partnership-benefits{padding-block:44px!important;border-top:1px solid #e4e8ea}
+body main:is(.seller-v4,.brand-v5) .partner-head{font-size:clamp(24px,2.4vw,34px);margin:0 0 8px;line-height:1.3}
+body main:is(.seller-v4,.brand-v5) :is(.seller-section-heading,.brand-section-heading){margin-bottom:24px}
+body main:is(.seller-v4,.brand-v5) .partner-features{gap:24px}
+body main:is(.seller-v4,.brand-v5) .partner-feature{background:transparent;border:0;border-top:1px solid #d3dade;border-radius:0;padding:22px 0;min-height:0;box-shadow:none;transform:none;justify-content:flex-start}
+body main:is(.seller-v4,.brand-v5) .partner-feature h3{font-size:20px;margin:0 0 8px}
+body main:is(.seller-v4,.brand-v5) .partner-feature p{font-size:15px;color:#515b61;line-height:1.7;margin:0}
+body main:is(.seller-v4,.brand-v5) :is(.seller-feature-icon,.brand-feature-icon){width:40px;height:40px;margin-bottom:16px;border:0;background:none;padding:0;color:var(--blue)}
+body main:is(.seller-v4,.brand-v5) .partner-section--soft{background:#f6f7f8}
+body main:is(.seller-v4,.brand-v5) .partner-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+body main:is(.seller-v4,.brand-v5) .partner-step{min-height:0;border:0;border-top:1px solid #cbd4d8;border-radius:0;background:transparent;padding:18px 0;position:relative}
+body main:is(.seller-v4,.brand-v5) .partner-step strong{display:block;width:auto;height:auto;background:none;border-radius:0;font-size:26px;line-height:1.2;font-weight:600;color:var(--blue);margin-bottom:16px}
+body main:is(.seller-v4,.brand-v5) .partner-step h3{font-size:18px;margin:0 0 8px}
+body main:is(.seller-v4,.brand-v5) .partner-step p{font-size:14px;color:#515b61;margin:0}
+body main:is(.seller-v4,.brand-v5) .partner-apply{background:#fff;border:0;border-top:1px solid #d3dade;border-radius:0;padding:26px 0;color:var(--ink)}
+body main:is(.seller-v4,.brand-v5) .partner-apply h2{font-size:clamp(24px,2.4vw,32px);color:var(--ink);margin:0 0 8px}
+body main:is(.seller-v4,.brand-v5) .partner-apply p{color:#515b61}
+body main:is(.seller-v4,.brand-v5) .partner-apply .btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:4px}
+body main:is(.seller-v4,.brand-v5) .partner-modal-dialog{border-radius:8px;box-shadow:0 16px 48px #0002}
+body main:is(.seller-v4,.brand-v5) .partner-form-field :is(input,textarea,select){border-radius:4px}
+body main.brand-v5 .brand-preparation{padding:44px 0 0}
+body main.brand-v5 .brand-preparation-inner{background:#fff;border:0;border-radius:0;padding:0;gap:32px}
+body main.brand-v5 .brand-preparation-list div{border-color:#e2e6e8}
+@media(max-width:1050px){body main:is(.seller-v4,.brand-v5) .partner-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){body main .s2h-page-heading{padding:24px 0 20px}body main .s2h-partner-gallery{padding:24px 0 32px}body main .s2h-gallery-heading{align-items:start;flex-wrap:wrap}body main .s2h-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}body main .s2h-gallery-item strong{font-size:14px}body main:is(.seller-v4,.brand-v5) .partner-features{grid-template-columns:1fr;gap:12px}body main:is(.seller-v4,.brand-v5) .partner-steps{grid-template-columns:1fr;gap:0}body main:is(.seller-v4,.brand-v5) .partner-step{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;row-gap:4px;padding:16px 0}body main:is(.seller-v4,.brand-v5) .partner-step strong{grid-row:1/3;margin:0;font-size:22px}body main:is(.seller-v4,.brand-v5) .partner-step h3{margin:0}body main:is(.seller-v4,.brand-v5) .partner-step p{grid-column:2}body main:is(.seller-v4,.brand-v5) .partnership-benefits{padding-block:32px!important}body main.brand-v5 .brand-preparation{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){body main .s2h-gallery-photo img{transition:none}}
+</style>
 </head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
@@ -208,6 +253,7 @@ body main .contact-form{border-radius:12px;box-shadow:none}
 <header class="top"><div class="top-inner"><a href="index.html" class="logo" aria-label="S2H 홈페이지"><img src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></a><nav class="desktop-nav" aria-label="주요 메뉴"><a href="company.html">COMPANY</a><a href="product.html">PRODUCT</a><a href="seller.html" aria-current="page">SELLER</a><a href="brand.html">BRAND</a><a href="contact.html">CONTACT</a></nav></div></header>
 <main class="seller-v4" id="main-content" tabindex="-1">
 <header class="s2h-page-heading"><div><h1>셀러 파트너십</h1><p>공동구매 상품 제안부터 운영까지 함께합니다.</p></div><div class="s2h-page-actions"><button class="btn partner-primary-cta partner-apply-trigger" type="button">셀러 파트너 신청</button><a class="btn" href="product.html">취급 상품 보기</a></div></header>
+<section class="s2h-partner-gallery" aria-labelledby="partnerGalleryTitle"><div class="wrap"><div class="s2h-gallery-heading"><div><h2 id="partnerGalleryTitle">공동구매 상품 살펴보기</h2><p>관심 있는 제품을 선택해 공동구매를 요청할 수 있습니다.</p></div><a href="product.html" class="s2h-text-link">전체 제품 보기</a></div><div class="s2h-gallery-grid"><a href="product.html?product=77" class="s2h-gallery-item"><div class="s2h-gallery-photo"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012404-3-4c0d5809.webp" alt="이투비 슈퍼오일3" width="480" height="640" loading="lazy" decoding="async"></div><span>건강식품</span><strong>이투비 슈퍼오일3</strong></a><a href="product.html?product=88" class="s2h-gallery-item"><div class="s2h-gallery-photo"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012652-image-49ea8476.webp" alt="피타니 리얼비네 애사비 핏" width="480" height="640" loading="lazy" decoding="async"></div><span>건강식품</span><strong>피타니 리얼비네 애사비 핏</strong></a><a href="product.html?product=61" class="s2h-gallery-item"><div class="s2h-gallery-photo"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-012356-image-5fff2d10.webp" alt="쎄담 프로더마 포켓패드" width="480" height="640" loading="lazy" decoding="async"></div><span>뷰티</span><strong>쎄담 프로더마 포켓패드</strong></a><a href="product.html?product=26" class="s2h-gallery-item"><div class="s2h-gallery-photo"><img src="https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261110-011204-image-6f016b73.webp" alt="똑순이 아구찜" width="480" height="640" loading="lazy" decoding="async"></div><span>식품</span><strong>똑순이 아구찜</strong></a></div></div></section>
 <section class="partner-section partnership-benefits"><div class="wrap"><div class="seller-section-heading"><h2 class="partner-head">상품 찾기부터 공동구매 운영까지.</h2><p>셀러가 판매에 집중할 수 있도록 협업의 전 과정을 지원합니다.</p></div><div class="partner-features"><article class="partner-feature"><div class="seller-feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="10" width="30" height="28" rx="4"/><path d="M9 18h30M19 10v8M20 28h8M24 24v8" stroke-linecap="round"/></svg></div><h3>상품 소싱 부담을 덜어보세요</h3><p>식품·뷰티·리빙 등 다양한 상품군을 바탕으로 채널에 맞는 판매 기회를 함께 검토합니다.</p></article><article class="partner-feature"><div class="seller-feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="4"/><path d="M14 30l7-7 5 4 8-9M29 18h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>판매에 더 집중할 수 있도록</h3><p>판매 피드 진행 전·중·후 모니터링과 공동구매 운영 과정을 지원합니다.</p></article><article class="partner-feature"><div class="seller-feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M17 16h14M17 23h10m-10 9 4 4 10-10" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>물류와 정산도 체계적으로</h3><p>자체 물류 및 정산 시스템을 바탕으로 파트너와 안정적인 협업을 추구합니다.</p></article></div></div></section>
 <section class="partner-section partner-section--soft seller-process"><div class="wrap"><div class="seller-section-heading"><h2 class="partner-head">복잡하지 않게, 함께 시작합니다.</h2><p>협업 문의부터 공동구매 진행, 정산까지의 기본 절차입니다.</p></div><div class="partner-steps"><article class="partner-step"><strong>01</strong><h3>협업 문의</h3><p>활동 채널과 관심 상품군을 알려주세요.</p></article><article class="partner-step"><strong>02</strong><h3>채널·상품 검토</h3><p>판매 채널과 상품의 적합성을 살펴봅니다.</p></article><article class="partner-step"><strong>03</strong><h3>공구 상품 제안</h3><p>조건을 협의할 수 있는 제품을 제안합니다.</p></article><article class="partner-step"><strong>04</strong><h3>공동구매 진행</h3><p>일정과 콘텐츠를 협의하고 판매를 진행합니다.</p></article><article class="partner-step"><strong>05</strong><h3>정산 및 다음 협업</h3><p>진행 결과를 확인하고 후속 협업을 논의합니다.</p></article></div></div></section>
 <section class="partner-section partnership-last"><div class="wrap"><div class="partner-apply"><div><h2>다음 공동구매, 어떤 상품으로 시작할까요?</h2><p>활동 채널 링크와 관심 상품군을 알려주시면 협업 가능성을 검토하겠습니다.</p></div><button class="btn partner-primary-cta partner-apply-trigger" type="button">셀러 파트너 신청</button></div></div></section><div id="partnerModal" class="partner-modal" hidden><div class="partner-modal-backdrop" data-close-partner></div><section class="partner-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle" tabindex="-1">
