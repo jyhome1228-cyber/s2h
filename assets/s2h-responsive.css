@@ -375,3 +375,12 @@ body .site-footer :is(.foot-primary,.foot-legal)>*{min-width:0;overflow-wrap:any
 html body .top .top-inner,html body main .s2h-shell,html body main .wrap,html body .site-footer .foot-wrap{width:min(var(--site-max),calc(100% - 2 * var(--site-gutter)))!important;max-width:var(--site-max)!important;margin-inline:auto!important;box-sizing:border-box}
 html body .top .top-inner{padding-inline:0!important}body .site-footer{border-top:1px solid #dce5e8;padding-top:48px}body .site-footer .foot-contact>a:not(.btn){font-size:24px;line-height:1.4}body .site-footer .foot-contact .foot-mail{font-size:14px!important;font-weight:500}body .site-footer .foot-contact .btn{border-color:#b9c9cf;min-height:44px}body .site-footer .foot-label{font-size:12px;letter-spacing:.06em}body .site-footer .foot-nav a{font-size:14px;line-height:1.65}
 @media(max-width:1050px){:root{--site-gutter:28px}}@media(max-width:760px){:root{--site-gutter:18px}body .site-footer{padding-top:36px}}@media(max-width:380px){:root{--site-gutter:16px}}
+
+/* R34-R35 — fluid public website grid */
+:root{--site-max:100vw;--site-gutter:24px}
+html body .top .top-inner,html body main .s2h-shell,html body main .wrap,html body .site-footer .foot-wrap{width:calc(100% - 2 * var(--site-gutter))!important;max-width:none!important;margin-inline:auto!important;box-sizing:border-box}
+html body .top .top-inner{padding-inline:0!important}
+body main.contact-v6 .s2h-page-heading{width:calc(100% - 2 * var(--site-gutter));max-width:none}
+@media(min-width:1600px){body main .product-v3 .product-grid.s2h-catalog-grid,body main .s09-brand-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:2100px){body main .product-v3 .product-grid.s2h-catalog-grid,body main .s09-brand-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:760px){:root{--site-gutter:16px}}
