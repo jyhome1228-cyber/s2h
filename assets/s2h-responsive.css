@@ -387,3 +387,15 @@ body main.contact-v6 .s2h-page-heading{width:calc(100% - 2 * var(--site-gutter))
 
 /* R44 concise product summaries */
 body main .r44-description{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px!important;line-height:1.5!important;font-weight:400!important;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;margin-top:4px!important}body main :is(.catalog-info,.r17-caption,.showroom-caption) .r44-description{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 4px #0007}body main .s05-card .r44-description{color:#52636c!important}body main .product-v3 .catalog-card .catalog-card-button .catalog-info,body main.s10-seller .s10-grid .r17-caption,body main .showroom-caption{background:linear-gradient(transparent,rgba(0,0,0,.8));padding-top:64px} @media(max-width:760px){body main .r44-description{font-size:12px!important}body main .product-v3 .catalog-card .catalog-card-button .catalog-info,body main.s10-seller .s10-grid .r17-caption,body main .showroom-caption{padding-top:36px}}
+
+/* R52 — consistent responsive merchandise grid */
+:root{--merch-cols:4;--merch-gap:16px}
+@media(min-width:1800px){:root{--merch-cols:5}}
+@media(min-width:2400px){:root{--merch-cols:6}}
+@media(max-width:1050px){:root{--merch-cols:3;--merch-gap:14px}}
+@media(max-width:760px){:root{--merch-cols:2;--merch-gap:12px}}
+html body main :is(.product-v3 .product-grid.s2h-catalog-grid,.s10-seller .s10-grid,.s09-brand-page .s09-brand-grid,.showroom-grid,.detail-related .s2h-catalog-grid,.s05-products .s2h-catalog-grid,#s05Catalog,.r-related .s2h-catalog-grid){grid-template-columns:repeat(var(--merch-cols),minmax(0,1fr))!important;gap:var(--merch-gap)!important}
+html body main .showroom-grid:has(>a:only-child){grid-template-columns:repeat(var(--merch-cols),minmax(0,1fr))!important}
+html body main .s05-feature-grid{grid-template-columns:none!important;grid-auto-columns:calc((100% - (var(--merch-cols) - 1)*var(--merch-gap))/var(--merch-cols))!important;gap:var(--merch-gap)!important}
+html body main .r-gallery .r-slides{gap:var(--merch-gap)!important}
+@media(max-width:760px){html body main .r-gallery .r-slides{gap:0!important}}
