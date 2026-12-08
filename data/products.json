@@ -22,7 +22,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-080925-09-5c1c9d1e.webp"
     ],
     "category": "뷰티",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-002",
@@ -49,7 +51,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-081207-11-300dfbf1.webp"
     ],
     "category": "건강식품",
-    "brand": "NGT"
+    "brand": "NGT",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-003",
@@ -76,7 +80,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-081359-12-9b42e464.webp"
     ],
     "category": "건강식품",
-    "brand": "NGT"
+    "brand": "NGT",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-004",
@@ -102,7 +108,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-081552-10-88567028.webp"
     ],
     "category": "건강식품",
-    "brand": "NGT"
+    "brand": "NGT",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-005",
@@ -128,7 +136,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-082022-10-2c23920a.webp"
     ],
     "category": "건강식품",
-    "brand": "NGT"
+    "brand": "NGT",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-006",
@@ -156,7 +166,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-082238-12-28266199.webp"
     ],
     "category": "건강식품",
-    "brand": "NGT"
+    "brand": "NGT",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-007",
@@ -201,7 +213,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-082447-34-7df9c782.webp"
     ],
     "category": "뷰티",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-008",
@@ -222,7 +236,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-082612-09-30773922.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-009",
@@ -238,7 +254,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-082757-01-3181d3c5.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-010",
@@ -262,7 +280,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-082924-08-739a396f.webp"
     ],
     "category": "뷰티",
-    "brand": "글로우"
+    "brand": "글로우",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-011",
@@ -284,7 +304,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-083049-06-9f6dd6f5.webp"
     ],
     "category": "건강식품",
-    "brand": "글로우"
+    "brand": "글로우",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-012",
@@ -310,7 +332,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-083225-10-2e7207e8.webp"
     ],
     "category": "건강식품",
-    "brand": "글로우"
+    "brand": "글로우",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-013",
@@ -326,7 +350,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-083352-01-20fad840.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": true,
+    "priorityRank": 3
   },
   {
     "id": "s2h-014",
@@ -342,7 +368,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-083651-01-4574cef0.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-015",
@@ -363,7 +391,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-083809-11-9f2f6a1a.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-016",
@@ -392,7 +422,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-083935-20-475445fb.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-017",
@@ -412,7 +444,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-084049-04-1452df75.webp"
     ],
     "category": "패션",
-    "brand": "달링브라"
+    "brand": "달링브라",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-018",
@@ -432,7 +466,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-084328-06-071aaf15.webp"
     ],
     "category": "패션",
-    "brand": "달링브라"
+    "brand": "달링브라",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-019",
@@ -449,7 +485,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-084430-03-e099f19f.webp"
     ],
     "category": "패션",
-    "brand": "달링브라"
+    "brand": "달링브라",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-020",
@@ -468,7 +506,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-084623-04-b9542e7a.webp"
     ],
     "category": "패션",
-    "brand": "달링브라"
+    "brand": "달링브라",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-021",
@@ -488,7 +528,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-121415-04-a29cf545.webp"
     ],
     "category": "패션",
-    "brand": "달링브라"
+    "brand": "달링브라",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-022",
@@ -515,7 +557,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-121718-13-13f2f244.webp"
     ],
     "category": "생활·리빙",
-    "brand": "더하이라인"
+    "brand": "더하이라인",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-023",
@@ -543,7 +587,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-122407-12-1c512094.webp"
     ],
     "category": "생활·리빙",
-    "brand": "더하이라인"
+    "brand": "더하이라인",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-024",
@@ -562,7 +608,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-122623-03-55d088bb.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-025",
@@ -603,7 +651,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-122831-52-5f643bea.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-026",
@@ -630,7 +680,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123027-11-91ea7df5.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-027",
@@ -657,7 +709,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123224-11-51f791ec.webp"
     ],
     "category": "패션",
-    "brand": null
+    "brand": null,
+    "priority": true,
+    "priorityRank": 5
   },
   {
     "id": "s2h-028",
@@ -692,7 +746,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123434-19-97eade92.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-029",
@@ -707,7 +763,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123722-01-41cfefc1.webp"
     ],
     "category": "뷰티",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-030",
@@ -730,7 +788,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123843-08-b834dea9.webp"
     ],
     "category": "패션",
-    "brand": "리투"
+    "brand": "리투",
+    "priority": true,
+    "priorityRank": 7
   },
   {
     "id": "s2h-031",
@@ -754,7 +814,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-124059-09-4bcc535f.webp"
     ],
     "category": "패션",
-    "brand": "리투"
+    "brand": "리투",
+    "priority": true,
+    "priorityRank": 7
   },
   {
     "id": "s2h-032",
@@ -773,7 +835,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-124243-03-7d244dda.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-033",
@@ -790,7 +854,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-124844-01-80b993d0.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-034",
@@ -809,7 +875,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-125106-03-bd1ac87e.webp"
     ],
     "category": "식품",
-    "brand": "맥스메이드"
+    "brand": "맥스메이드",
+    "priority": true,
+    "priorityRank": 9
   },
   {
     "id": "s2h-035",
@@ -840,7 +908,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-125432-16-e66a6417.webp"
     ],
     "category": "건강식품",
-    "brand": "맥스메이드"
+    "brand": "맥스메이드",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-036",
@@ -864,7 +934,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-125833-08-d63e570a.webp"
     ],
     "category": "건강식품",
-    "brand": "맥스메이드"
+    "brand": "맥스메이드",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-037",
@@ -892,7 +964,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-130011-21-d2bd33f1.webp"
     ],
     "category": "생활·리빙",
-    "brand": "몽벨레"
+    "brand": "몽벨레",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-038",
@@ -926,7 +1000,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-130253-32-342331cd.webp"
     ],
     "category": "생활·리빙",
-    "brand": "몽벨레"
+    "brand": "몽벨레",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-039",
@@ -944,7 +1020,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-130420-02-ad2cf5db.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-040",
@@ -979,7 +1057,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-130620-37-0fc1a908.webp"
     ],
     "category": "생활·리빙",
-    "brand": "미니멀룸"
+    "brand": "미니멀룸",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-041",
@@ -1009,7 +1089,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-130912-24-5546184f.webp"
     ],
     "category": "생활·리빙",
-    "brand": "미니멀룸"
+    "brand": "미니멀룸",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-042",
@@ -1040,7 +1122,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-131046-26-1bdb64dd.webp"
     ],
     "category": "생활·리빙",
-    "brand": "미니멀룸"
+    "brand": "미니멀룸",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-043",
@@ -1058,7 +1142,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-131154-02-810b2fce.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-044",
@@ -1082,7 +1168,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-131355-08-f4213f22.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-045",
@@ -1098,7 +1186,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-131644-01-f53e5f27.webp"
     ],
     "category": "반려동물",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-046",
@@ -1116,7 +1206,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-132153-03-c68154b3.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": true,
+    "priorityRank": 11
   },
   {
     "id": "s2h-047",
@@ -1135,7 +1227,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-132235-03-02e1e26e.webp"
     ],
     "category": "건강식품",
-    "brand": "바이크롬"
+    "brand": "바이크롬",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-048",
@@ -1154,7 +1248,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-132627-03-9a2374ff.webp"
     ],
     "category": "건강식품",
-    "brand": "바이크롬"
+    "brand": "바이크롬",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-049",
@@ -1224,7 +1320,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-132927-60-ea0847ea.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-050",
@@ -1252,7 +1350,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-133123-16-ed754e88.webp"
     ],
     "category": "건강식품",
-    "brand": "비타민하우스"
+    "brand": "비타민하우스",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-051",
@@ -1281,7 +1381,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-133350-16-2ab2fdc7.webp"
     ],
     "category": "생활·리빙",
-    "brand": "비타민하우스"
+    "brand": "비타민하우스",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-052",
@@ -1298,7 +1400,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-133514-01-0d8aed26.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-053",
@@ -1315,7 +1419,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-133626-03-a33138a8.webp"
     ],
     "category": "식품",
-    "brand": "사노셀"
+    "brand": "사노셀",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-054",
@@ -1334,7 +1440,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-133725-03-a2ec5e9f.webp"
     ],
     "category": "식품",
-    "brand": "사노셀"
+    "brand": "사노셀",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-055",
@@ -1352,7 +1460,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-133844-02-f3d09451.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-056",
@@ -1373,7 +1483,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-133954-05-d5f23111.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-057",
@@ -1412,7 +1524,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-134137-25-86b7092f.webp"
     ],
     "category": "건강식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-058",
@@ -1431,7 +1545,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-134604-03-87820f89.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": true,
+    "priorityRank": 14
   },
   {
     "id": "s2h-059",
@@ -1455,7 +1571,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-134730-10-3706938a.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-060",
@@ -1483,7 +1601,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-134947-14-35056cca.webp"
     ],
     "category": "생활·리빙",
-    "brand": "쎄담"
+    "brand": "쎄담",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-061",
@@ -1517,7 +1637,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-135137-18-6f5762d5.webp"
     ],
     "category": "생활·리빙",
-    "brand": "쎄담"
+    "brand": "쎄담",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-062",
@@ -1543,7 +1665,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-135440-10-058d0fad.webp"
     ],
     "category": "뷰티",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-063",
@@ -1559,7 +1683,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-135657-01-8654061d.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-064",
@@ -1576,7 +1702,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-135910-01-70874510.webp"
     ],
     "category": "뷰티",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-065",
@@ -1594,7 +1722,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-140036-03-0d8285c6.webp"
     ],
     "category": "생활·리빙",
-    "brand": "오리지니크"
+    "brand": "오리지니크",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-066",
@@ -1636,7 +1766,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-140243-37-3bf7e4d2.webp"
     ],
     "category": "생활·리빙",
-    "brand": "오리지니크"
+    "brand": "오리지니크",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-067",
@@ -1671,7 +1803,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-140635-22-4cbdcc5e.webp"
     ],
     "category": "생활·리빙",
-    "brand": "오리지니크"
+    "brand": "오리지니크",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-068",
@@ -1717,7 +1851,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-140751-38-3b2f36e6.webp"
     ],
     "category": "생활·리빙",
-    "brand": "오리지니크"
+    "brand": "오리지니크",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-069",
@@ -1736,7 +1872,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-002433-03-64e71b78.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-070",
@@ -1753,7 +1891,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-002553-02-c5a9fa02.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-071",
@@ -1775,7 +1915,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-002709-07-0fb2e6b7.webp"
     ],
     "category": "뷰티",
-    "brand": "올가휴"
+    "brand": "올가휴",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-072",
@@ -1794,7 +1936,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-002823-04-30316cba.webp"
     ],
     "category": "뷰티",
-    "brand": "올가휴"
+    "brand": "올가휴",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-073",
@@ -1812,7 +1956,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-003006-03-c7bb861f.webp"
     ],
     "category": "뷰티",
-    "brand": "올가휴"
+    "brand": "올가휴",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-074",
@@ -1837,7 +1983,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-003116-11-c9bc435e.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": true,
+    "priorityRank": 15
   },
   {
     "id": "s2h-075",
@@ -1882,7 +2030,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-003315-47-7aa3906d.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-076",
@@ -1905,7 +2055,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-003433-10-ba0bcc87.webp"
     ],
     "category": "건강식품",
-    "brand": "이투비"
+    "brand": "이투비",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-077",
@@ -1936,7 +2088,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-003559-20-27f3cb57.webp"
     ],
     "category": "건강식품",
-    "brand": "이투비"
+    "brand": "이투비",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-078",
@@ -1971,7 +2125,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-003711-23-2c423a70.webp"
     ],
     "category": "건강식품",
-    "brand": "이투비"
+    "brand": "이투비",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-079",
@@ -1992,7 +2148,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-003803-07-6e2cdad4.webp"
     ],
     "category": "식품",
-    "brand": "잇데이"
+    "brand": "잇데이",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-080",
@@ -2034,7 +2192,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-003958-39-6d684b29.webp"
     ],
     "category": "식품",
-    "brand": "잇데이"
+    "brand": "잇데이",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-081",
@@ -2054,7 +2214,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-004504-04-a22f6b05.webp"
     ],
     "category": "식품",
-    "brand": "잇데이"
+    "brand": "잇데이",
+    "priority": true,
+    "priorityRank": 16
   },
   {
     "id": "s2h-082",
@@ -2077,7 +2239,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-005003-07-9d861641.webp"
     ],
     "category": "뷰티",
-    "brand": null
+    "brand": null,
+    "priority": true,
+    "priorityRank": 17
   },
   {
     "id": "s2h-083",
@@ -2096,7 +2260,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-005127-04-bbdf557d.webp"
     ],
     "category": "건강식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-084",
@@ -2119,7 +2285,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-005238-09-429a2a1b.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-085",
@@ -2147,7 +2315,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-005807-14-3c93e1be.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-086",
@@ -2179,7 +2349,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-005938-22-a93c74aa.webp"
     ],
     "category": "뷰티",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-087",
@@ -2199,7 +2371,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-010039-05-70db69ed.webp"
     ],
     "category": "식품",
-    "brand": "피타니"
+    "brand": "피타니",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-088",
@@ -2218,7 +2392,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-010201-03-f05396b5.webp"
     ],
     "category": "식품",
-    "brand": "피타니"
+    "brand": "피타니",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-089",
@@ -2250,7 +2426,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-010352-23-63a3a1bd.webp"
     ],
     "category": "건강식품",
-    "brand": "피타니"
+    "brand": "피타니",
+    "priority": true,
+    "priorityRank": 18
   },
   {
     "id": "s2h-090",
@@ -2296,7 +2474,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-010622-31-316d6e4e.webp"
     ],
     "category": "식품",
-    "brand": "피타니"
+    "brand": "피타니",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-091",
@@ -2330,7 +2510,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-010756-19-1f098225.webp"
     ],
     "category": "건강식품",
-    "brand": "피타니"
+    "brand": "피타니",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-092",
@@ -2360,7 +2542,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-011116-14-0810dcac.webp"
     ],
     "category": "건강식품",
-    "brand": "피타니"
+    "brand": "피타니",
+    "priority": true,
+    "priorityRank": 19
   },
   {
     "id": "s2h-093",
@@ -2378,7 +2562,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-011218-02-5174c3fa.webp"
     ],
     "category": "건강식품",
-    "brand": "피타니"
+    "brand": "피타니",
+    "priority": true,
+    "priorityRank": 19
   },
   {
     "id": "s2h-094",
@@ -2411,7 +2597,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-011351-17-7e18b385.webp"
     ],
     "category": "건강식품",
-    "brand": "피타니"
+    "brand": "피타니",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-095",
@@ -2428,7 +2616,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-011503-01-90e09124.webp"
     ],
     "category": "식품",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-096",
@@ -2459,7 +2649,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-012014-20-e45f6dcf.webp"
     ],
     "category": "생활·리빙",
-    "brand": null
+    "brand": null,
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-097",
@@ -2496,7 +2688,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-012209-53-cafcb762.webp"
     ],
     "category": "식품",
-    "brand": "홍익"
+    "brand": "홍익",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-098",
@@ -2523,7 +2717,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-012306-15-09217acc.webp"
     ],
     "category": "식품",
-    "brand": "홍익"
+    "brand": "홍익",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-099",
@@ -2551,7 +2747,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-012423-17-22b99f84.webp"
     ],
     "category": "식품",
-    "brand": "홍익"
+    "brand": "홍익",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-100",
@@ -2574,7 +2772,9 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-012521-09-27e8cfbd.webp"
     ],
     "category": "뷰티",
-    "brand": "힐조"
+    "brand": "힐조",
+    "priority": false,
+    "priorityRank": null
   },
   {
     "id": "s2h-101",
@@ -2621,6 +2821,8 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261208-012649-31-d06aea43.webp"
     ],
     "category": "뷰티",
-    "brand": "힐조"
+    "brand": "힐조",
+    "priority": false,
+    "priorityRank": null
   }
 ]
