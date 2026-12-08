@@ -109,7 +109,7 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 .partner-form-note{font-size:11px;line-height:1.75;color:#72828a;margin:14px 0 0}
 @media(max-width:650px){.partner-modal{padding:10px}.partner-modal-dialog{padding:34px 22px 27px;max-height:95dvh}.partner-modal-dialog h2{font-size:24px}.partner-form-grid{grid-template-columns:1fr;gap:15px}.partner-form-field.wide{grid-column:auto}}
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261208-s04">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261208-s14">
 <style>
 
 /* SELLER v4 — product-led partnership and clear application journey */
@@ -321,6 +321,6 @@ partnerForm.addEventListener("submit",async event=>{
 });
 </script>
 <script>(()=>{if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add("sl-in-view");observer.unobserve(e.target)}}},{threshold:.15});document.querySelectorAll(".sl-support,.sl-process").forEach(el=>observer.observe(el));})();</script>
-<script src="assets/s2h-motion.js?v=20261202-4" defer></script>
+<script src="assets/s2h-motion.js?v=20261208-s14" defer></script>
 <script>(()=>{for(const img of document.querySelectorAll(".co-product-triptych img,.sl-visual>a img")){const fallback=()=>{const frame=img.parentElement;if(!frame||frame.classList.contains("s2h-image-error"))return;img.hidden=true;frame.classList.add("s2h-image-error");const label=document.createElement("span");label.className="s2h-r08-fallback";label.textContent=img.alt||"제품 이미지 준비 중";frame.append(label)};img.addEventListener("error",fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback()}})();</script>
 </body></html>
