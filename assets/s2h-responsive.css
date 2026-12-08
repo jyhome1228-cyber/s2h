@@ -267,3 +267,33 @@ body main .s2h-page-heading h1,body main .home-products-heading h1,body main .pr
 body main :is(.section-title,.partner-head,.service-heading,.s2h-gallery-heading h2,.performance-header h2,.company-intro-grid h2,.company-information h2,.company-partner h2,.home-partnership-copy h2,.partner-apply h2,.brand-preparation h2,.contact-info h2,.contact-form h2){font-size:26px!important;line-height:1.4!important;font-weight:600!important;letter-spacing:-.035em}
 body main .company-v2 .metric-value,body main .company-v2 .metric-select.is-active .metric-value{font-size:34px!important}
 @media(max-width:760px){body main .s2h-page-heading h1,body main .home-products-heading h1,body main .product-v3 .product-page-title{font-size:24px!important}body main :is(.section-title,.partner-head,.service-heading,.s2h-gallery-heading h2,.performance-header h2,.company-intro-grid h2,.company-information h2,.company-partner h2,.home-partnership-copy h2,.partner-apply h2,.brand-preparation h2,.contact-info h2,.contact-form h2){font-size:22px!important}body main .company-v2 .metric-value,body main .company-v2 .metric-select.is-active .metric-value{font-size:28px!important}}
+
+/* S04 — public website shared design foundation */
+:root{--s2h-brand:#0089b3;--s2h-brand-dark:#006b8b;--s2h-ink:#17252d;--s2h-muted:#52636c;--s2h-surface:#f5f7f8;--s2h-border:#e1e7ea;--s2h-radius:6px;--site-max:1440px;--site-gutter:clamp(24px,4vw,56px);--header:76px;--s2h-ease:cubic-bezier(.22,.7,.2,1);--s2h-title:clamp(28px,3vw,42px);--s2h-section-title:clamp(23px,2.3vw,32px);--s2h-section-space:clamp(56px,7vw,104px)}
+body{font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;color:var(--s2h-ink);letter-spacing:-.03em}
+body .top{--header:76px;background:#fff;box-shadow:none;border-bottom:1px solid var(--s2h-border);backdrop-filter:none}
+body .top-inner,body .wrap,body .foot-wrap{width:min(var(--site-max),calc(100% - 2 * var(--site-gutter)));margin-inline:auto}
+body .top .logo{width:132px;flex:0 0 132px}
+body .desktop-nav{gap:clamp(20px,3vw,48px)}
+body .desktop-nav a{font-size:13px;font-weight:600;letter-spacing:0}
+body .desktop-nav a[aria-current="page"]{color:var(--s2h-brand-dark)}
+body .desktop-nav a[aria-current="page"]::after{width:100%;height:2px}
+body main :is(.section-title,.partner-head,.service-heading){letter-spacing:-.035em}
+body main :is(.desc,.s2h-body-copy){font-size:15px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;color:var(--s2h-muted)}
+body main :is(.btn,.partner-form-submit,.product-request-submit){border-radius:var(--s2h-radius);min-height:44px;gap:12px;font-weight:600}
+body main :is(.catalog-photo,.home-product-image,.s2h-gallery-photo){border-radius:var(--s2h-radius);overflow:hidden;background:var(--s2h-surface)}
+body main :is(.catalog-info,.home-product-copy){min-width:0}
+body main :is(.catalog-info h3,.home-product-copy h3){font-size:15px;line-height:1.45;letter-spacing:-.03em;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+body .site-footer{padding-top:48px}
+body .foot-nav a{font-size:13px;line-height:1.65}
+body .foot-legal-info,body .foot-legal-copy{font-size:12px;line-height:1.8}
+.s2h-shell{width:min(var(--site-max),calc(100% - 2 * var(--site-gutter)));margin-inline:auto}
+.s2h-section{padding-block:var(--s2h-section-space)}
+.s2h-heading{font-size:var(--s2h-title);line-height:1.25;font-weight:650;letter-spacing:-.04em;margin:0}
+.s2h-subheading{font-size:var(--s2h-section-title);line-height:1.35;font-weight:600;letter-spacing:-.035em;margin:0}
+.s2h-catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}
+.s2h-catalog-grid>*{min-width:0}
+.s2h-catalog-image{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:var(--s2h-surface);border-radius:var(--s2h-radius)}
+@media(max-width:1050px){.s2h-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){:root{--header:66px;--site-gutter:18px;--s2h-title:28px;--s2h-section-title:23px;--s2h-section-space:52px}body .top{--header:66px}body .top .logo{width:116px;flex-basis:116px}body .desktop-nav{gap:8px}body .desktop-nav a{font-size:11px}body .s2h-nav-ready .desktop-nav a,.s2h-nav-ready body .desktop-nav a{font-size:15px}.s2h-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}body main :is(.catalog-info h3,.home-product-copy h3){font-size:14px}body .site-footer{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.s2h-catalog-image{transition:none}}
