@@ -302,7 +302,7 @@ for(const p of productData){
  const card=document.createElement("article");card.className="catalog-card";card.dataset.productId=String(p.id);
  const button=document.createElement("button");button.type="button";button.className="catalog-card-button";button.setAttribute("aria-label",p.name+" 제품 상세 보기");
  const visual=document.createElement("div");visual.className="catalog-photo";
- const img=document.createElement("img");img.src=p.image;img.alt="";img.loading=cards.size<4?"eager":"lazy";img.decoding="async";img.width=480;img.height=480;
+ const img=document.createElement("img");img.alt="";img.loading="lazy";img.decoding="async";img.width=480;img.height=480;img.dataset.src=p.image;
  img.addEventListener("error",()=>{img.remove();const fallback=document.createElement("span");fallback.className="catalog-placeholder";fallback.textContent="이미지 준비 중";visual.append(fallback)},{once:true});
  visual.append(img);
  const info=document.createElement("div");info.className="catalog-info";
@@ -314,7 +314,7 @@ for(const p of productData){
 function renderProducts(){
  const query=normalize(queryInput.value);const items=productData.filter(p=>(activeProductCategory==="전체"||p.category===activeProductCategory)&&normalize(p.name+' '+(p.brand||'')).includes(query));
  if(sortInput.value==="name")items.sort((a,b)=>a.name.localeCompare(b.name,"ko"));
- const frag=document.createDocumentFragment();items.forEach(p=>frag.append(cards.get(p.id)));grid.replaceChildren(frag);emptyState.hidden=items.length!==0;clearSearch.hidden=!queryInput.value;
+ const frag=document.createDocumentFragment();items.forEach((p,i)=>{const card=cards.get(p.id);const img=card.querySelector("img[data-src]");if(img&&!img.hasAttribute("src")){img.loading=i<4?"eager":"lazy";img.fetchPriority=i===0?"high":"auto";img.src=img.dataset.src;delete img.dataset.src}frag.append(card)});grid.replaceChildren(frag);emptyState.hidden=items.length!==0;clearSearch.hidden=!queryInput.value;
  resultLabel.textContent=(activeProductCategory==="전체"?"전체":activeProductCategory)+" "+items.length+"개 상품";
 }
 filterButtons.forEach(b=>b.addEventListener("click",()=>{if(activeProductCategory===b.dataset.filter)return;selectCategory(b.dataset.filter);renderProducts();if(!motion.matches){[...grid.children].slice(0,8).forEach((card,i)=>{card.animate?.([{opacity:.45,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}],{duration:230,delay:Math.min(i,3)*25,easing:"ease-out"})})}}));
