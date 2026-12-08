@@ -297,3 +297,71 @@ body .foot-legal-info,body .foot-legal-copy{font-size:12px;line-height:1.8}
 @media(max-width:1050px){.s2h-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){:root{--header:66px;--site-gutter:18px;--s2h-title:28px;--s2h-section-title:23px;--s2h-section-space:52px}body .top{--header:66px}body .top .logo{width:116px;flex-basis:116px}body .desktop-nav{gap:8px}body .desktop-nav a{font-size:11px}body .s2h-nav-ready .desktop-nav a,.s2h-nav-ready body .desktop-nav a{font-size:15px}.s2h-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}body main :is(.catalog-info h3,.home-product-copy h3){font-size:14px}body .site-footer{padding-top:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.s2h-catalog-image{transition:none}}
+
+/* S12: responsive public site — shared viewport constraints */
+html{scroll-padding-top:calc(var(--header) + 16px)}
+body main{min-width:0}
+body main :is(.s2h-shell,.wrap,.detail-layout,.s05-company-grid,.s08-intro,.s08-metrics,.s08-info,.s09-intro,.s09-prep,.s10-intro,.s10-prep,.contact-layout)>*{min-width:0}
+body main :is(.s05-tabs,.detail-thumbs,.product-filters,.privacy-table-wrap){max-width:100%;overscroll-behavior-inline:contain}
+body main :is(.s05-card,.s10-card,.s09-brand,.detail-related a,.catalog-card){min-width:0;overflow-wrap:anywhere}
+body main :is(.s05-card img,.s10-card img,.s09-brand-photo img,.catalog-photo img,.detail-related img){object-fit:contain}
+body main :is(.detail-stack,.detail-photo,.detail-summary,.contact-form,.partner-form-grid,.product-dialog-layout){min-width:0;max-width:100%}
+body .site-footer :is(.foot-primary,.foot-legal)>*{min-width:0;overflow-wrap:anywhere}
+@media (min-width:761px) and (max-width:1050px){
+ :root{--site-gutter:28px;--header:70px}
+ body .top{--header:70px}
+ body .top .logo{width:115px;flex-basis:115px}
+ body .top .desktop-nav{gap:clamp(12px,2.1vw,22px)}
+ body main .s05-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body main .s05-feature-grid>a:nth-child(4){display:none}
+ body main :is(.s08-intro,.s09-intro,.s10-intro){gap:4%}
+ body main .detail-layout{gap:28px}
+ body main .s08-value{font-size:clamp(28px,4vw,40px)}
+}
+@media(max-width:760px){
+ :root{--site-gutter:18px;--header:66px}
+ body .top{--header:66px}
+ body .top-inner{gap:12px}
+ html.s2h-nav-ready body .top .desktop-nav{max-height:calc(100dvh - var(--header));overflow-y:auto;overscroll-behavior:contain}
+ html.s2h-nav-ready body .top .desktop-nav a{min-height:48px;font-size:15px}
+ html.s2h-nav-ready body .s2h-mobile-toggle{flex:0 0 44px}
+ body main :is(.s05-intro,.s08-intro,.s09-intro,.s10-intro) h1{font-size:clamp(25px,6.8vw,32px);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+ body main :is(.s05-intro,.s08-intro,.s09-intro,.s10-intro) h1 br{display:none}
+ body main :is(.s05-heading,.s08-heading,.s09-head,.s10-heading) h2{font-size:23px;line-height:1.4}
+ body main :is(.s05-feature-grid,.s09-hero-gallery,.s10-hero,.s2h-catalog-grid,.s09-brand-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ body main .s05-feature-grid>a:nth-child(4){display:flex}
+ body main .s05-tabs{gap:12px;scrollbar-width:thin}
+ body main .s05-tabs button{flex:none}
+ body main .product-v3 .product-toolbar{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+ body main .product-v3 .product-filters{width:100%;min-width:0}
+ body main .product-search-wrap input{min-width:0;width:100%;font-size:16px}
+ body main .catalog-results-bar{gap:12px;flex-wrap:wrap}
+ body main .detail-layout{grid-template-columns:minmax(0,1fr)}
+ body main .detail-thumbs{padding-bottom:6px}
+ body main .detail-dots{flex-wrap:wrap}
+ body main .detail-dots button{width:36px;height:44px}
+ body main .detail-summary h1{font-size:26px;line-height:1.35}
+ body main .detail-action{min-height:48px;text-align:center;padding:12px}
+ body main .s08-flow>div{min-width:0;overflow-wrap:anywhere}
+ body main .s08-metric.s08-primary{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+ body main .s08-value small{white-space:normal}
+ body main :is(.partner-modal,.product-modal){padding:12px}
+ body main :is(.partner-modal-dialog,.product-dialog){width:100%;max-width:100%;max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+ body main :is(.partner-form-grid,.product-dialog-layout,.form-grid){grid-template-columns:minmax(0,1fr)}
+ body main :is(.field,.partner-form-field,.product-request-field) :is(input,textarea,select){font-size:16px;min-width:0;max-width:100%}
+ body main :is(.partner-form-consent,.product-request-consent,.contact-consent)>span{min-width:0;overflow-wrap:anywhere}
+ body main :is(.s09-actions,.s10-actions){gap:12px}
+ body .site-footer .foot-primary{grid-template-columns:minmax(0,1fr);gap:26px}
+ body .site-footer .foot-nav{display:flex;flex-wrap:wrap;gap:10px 18px}
+ body .site-footer .foot-legal{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media(max-width:380px){
+ :root{--site-gutter:16px}
+ body main .s08-value{font-size:26px}
+ body main .s08-primary .s08-value{font-size:38px}
+ body main .s08-metric{padding:12px}
+ body main .s09-brand-label{align-items:start;flex-direction:column}
+ body main .s09-portfolio-toolbar input{width:100%;flex-basis:100%}
+ body main .s09-checklist>div,body main .s10-prep-list>div{grid-template-columns:1fr;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){body main :is(.s05-card,.s10-card,.s09-brand-photo,.catalog-photo) img{transition:none!important;transform:none!important}}
