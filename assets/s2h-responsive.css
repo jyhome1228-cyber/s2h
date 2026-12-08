@@ -313,7 +313,7 @@ body .site-footer :is(.foot-primary,.foot-legal)>*{min-width:0;overflow-wrap:any
  body .top .logo{width:115px;flex-basis:115px}
  body .top .desktop-nav{gap:clamp(12px,2.1vw,22px)}
  body main .s05-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- body main .s05-feature-grid>a:nth-child(4){display:none}
+ body main .s05-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  body main :is(.s08-intro,.s09-intro,.s10-intro){gap:4%}
  body main .detail-layout{gap:28px}
  body main .s08-value{font-size:clamp(28px,4vw,40px)}
@@ -365,3 +365,7 @@ body .site-footer :is(.foot-primary,.foot-legal)>*{min-width:0;overflow-wrap:any
  body main .s09-checklist>div,body main .s10-prep-list>div{grid-template-columns:1fr;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){body main :is(.s05-card,.s10-card,.s09-brand-photo,.catalog-photo) img{transition:none!important;transform:none!important}}
+
+/* S13: avoid forced animations and reserve square image geometry */
+@media(prefers-reduced-motion:no-preference){.s2h-entering{animation:s13Enter .32s cubic-bezier(.22,.7,.2,1) both;animation-delay:var(--s2h-delay,0ms)}@keyframes s13Enter{from{opacity:.78;transform:translateY(7px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){.s2h-entering{animation:none!important;opacity:1!important;transform:none!important}}
