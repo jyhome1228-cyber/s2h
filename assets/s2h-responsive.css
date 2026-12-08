@@ -369,3 +369,9 @@ body .site-footer :is(.foot-primary,.foot-legal)>*{min-width:0;overflow-wrap:any
 /* S13: avoid forced animations and reserve square image geometry */
 @media(prefers-reduced-motion:no-preference){.s2h-entering{animation:s13Enter .32s cubic-bezier(.22,.7,.2,1) both;animation-delay:var(--s2h-delay,0ms)}@keyframes s13Enter{from{opacity:.78;transform:translateY(7px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){.s2h-entering{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* R32: align header, body and footer to a single site grid */
+:root{--site-max:1440px;--site-gutter:clamp(24px,4vw,56px)}
+html body .top .top-inner,html body main .s2h-shell,html body main .wrap,html body .site-footer .foot-wrap{width:min(var(--site-max),calc(100% - 2 * var(--site-gutter)))!important;max-width:var(--site-max)!important;margin-inline:auto!important;box-sizing:border-box}
+html body .top .top-inner{padding-inline:0!important}body .site-footer{border-top:1px solid #dce5e8;padding-top:48px}body .site-footer .foot-contact>a:not(.btn){font-size:24px;line-height:1.4}body .site-footer .foot-contact .foot-mail{font-size:14px!important;font-weight:500}body .site-footer .foot-contact .btn{border-color:#b9c9cf;min-height:44px}body .site-footer .foot-label{font-size:12px;letter-spacing:.06em}body .site-footer .foot-nav a{font-size:14px;line-height:1.65}
+@media(max-width:1050px){:root{--site-gutter:28px}}@media(max-width:760px){:root{--site-gutter:18px}body .site-footer{padding-top:36px}}@media(max-width:380px){:root{--site-gutter:16px}}
