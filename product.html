@@ -340,8 +340,8 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){e.preventDefault();closeProduct()}
  if(e.key==="Tab"){const controls=[...productDialog.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href]:not([hidden])')].filter(el=>el.getClientRects().length);if(!controls.length)return;const first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&(document.activeElement===first||!productDialog.contains(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!productDialog.contains(document.activeElement))){e.preventDefault();first.focus()}}
 });
-renderProducts();
-const params=new URLSearchParams(location.search);const legacy=params.get("product");const incomingProductId=params.get("request");if(legacy&&/^\d+$/.test(legacy)&&productData.some(p=>String(p.id)===legacy)){location.replace("product-detail.html?id=s2h-"+legacy.padStart(3,"0"));}
+const params=new URLSearchParams(location.search);const incomingBrand=params.get("brand");if(incomingBrand)queryInput.value=incomingBrand;
+renderProducts();const legacy=params.get("product");const incomingProductId=params.get("request");if(legacy&&/^\d+$/.test(legacy)&&productData.some(p=>String(p.id)===legacy)){location.replace("product-detail.html?id=s2h-"+legacy.padStart(3,"0"));}
 if(incomingProductId!==null&&/^\d+$/.test(incomingProductId)){const p=productData.find(p=>String(p.id)===incomingProductId);if(p){cards.get(p.id)?.querySelector("button")?.focus({preventScroll:true});openProduct(p)}}
 requestForm.addEventListener("submit",async e=>{
  e.preventDefault();if(submitting||productModal.classList.contains("s2h-closing")||!selectedProduct||!requestForm.reportValidity())return;
