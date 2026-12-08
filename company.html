@@ -133,7 +133,7 @@ body,button,input,textarea,select{font-family:Pretendard,"Noto Sans KR",Arial,sa
 }
 @media(prefers-reduced-motion:reduce){.service-section .service-card,.service-section .service-card::before,.service-section .service-card .service-icon{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261208-s04">
+<link rel="stylesheet" href="assets/s2h-responsive.css?v=20261208-s14">
 <style>
 
 /* COMPANY v2 — clean editorial composition and stable KPI grid */
@@ -363,6 +363,6 @@ window.addEventListener("scroll",()=>document.querySelector(".top").classList.to
 
 (()=>{const nodes=[...document.querySelectorAll("[data-s08-count]")];if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const section=document.querySelector(".s08-metrics");const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();const begin=performance.now();function frame(now){const t=Math.min(1,(now-begin)/700);nodes.forEach(n=>n.textContent=Math.round(Number(n.dataset.s08Count)*(1-Math.pow(1-t,3))).toLocaleString("ko-KR"));if(t<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)},{threshold:.15});observer.observe(section)})();
 </script>
-<script src="assets/s2h-motion.js?v=20261202-4" defer></script>
+<script src="assets/s2h-motion.js?v=20261208-s14" defer></script>
 <script>(()=>{for(const img of document.querySelectorAll(".co-product-triptych img,.sl-visual>a img")){const fallback=()=>{const frame=img.parentElement;if(!frame||frame.classList.contains("s2h-image-error"))return;img.hidden=true;frame.classList.add("s2h-image-error");const label=document.createElement("span");label.className="s2h-r08-fallback";label.textContent=img.alt||"제품 이미지 준비 중";frame.append(label)};img.addEventListener("error",fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback()}})();</script>
 </body></html>
