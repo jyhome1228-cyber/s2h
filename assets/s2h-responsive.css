@@ -399,3 +399,9 @@ html body main .showroom-grid:has(>a:only-child){grid-template-columns:repeat(va
 html body main .s05-feature-grid{grid-template-columns:none!important;grid-auto-columns:calc((100% - (var(--merch-cols) - 1)*var(--merch-gap))/var(--merch-cols))!important;gap:var(--merch-gap)!important}
 html body main .r-gallery .r-slides{gap:var(--merch-gap)!important}
 @media(max-width:760px){html body main .r-gallery .r-slides{gap:0!important}}
+
+/* R67 — consistent editorial side gutters */
+:root{--site-gutter:clamp(32px,2.5vw,64px)}
+@media(max-width:1050px){:root{--site-gutter:28px}}
+@media(max-width:760px){:root{--site-gutter:20px}}
+@media(max-width:380px){:root{--site-gutter:18px}}
