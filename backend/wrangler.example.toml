@@ -4,7 +4,7 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGINS = "https://s2hcorp.co.kr,https://jyhome1228-cyber.github.io"
+ALLOWED_ORIGINS = "https://s2hcorp.com,https://www.s2hcorp.com,https://s2hcorp.co.kr,https://jyhome1228-cyber.github.io"
 
 [[d1_databases]]
 binding = "DB"
