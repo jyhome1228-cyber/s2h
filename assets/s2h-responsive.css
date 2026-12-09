@@ -405,3 +405,14 @@ html body main .r-gallery .r-slides{gap:var(--merch-gap)!important}
 @media(max-width:1050px){:root{--site-gutter:28px}}
 @media(max-width:760px){:root{--site-gutter:20px}}
 @media(max-width:380px){:root{--site-gutter:18px}}
+
+/* R70 — brand-blue public footer, accessible white type */
+html body footer#footer.site-footer{background:#007a9f!important;color:#fff!important;border-top:0!important}
+html body footer#footer.site-footer .foot-brand-logo{filter:brightness(0) invert(1)!important}
+html body footer#footer.site-footer :is(.foot-tagline,.foot-label,.foot-legal-info,.foot-legal-copy,.foot-nav a,.foot-policy-links a,.foot-contact>a){color:#fff!important}
+html body footer#footer.site-footer .foot-rule{border-color:rgba(255,255,255,.36)!important;background:transparent!important}
+html body footer#footer.site-footer .foot-legal{border-color:rgba(255,255,255,.36)!important}
+html body footer#footer.site-footer .foot-contact .foot-cta{background:transparent!important;border:1px solid rgba(255,255,255,.72)!important;color:#fff!important}
+html body footer#footer.site-footer .foot-contact .foot-cta:hover{background:#fff!important;color:#006b8b!important;border-color:#fff!important}
+html body footer#footer.site-footer :is(.foot-nav,.foot-policy-links) a:hover{text-decoration:underline;text-underline-offset:4px}
+html body footer#footer.site-footer :focus-visible{outline-color:#fff!important}
