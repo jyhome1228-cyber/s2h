@@ -252,7 +252,16 @@ body #footer .foot-nav{gap:10px 24px}
 body #footer .foot-contact .foot-cta{border:0;background:transparent;padding:0;min-height:0;justify-content:flex-start;text-decoration:underline;text-underline-offset:4px;box-shadow:none}
 @media(max-width:760px){body main .s05-partners{grid-template-columns:1fr;gap:24px;padding-block:40px 48px}body main .s2h-partner-list a{padding:18px 0}body #footer .foot-primary{grid-template-columns:1fr;gap:28px}}
 </style>
-</head>
+<style id="r60-centered-headings">
+body main .s05-intro,body main .s05-products .s05-heading{position:relative;display:grid!important;grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px;padding-inline:0}
+body main :is(.s05-intro,.s05-heading)>div{width:100%;text-align:center}
+body main :is(.s05-intro,.s05-heading) h2{font-size:clamp(24px,2vw,32px);line-height:1.35;letter-spacing:-.035em;margin:0}
+body main .s05-heading p{margin:10px 0 0;text-align:center}
+body main :is(.s05-intro,.s05-heading)>.s05-link{position:absolute;right:0;bottom:0}
+body main .s05-products .s05-tabs{justify-content:center}
+body main .s05-partners .s2h-partner-intro{text-align:center}
+@media(max-width:900px){body main :is(.s05-intro,.s05-heading)>.s05-link{position:static;justify-self:center}body main .s05-products .s05-tabs{justify-content:flex-start}}
+</style></head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
 <a class="s2h-skip" href="#main-content">본문 바로가기</a>
