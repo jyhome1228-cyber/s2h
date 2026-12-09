@@ -524,8 +524,11 @@
     "brand": "달링브라",
     "priority": false,
     "priorityRank": null,
-    "summary": "달링브라의 시크릿티 2.0",
-    "summaryStatus": "needs-review"
+    "summary": "모달 소재와 복부 파워넷 구조를 적용한 브라탑",
+    "summaryStatus": "draft",
+    "description": "달링브라 시크릿티 2.0은 모달 소재를 활용한 브라탑입니다. 부드러운 착용감과 자연스러운 실루엣을 고려한 제품으로, 복부 파워넷 구조가 적용되어 있습니다. 다양한 색상과 사이즈 중 착용 목적에 맞는 옵션을 선택할 수 있습니다.",
+    "descriptionSource": "https://dalinbra.com/product/detail.html?product_no=64",
+    "descriptionStatus": "researched"
   },
   {
     "id": "s2h-020",
@@ -803,8 +806,11 @@
     "brand": null,
     "priority": false,
     "priorityRank": null,
-    "summary": "르프로우의 탄탄스틱 제품",
-    "summaryStatus": "needs-review"
+    "summary": "아로마 블렌드를 담은 스틱형 컨투어링 오일밤",
+    "summaryStatus": "draft",
+    "description": "르프로우 탄탄스틱은 피부에 직접 바르는 20g 스틱형 컨투어링 오일밤입니다. 주니퍼베리오일, 클레리꽃오일, 패츌리오일 등을 활용한 아로마 블렌드가 특징입니다. 피부에 닿으면 부드럽게 녹는 밤 제형으로 일상적인 마사지와 피부 관리에 활용할 수 있습니다.",
+    "descriptionSource": "https://lafleur37.co.kr/product/%EB%A5%B4%ED%94%84%EB%A1%9C%EC%9A%B0-%ED%83%84%ED%83%84-%EC%8A%AC%EB%A6%AC%EB%B0%8D-%EC%8A%A4%ED%8B%B1-20g-%EB%A6%BC%ED%86%A1%EC%8A%A4-%EC%95%84%EB%A1%9C%EB%A7%88-%EC%98%A4%EC%9D%BC-200ml-set/1693/",
+    "descriptionStatus": "researched"
   },
   {
     "id": "s2h-029",
@@ -1007,8 +1013,11 @@
     "brand": "맥스메이드",
     "priority": false,
     "priorityRank": null,
-    "summary": "맥스메이드의 아이언츄 제품",
-    "summaryStatus": "needs-review"
+    "summary": "철과 엽산 및 비타민을 배합한 츄어블 제품",
+    "summaryStatus": "draft",
+    "description": "맥스메이드 아이언츄는 철과 엽산, 비타민 C·D·B12 등을 함께 배합한 건강기능식품입니다. 씹어서 섭취하는 츄어블 형태로 개발된 제품입니다. 구체적인 섭취량과 주의사항은 제품 표시정보에 따라 확인할 수 있습니다.",
+    "descriptionSource": "https://www.jchicompany.co.kr/default/product/product_1.php?com_board_basic=read_form&com_board_id=7&com_board_idx=11",
+    "descriptionStatus": "researched"
   },
   {
     "id": "s2h-037",
@@ -1345,8 +1354,11 @@
     "brand": "바이크롬",
     "priority": false,
     "priorityRank": null,
-    "summary": "바이크롬의 코유산균 코코 제품",
-    "summaryStatus": "needs-review"
+    "summary": "청포도 맛과 향을 더한 분말형 유산균 제품",
+    "summaryStatus": "draft",
+    "description": "바이크롬 코유산균 코코는 NVP-1703 복합 원료를 활용한 유산균 제품입니다. 청포도 맛과 향을 더한 분말 타입으로, 캡슐보다 분말 형태를 선호하는 소비자를 고려한 제품입니다. 섭취 대상과 방법은 제품에 표시된 안내를 확인할 수 있습니다.",
+    "descriptionSource": "https://m.bicrome.co.kr/article/자주묻는-질문/3001/1627/page/1/",
+    "descriptionStatus": "researched"
   },
   {
     "id": "s2h-049",
