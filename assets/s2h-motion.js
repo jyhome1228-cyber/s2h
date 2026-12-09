@@ -18,13 +18,48 @@
  }
  const entry=document.getElementById("entryScreen");
  if(entry){setTimeout(()=>{if(entry.isConnected&&!entry.classList.contains("is-hidden")){entry.classList.add("is-hidden");entry.setAttribute("aria-hidden","true");setTimeout(()=>entry.remove(),350)}},900)}
- // Only animate when entering the viewport. Content remains visible if JS fails.
- if(!reduced.matches&&"IntersectionObserver" in window){
-  const selectors=".s05-heading,.s05-company-grid,.s05-partner-grid,.s08-heading,.s08-flow,.s08-ops,.s09-head,.s09-value,.s09-steps,.s10-heading,.s10-support,.s10-process ol,.s2h-gallery-heading,.intro-layout>div,.company-intro-grid>div,.business-head,.business-card,.home-products-heading,.home-partnership-copy,.home-partnership-links,.performance-header,.metric-card,.service-heading,.service-card,.product-heading-line,.seller-section-heading,.brand-section-heading,.partner-feature,.partner-step,.brand-preparation-inner,.partner-apply,.contact-info,.contact-form,.info-table";
-  const items=[...document.querySelectorAll(selectors)].filter(el=>el.getBoundingClientRect().top>innerHeight+12);
-  const observer=new IntersectionObserver(entries=>{for(const item of entries){if(!item.isIntersecting)continue;observer.unobserve(item.target);if(reduced.matches||document.hidden||item.target.contains(document.activeElement))continue;const index=Array.from(item.target.parentElement.children).indexOf(item.target);item.target.style.setProperty("--s2h-delay",Math.min(index,3)*(mobile.matches?25:45)+"ms");item.target.classList.add("s2h-entering");const clear=()=>item.target.classList.remove("s2h-entering");item.target.addEventListener("animationend",clear,{once:true});setTimeout(clear,700);}},{threshold:.04});
-  items.forEach(el=>observer.observe(el));
-  reduced.addEventListener?.("change",()=>{if(reduced.matches){observer.disconnect();items.forEach(el=>el.classList.remove("s2h-entering"))}});
+ // Public page entrance and viewport reveal. No navigation interception or hidden content.
+ const main=document.querySelector("main");
+ const running=new Set(),seenItems=new WeakSet();
+ const ease="cubic-bezier(.22,.72,.24,1)";
+ function reveal(el,delay=0,distance=12,duration=460){
+  if(!el||seenItems.has(el)||reduced.matches||document.hidden||!el.animate)return;
+  seenItems.add(el);
+  if(el.contains(document.activeElement))return;
+  const a=el.animate([{opacity:0,translate:"0 "+distance+"px"},{opacity:1,translate:"0 0px"}],{duration,delay,easing:ease,fill:"backwards"});
+  running.add(a);a.finished.then(()=>running.delete(a),()=>running.delete(a));
+ }
+ if(main&&!reduced.matches){
+  const selectors=[
+   "h1","h2","h1 + p","h2 + p",".s08-intro>div:first-child>.s08-copy",".s08-intro>div:first-child>a",
+   ".s08-intro-gallery>a",".s08-metrics>article",".s08-flow>div",".s08-ops>article",".s08-partner-grid>a",
+   ".s05-card",".s05-services>div",".s2h-partner-list>a",".s05-company-grid>div",
+   ".s09-value> *",".s09-steps> *",".s10-support> *",".s10-process li",
+   ".business-card",".partner-feature",".partner-step",".service-card",".metric-card",".catalog-card",
+   ".s2h-gallery-photo",".contact-info",".contact-form",".info-table"
+  ].join(",");
+  const candidates=[...main.querySelectorAll(selectors)];
+  const selected=new Set(candidates);
+  const items=candidates.filter(el=>{for(let p=el.parentElement;p&&p!==main;p=p.parentElement)if(selected.has(p))return false;return true});
+  const delayFor=el=>{const siblings=[...el.parentElement.children].filter(x=>selected.has(x));return Math.min(Math.max(0,siblings.indexOf(el)),4)*(mobile.matches?35:65)};
+  const observer="IntersectionObserver"in window?new IntersectionObserver(entries=>{
+   for(const e of entries){if(!e.isIntersecting)continue;observer.unobserve(e.target);reveal(e.target,delayFor(e.target),12,460)}
+  },{threshold:0,rootMargin:"0px 0px -24px 0px"}):null;
+  const navEntry=performance.getEntriesByType?.("navigation")?.[0];
+  const restored=navEntry?.type==="back_forward"||location.hash.length>1||scrollY>40;
+  for(const el of items){
+   const rect=el.getBoundingClientRect();
+   if(rect.bottom<0)continue;
+   if(rect.top<innerHeight){if(!restored)reveal(el,Math.min(180,delayFor(el)+35),8,380)}
+   else observer?.observe(el);
+  }
+  if(!restored){const banner=main.querySelector(".s2h-banner-copy");if(banner){for(const [i,el] of [...banner.children].entries())reveal(el,i*65,8,420)}}
+  const cancel=()=>{for(const a of running)a.cancel();running.clear()};
+  reduced.addEventListener?.("change",()=>{if(reduced.matches){observer?.disconnect();cancel()}});
+  document.addEventListener("focusin",e=>{for(const a of running)if(a.effect?.target?.contains(e.target))a.cancel()});
+  window.addEventListener("pagehide",cancel);
+  // Cross-document transition where supported; ordinary navigation remains the fallback.
+  const style=document.createElement("style");style.textContent="@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:150ms ease-out both s2hPageOut}::view-transition-new(root){animation:220ms ease-out both s2hPageIn}@keyframes s2hPageOut{to{opacity:0}}@keyframes s2hPageIn{from{opacity:.65}to{opacity:1}}}";document.head.append(style);
  }
  window.S2HMotion=Object.freeze({
   closeDialog(modal,finish){if(!modal||modal.hidden||modal.classList.contains("s2h-closing"))return;if(reduced.matches||document.hidden){finish();return}modal.classList.add("s2h-closing");const dialog=modal.querySelector('[role="dialog"]');let done=false;function complete(){if(done)return;done=true;modal.classList.remove("s2h-closing");finish()}if(dialog)dialog.addEventListener("animationend",complete,{once:true});setTimeout(complete,220);}
