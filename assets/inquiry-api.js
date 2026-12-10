@@ -1,42 +1,36 @@
-/*
-S2H inquiry API configuration
-The GitHub Pages site has no server of its own.
-Deploy a secured API separately, then set baseUrl below.
-Do not store secrets or admin credentials in this public file.
-Expected public endpoint: POST {baseUrl}/inquiries
-Payload: {kind,fields,source,createdAt}
-Response: 2xx with {id,ok:true}
-The API must enforce rate limits, validation, CORS origin restrictions and spam protection.
-Expected admin endpoints require server-side authentication and authorization.
-*/
-window.S2H_API_CONFIG=Object.freeze({
-  baseUrl:"",
-  enabled:false
-});
+/* Firebase web configuration is public; access is governed by deployed rules. */
+window.S2H_API_CONFIG={enabled:true};
+const root=new URL(".",document.currentScript.src);
+const ready=(async()=>{
+ await new Promise((resolve,reject)=>{if(window.S2HFirebaseConfig)return resolve();const s=document.createElement("script");s.src=new URL("firebase-settings.js",root);s.onload=resolve;s.onerror=reject;document.head.append(s)});
+ const [app,store,auth]=await Promise.all(["app","firestore","auth"].map(n=>import("https://www.gstatic.com/firebasejs/13.5.0/firebase-"+n+".js")));
+ const instance=app.getApps().length?app.getApp():app.initializeApp(window.S2HFirebaseConfig);
+ return {store,auth,db:store.getFirestore(instance),session:auth.getAuth(instance)};
+})();
+ready.catch(()=>{});
+window.S2HFirebaseReady=ready;
 window.S2HInquiryAPI={
-  isConfigured(){const c=window.S2H_API_CONFIG;return Boolean(c&&c.enabled&&/^https:\/\//.test(c.baseUrl))},
-  async adminList(kind, token){
-    if(!this.isConfigured())return {configured:false};
-    // The server MUST enforce an authenticated admin session and role checks.
-    const url=window.S2H_API_CONFIG.baseUrl.replace(/\/$/,"")+"/admin/inquiries?kind="+encodeURIComponent(kind);
-    if(typeof token!=="string"||!token.trim())throw new Error("관리자 인증이 필요합니다.");
-    const response=await fetch(url,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store",headers:{"Accept":"application/json","Authorization":"Bearer "+token.trim()}});
-    if(!response.ok)throw new Error("관리자 API 응답: "+response.status);
-    const data=await response.json();
-    if(!data||!Array.isArray(data.items))throw new Error("Invalid admin response");
-    return {configured:true,items:data.items,total:Number.isSafeInteger(data.total)&&data.total>=data.items.length?data.total:data.items.length};
-  },
-  async submit(kind,fields){
-    if(!this.isConfigured())return {configured:false};
-    const url=window.S2H_API_CONFIG.baseUrl.replace(/\/$/,"")+"/inquiries";
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),12000);
-    try{
-      const response=await fetch(url,{method:"POST",mode:"cors",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind,fields,source:location.pathname,createdAt:new Date().toISOString()}),signal:controller.signal});
-      if(!response.ok)throw new Error("HTTP "+response.status);
-      const payload=await response.json();
-      if(!payload||payload.ok!==true||!payload.id)throw new Error("Invalid acknowledgement");
-      return {configured:true,success:true,id:payload.id};
-    }finally{clearTimeout(timer)}
-  }
+ isConfigured(){return true},
+ async submit(kind,fields){
+ const {store:s,db}=await ready;
+ if(!["seller","brand","contact","product_request"].includes(kind))throw Error("Invalid kind");
+ const doc=await s.addDoc(s.collection(db,"inquiries"),{kind,fields,source:location.pathname,createdAt:s.serverTimestamp(),status:"접수"});
+ return {configured:true,success:true,id:doc.id};
+ },
+ async login(email,password){
+ const {auth,session}=await ready;
+ await auth.setPersistence(session,auth.inMemoryPersistence);
+ const result=await auth.signInWithEmailAndPassword(session,email,password);
+ const token=await result.user.getIdTokenResult(true);
+ if(token.claims.admin!==true){await auth.signOut(session);throw Error("관리자 권한이 없습니다.");}
+ return token.token;
+ },
+ async logout(){const {auth,session}=await ready;await auth.signOut(session)},
+ async adminList(kind){
+ const {store:s,db,session}=await ready;
+ if(!session.currentUser||(await session.currentUser.getIdTokenResult()).claims.admin!==true)throw Error("관리자 인증 필요");
+ const snapshot=await s.getDocs(s.query(s.collection(db,"inquiries"),s.where("kind","==",kind)));
+ const items=snapshot.docs.map(d=>{const v=d.data();return {...v,id:d.id,createdAt:v.createdAt?.toDate?.().toISOString()||null}});
+ return {configured:true,items,total:items.length};
+ }
 };
