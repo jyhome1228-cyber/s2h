@@ -19,12 +19,13 @@ window.S2HInquiryAPI={
  },
  async login(email,password){
  const {auth,session}=await ready;
- await auth.setPersistence(session,auth.inMemoryPersistence);
+ await auth.setPersistence(session,auth.browserLocalPersistence);
  const result=await auth.signInWithEmailAndPassword(session,email,password);
  const token=await result.user.getIdTokenResult(true);
  if(result.user.uid!=="qoWdVXCLecTyT6oHJcXJ7pVpiGb2"){await auth.signOut(session);throw Error("관리자 권한이 없습니다.");}
  return token.token;
  },
+ async restore(){const {auth,session}=await ready;await session.authStateReady();const user=session.currentUser;if(!user)return null;if(user.uid!=="qoWdVXCLecTyT6oHJcXJ7pVpiGb2"){await auth.signOut(session);return null;}return user.getIdToken();},
  async logout(){const {auth,session}=await ready;await auth.signOut(session)},
  async adminList(kind){
  const {store:s,db,session}=await ready;
