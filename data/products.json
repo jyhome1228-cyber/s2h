@@ -26,7 +26,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "EMS 자극을 활용하는 턱 부위 케어 기기",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "오마이턱은 EMS 전기 자극을 활용하는 턱 부위 전용 케어 기기입니다. 일상적인 뷰티 디바이스 사용에 관심이 있는 소비자를 대상으로 소개할 수 있으며, 턱 부위를 중심으로 관리하는 제품이라는 점이 특징입니다. 공동구매 콘텐츠에서는 기기의 외형과 실제 착용 또는 사용 방법을 중심으로 제품을 소개하기 좋습니다. 사용 가능 여부와 주의사항은 제품의 공식 사용 안내를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-002",
@@ -57,7 +60,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "애플페논을 내세운 일상 섭취용 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "NGT 오늘은 애플페논은 애플페논을 주요 소구 원료로 내세운 일상 섭취용 제품입니다. 식품 원료와 자신의 식생활에 관심이 있는 소비자가 제품을 살펴볼 수 있도록 기획된 상품으로, 공동구매에서는 애플페논이라는 원료의 특징과 제품 구성, 섭취 방법을 중심으로 소개하기 좋습니다. 구체적인 원료 함량과 섭취 기준은 제품 표시사항을 통해 확인할 수 있습니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-003",
@@ -88,7 +94,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "NGT의 잇츠 라인 제품",
-    "summaryStatus": "needs-review"
+    "summaryStatus": "needs-review",
+    "description": "NGT 잇츠 라인은 NGT의 잇츠 제품군에 속하는 건강식품 카테고리 상품입니다. 일상적인 식생활 관리에 관심이 있는 소비자를 대상으로 다른 잇츠 제품과 함께 소개하거나 개별 상품으로 제안할 수 있습니다. 공동구매 진행 시에는 실제 제품의 원재료, 구성 및 섭취 방법을 중심으로 정보를 전달하는 것이 적합합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-004",
@@ -118,7 +127,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "CLA를 내세운 NGT 잇츠 버닝 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "NGT 잇츠 버닝 CLA는 CLA(공액리놀레산)를 중심으로 소개하는 NGT의 잇츠 제품입니다. 식생활과 자기 관리에 관심이 있는 소비자가 원료를 기준으로 제품을 비교할 때 살펴볼 수 있는 상품입니다. 공동구매 콘텐츠에서는 CLA 원료와 제품의 구성, 일상 속 섭취 방법을 중심으로 소개하기 좋으며, 기능성 및 섭취 시 주의사항은 제품 표시사항을 기준으로 확인해야 합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-005",
@@ -148,7 +160,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "차전자피를 활용한 일상 섭취용 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "NGT 잇츠 차전자피는 차전자피를 주요 원료로 소개하는 일상 섭취용 제품입니다. 식이섬유 원료에 관심을 갖고 평소 식생활을 관리하는 소비자에게 제안하기 좋은 상품으로, 원료의 특성과 제품의 섭취 방법을 함께 안내할 수 있습니다. 공동구매 진행 시 실제 제품의 원료 함량, 섭취량 및 물과 함께 섭취하는 방법 등은 공식 제품 안내에 따라 소개하는 것이 중요합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-006",
@@ -180,7 +195,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "크랜베리를 내세운 NGT 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "NGT 잇츠 크랜베리는 크랜베리를 중심으로 선보이는 NGT의 잇츠 제품군입니다. 크랜베리 원료에 관심이 있는 소비자를 대상으로 소개할 수 있으며, 다양한 식품 원료를 살펴보는 일상적인 식생활 콘텐츠와 함께 구성하기 좋습니다. 공동구매에서는 제품의 원재료와 구성, 섭취 방법을 명확하게 전달하고 구체적인 기능성은 공식 표시사항에 근거해 안내하는 것이 적합합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-007",
@@ -229,7 +247,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "에어버블 타입의 마스크팩",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "가쉬 에어버블 마스크팩은 에어버블 타입을 특징으로 하는 스킨케어 마스크팩입니다. 일반적인 마스크팩과 다른 버블 형태의 사용 경험을 중심으로 소개할 수 있으며, 홈케어와 뷰티 루틴에 관심이 있는 소비자에게 제안하기 좋은 제품입니다. 공동구매 콘텐츠에서는 제품의 사용 전후 과정과 제형, 사용 방법을 시각적으로 전달하기 좋습니다. 피부 타입별 사용 주의사항은 제품 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-008",
@@ -254,7 +275,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "식탁에서 즐기는 고담의 한우 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "고담한우는 가정의 식탁에서 즐길 수 있는 한우 제품입니다. 한우를 활용한 식사와 특별한 날의 메뉴를 준비하는 소비자를 대상으로 소개할 수 있으며, 요리 과정이나 상차림을 활용한 콘텐츠와 함께 제안하기 좋은 상품입니다. 공동구매에서는 실제 판매 구성에 포함된 부위, 중량 및 보관 방법을 중심으로 안내할 수 있습니다. 원산지와 등급 등은 해당 판매 구성의 표시사항을 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-009",
@@ -279,7 +303,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "불닭 스타일의 매운맛 순대",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "귀빈정 불닭순대는 순대에 불닭 스타일의 매운맛을 더한 식품입니다. 익숙한 순대 메뉴를 매콤하게 즐기고 싶은 소비자에게 제안할 수 있으며, 간식이나 야식, 안주 등 다양한 식사 상황에 활용하는 콘텐츠와 잘 어울립니다. 공동구매에서는 매운맛의 콘셉트와 실제 조리 모습, 함께 곁들이기 좋은 메뉴를 중심으로 소개할 수 있습니다. 정확한 조리 및 보관 방법은 제품 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-010",
@@ -307,7 +334,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "글로우의 업 스킨 제품",
-    "summaryStatus": "needs-review"
+    "summaryStatus": "needs-review",
+    "description": "글로우 업 스킨은 글로우 브랜드에서 선보이는 뷰티 카테고리 제품입니다. 일상적인 뷰티 관리에 관심 있는 소비자에게 브랜드의 다른 제품과 함께 소개하거나 개별 상품으로 제안할 수 있습니다. 공동구매에서는 실제 제품의 형태와 구성, 사용 또는 섭취 방법을 중심으로 상품 정보를 전달하는 것이 적합하며, 구체적인 성분과 기능은 공식 상세 정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-011",
@@ -333,7 +363,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "비타민을 내세운 글로우 이뮨 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "글로우 이뮨 바이타민은 비타민을 주요 소구 원료로 내세운 글로우의 제품입니다. 평소 영양 섭취와 식생활에 관심이 있는 소비자를 대상으로 소개할 수 있으며, 일상적인 자기 관리 콘텐츠와 함께 제안하기 좋은 상품입니다. 공동구매에서는 실제 함유된 비타민의 종류와 함량, 제품 구성 및 섭취 방법을 명확하게 안내하는 것이 중요합니다. 기능성은 제품의 공식 표시사항을 기준으로 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-012",
@@ -363,7 +396,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "글로우컷의 리세린지 다이어트 제품",
-    "summaryStatus": "needs-review"
+    "summaryStatus": "needs-review",
+    "description": "글로우컷 리세린지 다이어트는 자기 관리와 식생활 관리에 관심이 있는 소비자를 대상으로 소개할 수 있는 건강식품 카테고리 상품입니다. 일상적인 식습관과 라이프스타일 콘텐츠에 연계해 제품을 제안할 수 있습니다. 공동구매 시에는 원재료와 제품 구성, 섭취 방법을 중심으로 안내하며, 체중 변화나 기능성에 관한 표현은 공식적으로 확인된 표시사항의 범위 내에서 사용해야 합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-013",
@@ -385,7 +421,10 @@
     "priority": true,
     "priorityRank": 3,
     "summary": "다양한 맛과 형태로 즐기는 다섯 가지 떡",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "김미떡 5종은 서로 다른 맛과 형태의 떡 다섯 종류를 소개하는 식품입니다. 한 가지 종류의 떡에 한정하지 않고 취향에 따라 여러 제품을 선택할 수 있다는 점이 특징이며, 가정의 간식이나 차와 함께 즐기는 디저트 등으로 제안하기 좋습니다. 공동구매 콘텐츠에서는 종류별 모양과 맛의 차이, 실제 상차림을 활용해 상품을 소개할 수 있습니다. 종류별 구성과 보관 및 섭취 방법은 제품 상세 정보를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-014",
@@ -411,7 +450,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "꼬막을 곁들여 즐기는 비빔밥",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "꼬막비빔밥은 꼬막을 곁들여 즐기는 비빔밥 메뉴입니다. 꼬막을 활용한 한 끼 식사를 선호하는 소비자를 대상으로 소개하기 좋으며, 일상적인 식사 메뉴나 집밥 콘텐츠에 활용할 수 있습니다. 공동구매에서는 실제 제공되는 제품 구성과 완성된 비빔밥의 모습을 중심으로 소개하고, 취향에 따라 곁들일 수 있는 채소나 반찬을 함께 제안할 수 있습니다. 조리법과 보관 조건은 제품 안내를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-015",
@@ -436,7 +478,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "빵이나 간식에 곁들이기 좋은 땅콩버터",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "넛츠비 땅콩버터는 땅콩버터 특유의 풍미를 다양한 음식과 함께 즐길 수 있는 식품입니다. 식빵이나 크래커에 곁들이거나 과일, 요거트 등과 조합하는 등 취향에 따라 활용할 수 있습니다. 공동구매 콘텐츠에서는 땅콩버터의 실제 질감과 여러 가지 활용 레시피를 보여주기 좋으며, 아침 식사나 간식 메뉴를 소개하는 콘텐츠와도 잘 어울립니다. 땅콩 함량 및 알레르기 관련 정보는 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-016",
@@ -469,7 +514,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "생활 공간의 냄새 관리를 위한 탈취 스프레이",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "누븐 탈취 스프레이는 생활 공간의 냄새 관리를 목적으로 소개하는 스프레이형 생활용품입니다. 일상적인 공간 관리와 정리, 청소에 관심이 있는 소비자에게 제안할 수 있으며, 실제 분사 방식과 제품 사용 장면을 중심으로 소개하기 좋습니다. 공동구매 진행 시에는 사용할 수 있는 대상과 사용 방법을 명확하게 안내하고, 항균 범위와 성능 및 사용 제한은 공식 시험 자료와 제품 표시사항을 기준으로 확인해야 합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-017",
@@ -507,7 +555,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "브라와 팬티를 함께 구성한 세트",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "달링브라 갓벽브라 + 팬티 2.0은 브라와 팬티를 함께 살펴볼 수 있도록 구성한 언더웨어 상품입니다. 상하의 조합을 고려해 속옷을 선택하는 소비자에게 제안하기 좋으며, 일상적인 착용을 위한 언더웨어 콘텐츠로 활용할 수 있습니다. 공동구매에서는 브라와 팬티의 디자인, 실제 착용 형태, 선택 가능한 색상과 사이즈를 중심으로 소개할 수 있습니다. 구매 전 구성별 사이즈와 소재는 상세 안내를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-018",
@@ -537,7 +588,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "원피스와 투피스로 구성된 라운지웨어",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "달링브라 라운지웨어는 원피스와 투피스 형태로 구성된 실내복 제품군입니다. 한 벌로 착용하는 원피스 스타일과 상하의가 구분된 투피스 스타일을 취향에 따라 비교할 수 있으며, 집에서 보내는 일상과 휴식 시간을 중심으로 소개하기 좋은 상품입니다. 공동구매에서는 형태별 실루엣과 착용 모습, 색상 및 사이즈 옵션을 보여주어 소비자의 선택을 돕는 콘텐츠로 구성할 수 있습니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-019",
@@ -567,9 +621,9 @@
     "priorityRank": null,
     "summary": "모달 소재와 복부 파워넷 구조를 적용한 브라탑",
     "summaryStatus": "draft",
-    "description": "달링브라 시크릿티 2.0은 모달 소재를 활용한 브라탑입니다. 부드러운 착용감과 자연스러운 실루엣을 고려한 제품으로, 복부 파워넷 구조가 적용되어 있습니다. 다양한 색상과 사이즈 중 착용 목적에 맞는 옵션을 선택할 수 있습니다.",
-    "descriptionSource": "https://dalinbra.com/product/detail.html?product_no=64",
-    "descriptionStatus": "researched"
+    "description": "달링브라 시크릿티 2.0은 모달 소재를 활용한 브라탑으로, 부드러운 착용감과 자연스러운 실루엣을 고려한 제품입니다. 복부 파워넷 구조가 적용되어 있으며, 다양한 색상과 사이즈 중 착용 목적에 맞는 옵션을 선택할 수 있습니다. 공동구매에서는 브라탑의 외형과 소재감, 실제 착용 시의 실루엣을 중심으로 소개하기 좋으며, 일상적인 언더웨어 및 레이어드 스타일링 콘텐츠와도 함께 구성할 수 있습니다.",
+    "descriptionSource": "existing product description and catalog",
+    "descriptionStatus": "draft"
   },
   {
     "id": "s2h-020",
@@ -600,7 +654,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "하이웨이스트 형태의 컴핏 팬티",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "달링브라 육각하이팬티 컴핏은 허리선이 높은 하이웨이스트 형태의 언더웨어입니다. 일반적인 팬티와 다른 허리선과 실루엣을 선호하는 소비자가 살펴볼 수 있는 제품으로, 일상적인 속옷 선택과 착용 스타일을 중심으로 소개하기 좋습니다. 공동구매 콘텐츠에서는 실제 제품의 허리 높이와 형태, 착용 이미지 및 사이즈별 선택 기준을 전달할 수 있습니다. 소재와 세탁 방법은 제품 상세 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-021",
