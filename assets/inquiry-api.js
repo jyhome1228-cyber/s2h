@@ -22,13 +22,13 @@ window.S2HInquiryAPI={
  await auth.setPersistence(session,auth.inMemoryPersistence);
  const result=await auth.signInWithEmailAndPassword(session,email,password);
  const token=await result.user.getIdTokenResult(true);
- if(token.claims.admin!==true){await auth.signOut(session);throw Error("관리자 권한이 없습니다.");}
+ if(result.user.uid!=="qoWdVXCLecTyT6oHJcXJ7pVpiGb2"){await auth.signOut(session);throw Error("관리자 권한이 없습니다.");}
  return token.token;
  },
  async logout(){const {auth,session}=await ready;await auth.signOut(session)},
  async adminList(kind){
  const {store:s,db,session}=await ready;
- if(!session.currentUser||(await session.currentUser.getIdTokenResult()).claims.admin!==true)throw Error("관리자 인증 필요");
+ if(session.currentUser?.uid!=="qoWdVXCLecTyT6oHJcXJ7pVpiGb2")throw Error("관리자 인증 필요");
  const snapshot=await s.getDocs(s.query(s.collection(db,"inquiries"),s.where("kind","==",kind)));
  const items=snapshot.docs.map(d=>{const v=d.data();return {...v,id:d.id,createdAt:v.createdAt?.toDate?.().toISOString()||null}});
  return {configured:true,items,total:items.length};
