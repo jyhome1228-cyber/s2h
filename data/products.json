@@ -693,7 +693,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "일상 착용을 위한 달링브라 팬티",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "달링브라 착붙팬티는 일상에서 착용하는 언더웨어 제품으로, 몸에 맞는 실루엣을 중요하게 생각하는 소비자에게 제안하기 좋습니다. 평소 즐겨 입는 의류와 함께 매치하는 데일리 언더웨어 콘텐츠에 활용할 수 있으며, 실제 착용 이미지와 디자인을 통해 제품의 형태를 살펴볼 수 있습니다. 소재와 사이즈별 착용 기준은 제품 상세 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-022",
@@ -724,7 +727,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "건조기 사용을 위한 드라이시트",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "더하이라인 드라이시트는 의류 건조기를 사용할 때 함께 활용하는 시트형 생활용품입니다. 세탁부터 건조까지 이어지는 일상적인 의류 관리 과정에 관심 있는 소비자에게 소개하기 좋습니다. 공동구매 콘텐츠에서는 건조기에 시트를 넣는 사용 과정과 제품 구성, 세탁 루틴을 중심으로 상품을 안내할 수 있습니다. 사용량과 적용 가능한 의류는 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-023",
@@ -756,7 +762,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "캡슐 형태로 구성된 세탁 세제",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "더하이라인 캡슐세제는 세탁 세제를 캡슐 형태로 구성한 생활용품입니다. 세탁할 때 사용하는 세제의 형태와 사용 편의성을 중요하게 고려하는 소비자에게 제안할 수 있습니다. 일상적인 빨래 과정과 캡슐 세제의 사용 방법을 보여주는 생활 콘텐츠에 활용하기 좋습니다. 세탁물의 양에 따른 사용량과 세탁기 유형별 사용 기준, 보관 및 어린이 안전 관련 주의사항은 제품 안내를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-024",
@@ -779,7 +788,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "모기 기피를 목적으로 사용하는 생활용품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "도파밍 모기기피제는 모기의 접근을 줄이는 목적으로 사용하는 생활용품입니다. 야외 활동이나 여행 등 모기에 노출될 수 있는 상황에서 필요한 준비물을 소개하는 콘텐츠와 함께 제안할 수 있습니다. 제품의 사용 대상과 적용 방법을 중심으로 살펴볼 수 있으며, 기피 효과의 지속 시간과 사용 가능 연령, 사용 부위 및 주의사항은 공식 허가 정보와 제품 표시사항을 기준으로 확인해야 합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-025",
@@ -824,7 +836,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "듀얼테트라 제품",
-    "summaryStatus": "needs-review"
+    "summaryStatus": "needs-review",
+    "description": "듀얼테트라는 S2H에서 생활·리빙 카테고리로 소개하는 상품입니다. 생활용품 공동구매를 기획하는 셀러가 제품의 실제 형태와 판매 구성을 확인하고 제안 여부를 검토할 수 있습니다. 구체적인 사용 목적과 주요 기능, 소재 및 규격은 현재 등록된 기본 정보만으로 확인하기 어려우므로, 하단 상세 이미지와 공식 상품 자료를 기준으로 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-026",
@@ -855,7 +870,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "아귀를 활용한 아구찜 메뉴",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "똑순이 아구찜은 아귀를 활용한 아구찜 메뉴를 가정의 식탁에서 즐길 수 있도록 제안하는 식품입니다. 평소 해산물 요리를 좋아하거나 가족과 함께 먹을 메뉴를 찾는 소비자에게 소개하기 좋습니다. 실제 조리 모습과 완성된 상차림, 취향에 따라 곁들일 수 있는 반찬을 활용해 공동구매 콘텐츠를 구성할 수 있습니다. 정확한 원재료와 중량, 조리 및 보관 방법은 제품 상세 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-027",
@@ -886,7 +904,10 @@
     "priority": true,
     "priorityRank": 5,
     "summary": "일상에서 간편하게 즐기는 레몬 스틱",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "레모니즈백은 기존 상품 소개에서 일상적으로 즐길 수 있는 레몬 스틱으로 안내하고 있는 제품입니다. 레몬을 활용한 식생활 콘텐츠와 함께 소개할 수 있으며, 실제 제품 형태와 구성, 이용 방법을 중심으로 살펴보는 것이 좋습니다. 현재 등록된 상품 분류와 소개 정보가 서로 일치하지 않아 정확한 상품 유형과 원재료, 이용 방법은 공식 상품 자료를 통해 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-028",
@@ -926,9 +947,9 @@
     "priorityRank": null,
     "summary": "아로마 블렌드를 담은 스틱형 컨투어링 오일밤",
     "summaryStatus": "draft",
-    "description": "르프로우 탄탄스틱은 피부에 직접 바르는 20g 스틱형 컨투어링 오일밤입니다. 주니퍼베리오일, 클레리꽃오일, 패츌리오일 등을 활용한 아로마 블렌드가 특징입니다. 피부에 닿으면 부드럽게 녹는 밤 제형으로 일상적인 마사지와 피부 관리에 활용할 수 있습니다.",
-    "descriptionSource": "https://lafleur37.co.kr/product/%EB%A5%B4%ED%94%84%EB%A1%9C%EC%9A%B0-%ED%83%84%ED%83%84-%EC%8A%AC%EB%A6%AC%EB%B0%8D-%EC%8A%A4%ED%8B%B1-20g-%EB%A6%BC%ED%86%A1%EC%8A%A4-%EC%95%84%EB%A1%9C%EB%A7%88-%EC%98%A4%EC%9D%BC-200ml-set/1693/",
-    "descriptionStatus": "researched"
+    "description": "르프로우 탄탄스틱은 피부에 직접 바르는 20g 스틱형 컨투어링 오일밤입니다. 주니퍼베리오일, 클레리꽃오일, 패츌리오일 등을 활용한 아로마 블렌드와 피부에 닿으면 부드럽게 녹는 밤 제형이 특징입니다. 일상적인 마사지와 피부 관리 루틴에 활용할 수 있으며, 스틱형 제품의 사용 방식과 제형을 중심으로 뷰티 콘텐츠를 구성하기 좋습니다. 사용 부위와 주의사항은 제품 안내를 참고해 주세요.",
+    "descriptionSource": "existing product description and catalog",
+    "descriptionStatus": "draft"
   },
   {
     "id": "s2h-029",
@@ -950,7 +971,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "흉터 부위에 사용하는 스틱형 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "리메스카 흉터스틱은 흉터 부위에 사용하는 스틱형 제품입니다. 피부의 특정 부위를 관리하는 제품을 찾는 소비자가 사용 형태를 중심으로 비교해 볼 수 있으며, 공동구매에서는 실제 제품의 외형과 공식 사용 방법을 안내하는 방식으로 소개할 수 있습니다. 적용 가능한 흉터의 종류와 사용 시점, 사용 빈도 및 제품의 허가 범위는 공식 안내를 확인해야 하며, 상처 상태에 따라 전문가의 상담이 필요할 수 있습니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-030",
@@ -977,7 +1001,10 @@
     "priority": true,
     "priorityRank": 7,
     "summary": "일상 속 다양한 스타일에 어울리는 데일리 양말",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "리투 에어 데일리 크루 삭스는 다양한 일상복에 매치할 수 있는 크루 길이의 데일리 양말입니다. 운동화와 캐주얼 의류 등 평소 즐겨 입는 스타일을 활용해 착용 모습을 소개하기 좋으며, 일상적인 패션 아이템을 찾는 소비자에게 제안할 수 있습니다. 공동구매에서는 실제 양말의 길이와 디자인, 색상별 스타일링을 중심으로 상품을 살펴볼 수 있습니다. 소재 및 사이즈 구성은 제품 상세 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-031",
@@ -1005,7 +1032,10 @@
     "priority": true,
     "priorityRank": 7,
     "summary": "아이들의 일상에 어울리는 키즈 크루 삭스",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "리투 에어 데일리 키즈 크루 삭스는 아이들의 일상적인 착용을 고려한 키즈 양말 제품입니다. 등원이나 등교, 외출 등 다양한 생활 장면에서 활용하는 데일리 패션 콘텐츠와 함께 소개하기 좋습니다. 실제 제품의 길이와 디자인, 신발과 함께 착용한 모습을 중심으로 상품을 안내할 수 있으며, 구매 시에는 아이의 발 크기에 맞는 사이즈와 소재, 세탁 방법을 제품 상세 정보에서 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-032",
@@ -1038,7 +1068,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "주방 바닥에 사용하는 투명 PVC 매트",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "릴렉 PVC 투명 주방매트는 주방 바닥에 사용하는 투명 PVC 소재의 매트입니다. 바닥의 기존 색상과 패턴을 살리면서 매트를 배치하고 싶은 소비자에게 제안할 수 있는 생활용품입니다. 주방의 구조와 공간에 맞춰 배치하는 모습을 보여주는 인테리어 및 생활 관리 콘텐츠에 활용하기 좋습니다. 실제 규격과 두께, 바닥재별 사용 가능 여부 및 세척 방법은 제품 상세 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-033",
@@ -1063,7 +1096,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "밥과 함께 곁들여 즐기는 김",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "마음먹은김은 밥과 함께 곁들여 즐길 수 있는 김 제품입니다. 일상적인 집밥 상차림이나 도시락, 간단한 식사 메뉴를 소개하는 콘텐츠와 함께 제안하기 좋으며, 다양한 반찬과 조합해 즐기는 모습을 보여줄 수 있습니다. 공동구매에서는 실제 김의 형태와 판매 구성, 식사 활용 방법을 중심으로 상품을 소개할 수 있습니다. 원재료와 조미 여부, 중량 및 보관 조건은 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-034",
@@ -1092,7 +1128,10 @@
     "priority": true,
     "priorityRank": 9,
     "summary": "파로를 활용한 개별 스틱형 효소 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "맥스메이드 100만 파로효소는 곡물인 파로를 활용한 개별 스틱형 효소 제품입니다. 일상적인 식생활과 식품 원료에 관심이 있는 소비자에게 제안할 수 있으며, 개별 포장 형태를 중심으로 제품 구성과 휴대 및 보관 방식을 소개하기 좋습니다. 공동구매에서는 파로 원료의 특징과 실제 제품 형태, 섭취 방법을 안내하는 콘텐츠로 구성할 수 있습니다. 효소 역가와 원료 함량 등은 제품 표시사항을 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-035",
@@ -1127,7 +1166,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "칼마디K2를 내세운 맥스메이드 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "맥스메이드 스노우칼마디K2는 칼마디K2를 주요 소구점으로 소개하는 맥스메이드의 건강식품 카테고리 제품입니다. 평소 영양 섭취와 식생활 관리에 관심이 있는 소비자를 대상으로 제안할 수 있습니다. 공동구매에서는 실제 영양성분의 종류와 함량, 제품의 형태 및 섭취 방법을 중심으로 안내하는 것이 적합합니다. 기능성 인정 여부와 섭취 시 주의사항은 공식 제품 표시정보를 기준으로 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-036",
@@ -1156,9 +1198,9 @@
     "priorityRank": null,
     "summary": "철과 엽산 및 비타민을 배합한 츄어블 제품",
     "summaryStatus": "draft",
-    "description": "맥스메이드 아이언츄는 철과 엽산, 비타민 C·D·B12 등을 함께 배합한 건강기능식품입니다. 씹어서 섭취하는 츄어블 형태로 개발된 제품입니다. 구체적인 섭취량과 주의사항은 제품 표시정보에 따라 확인할 수 있습니다.",
-    "descriptionSource": "https://www.jchicompany.co.kr/default/product/product_1.php?com_board_basic=read_form&com_board_id=7&com_board_idx=11",
-    "descriptionStatus": "researched"
+    "description": "맥스메이드 아이언츄는 철과 엽산, 비타민 C·D·B12 등을 함께 배합한 건강기능식품입니다. 씹어서 섭취하는 츄어블 형태로 개발되어 영양 제품의 섭취 형태를 중요하게 고려하는 소비자에게 소개할 수 있습니다. 공동구매에서는 실제 제품의 형태와 영양성분 구성, 섭취 방법을 중심으로 상품을 안내하기 좋습니다. 성분별 함량과 섭취 대상, 권장 섭취량 및 주의사항은 제품 표시정보를 확인해 주세요.",
+    "descriptionSource": "existing product description and catalog",
+    "descriptionStatus": "draft"
   },
   {
     "id": "s2h-037",
@@ -1229,7 +1271,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "식재료 보관을 위한 진공용기",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "몽벨레 진공용기는 식재료를 보관하기 위해 사용하는 진공용기 제품입니다. 냉장고 정리와 식재료 관리에 관심이 있는 소비자에게 제안하기 좋으며, 식재료를 담고 용기를 사용하는 실제 과정이나 주방 수납 모습을 콘텐츠로 구성할 수 있습니다. 구매 전에는 용기별 크기와 구성, 진공 방식 및 사용할 수 있는 식품의 종류를 살펴보는 것이 좋습니다. 세척과 보관 방법은 공식 제품 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-038",
@@ -1280,7 +1325,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "일상 공간에서 사용하는 탄소매트",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "몽벨레 탄소매트는 일상적인 생활 공간에서 사용하는 탄소매트 제품입니다. 계절에 따른 침실 및 휴식 공간 관리를 고려하는 소비자에게 소개할 수 있으며, 실제 공간에 매트를 배치한 모습을 중심으로 상품을 살펴보기 좋습니다. 공동구매에서는 제품의 규격과 구성, 공식 사용 방법을 안내하는 방식으로 소개할 수 있습니다. 전기 안전 관련 정보와 사용 가능 환경, 관리 방법은 공식 제품 표시사항을 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-039",
@@ -1310,7 +1358,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "무선충전과 무드등을 결합한 3in1 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "무아스 플립스퀘어 3in1 고속 무선충전 무드등은 무선충전과 무드등을 하나의 제품에 결합한 생활형 디지털 기기입니다. 책상이나 침실 주변에서 충전 기기와 조명 기능을 함께 활용하고 싶은 소비자에게 제안하기 좋습니다. 실제 공간에 배치한 모습과 충전 및 조명 사용 장면을 중심으로 제품을 소개할 수 있습니다. 지원 기기와 충전 출력, 전원 조건 등 구체적인 사양은 공식 제품 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-040",
@@ -1349,7 +1400,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "수면 시 사용하는 미니멀룸 베개",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "미니멀룸 수면호흡베개는 취침 시 사용하는 미니멀룸의 베개 제품입니다. 자신의 수면 환경에 맞는 침구를 선택하려는 소비자에게 소개할 수 있으며, 침실 인테리어와 일상적인 휴식 루틴을 담은 콘텐츠에 활용하기 좋습니다. 공동구매에서는 실제 베개의 형태와 높이, 소재 및 사용 모습을 중심으로 상품을 안내할 수 있습니다. 수면 또는 호흡 개선 효과는 확인된 공식 자료 없이 단정하지 않으며, 세탁 및 관리 방법은 제품 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-041",
