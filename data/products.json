@@ -1437,7 +1437,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "미니멀룸의 찹쌀떡필로우",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "미니멀룸 찹쌀떡필로우는 일상적인 휴식과 침실 공간에 활용할 수 있는 미니멀룸의 베개 제품입니다. 베개의 형태와 실제 사용감을 중요하게 고려하는 소비자에게 제안하기 좋습니다. 침구와 함께 배치한 모습, 제품의 외형 및 사용 장면을 중심으로 공동구매 콘텐츠를 구성할 수 있습니다. 구체적인 충전재와 높이, 규격 및 세탁 방법은 제품 상세 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-042",
@@ -1472,7 +1475,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "허리 부위에 받쳐 사용하는 베개",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "미니멀룸 허리베개는 허리 부위에 받쳐 사용하는 형태의 베개입니다. 일상적인 휴식 공간에서 허리에 받침을 두고 사용하는 제품을 찾는 소비자에게 소개할 수 있습니다. 공동구매에서는 제품의 형태와 크기, 실제 배치 및 사용 방법을 중심으로 안내하기 좋습니다. 사용 환경에 따른 적합성과 소재, 관리 방법은 공식 제품 안내를 확인해 주세요. 통증 완화 등 의학적 효과는 확인된 자료 없이 단정하지 않습니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-043",
@@ -1497,7 +1503,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "일상에서 사용하는 바나코 타월",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "바나코 타월은 세면과 목욕 등 일상생활에서 사용하는 타월 제품입니다. 욕실의 분위기와 생활용품의 디자인을 함께 고려하는 소비자에게 제안하기 좋으며, 욕실 수납이나 일상적인 생활 루틴을 담은 콘텐츠와 함께 소개할 수 있습니다. 실제 타월의 색감과 직조 형태, 크기 및 판매 구성을 중심으로 상품을 살펴볼 수 있습니다. 섬유 혼용률과 세탁 및 건조 방법은 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-044",
@@ -1537,7 +1546,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "다양하게 즐기는 일곱 가지 호떡",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "바른호떡 7종은 여러 종류의 호떡을 취향에 따라 즐길 수 있도록 소개하는 식품입니다. 익숙한 간식인 호떡을 다양한 구성으로 경험하고 싶은 소비자에게 제안하기 좋으며, 가족 간식이나 디저트 메뉴와 함께 소개할 수 있습니다. 공동구매에서는 종류별 외형과 맛의 차이, 조리 후 완성된 모습을 중심으로 콘텐츠를 구성할 수 있습니다. 각 제품의 원재료와 중량, 조리 및 보관 방법은 상세 정보를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-045",
@@ -1562,7 +1574,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "반려견을 위한 먹태 간식",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "바사삭 애견 먹태는 반려견을 위한 먹태 간식 제품입니다. 반려견의 일상적인 간식 선택에 관심이 있는 보호자를 대상으로 소개할 수 있으며, 일반 식품용 먹태와 구분하여 반려동물용 제품으로 안내하는 것이 중요합니다. 공동구매에서는 간식의 실제 형태와 크기, 급여 방법 및 판매 구성을 중심으로 상품을 소개하기 좋습니다. 원재료, 급여 가능 대상과 권장 급여량, 알레르기 관련 주의사항은 제품 표시정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-046",
@@ -1584,7 +1599,10 @@
     "priority": true,
     "priorityRank": 11,
     "summary": "간식과 안주로 즐기기 좋은 먹태",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "바사삭먹태는 먹태를 간식이나 안주로 즐길 수 있도록 제안하는 식품입니다. 먹태 특유의 풍미를 선호하는 소비자에게 소개하기 좋으며, 여유로운 저녁 시간이나 간단한 간식 메뉴를 담은 콘텐츠와 함께 구성할 수 있습니다. 실제 제품의 형태와 식감, 취향에 따라 곁들일 수 있는 소스 등을 중심으로 공동구매 콘텐츠를 제작하기 좋습니다. 원재료와 중량, 조리 여부 및 보관 조건은 제품 상세 정보를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-047",
@@ -1613,7 +1631,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "코유산균을 내세운 바이크롬 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "바이크롬 코유산균은 코유산균을 주요 소구점으로 소개하는 바이크롬의 제품입니다. 유산균 제품의 원료와 섭취 방식에 관심이 있는 소비자가 비교해 볼 수 있는 상품으로, 일상적인 영양 관리 콘텐츠와 함께 소개할 수 있습니다. 공동구매에서는 실제 사용된 균주와 제품 구성, 섭취 방법을 중심으로 안내하는 것이 적합합니다. 기능성 인정 범위와 섭취 대상, 섭취량 및 주의사항은 공식 제품 표시정보를 기준으로 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-048",
@@ -1645,9 +1666,9 @@
     "priorityRank": null,
     "summary": "청포도 맛과 향을 더한 분말형 유산균 제품",
     "summaryStatus": "draft",
-    "description": "바이크롬 코유산균 코코는 NVP-1703 복합 원료를 활용한 유산균 제품입니다. 청포도 맛과 향을 더한 분말 타입으로, 캡슐보다 분말 형태를 선호하는 소비자를 고려한 제품입니다. 섭취 대상과 방법은 제품에 표시된 안내를 확인할 수 있습니다.",
-    "descriptionSource": "https://m.bicrome.co.kr/article/자주묻는-질문/3001/1627/page/1/",
-    "descriptionStatus": "researched"
+    "description": "바이크롬 코유산균 코코는 NVP-1703 복합 원료를 활용한 분말형 유산균 제품입니다. 청포도 맛과 향을 더한 것이 특징으로, 캡슐보다 분말 형태를 선호하는 소비자가 살펴볼 수 있는 상품입니다. 공동구매에서는 실제 분말의 형태와 맛, 제품 구성 및 일상적인 섭취 방법을 중심으로 소개하기 좋습니다. 구체적인 원료 함량과 기능성, 섭취 가능 대상 및 주의사항은 제품에 표시된 공식 안내를 참고해 주세요.",
+    "descriptionSource": "existing product description and catalog",
+    "descriptionStatus": "draft"
   },
   {
     "id": "s2h-049",
@@ -1721,7 +1742,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "뱅쇼를 즐길 수 있는 베리미 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "베리미 뱅쇼서울은 뱅쇼를 즐길 수 있도록 소개하는 베리미의 식품입니다. 계절에 어울리는 음료나 여유로운 휴식 시간의 메뉴를 찾는 소비자에게 제안하기 좋으며, 잔에 담은 음료와 테이블 연출을 활용한 콘텐츠와도 잘 어울립니다. 공동구매에서는 실제 제품 형태와 맛의 특징, 음용 방법 및 판매 구성을 중심으로 안내할 수 있습니다. 원재료와 알코올 함유 여부, 보관 방법은 제품 표시사항을 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-050",
@@ -1753,7 +1777,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "낙산균을 내세운 데일리 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "비타민하우스 데일리낙산균은 낙산균을 주요 원료로 소개하는 일상 섭취용 제품입니다. 다양한 미생물 원료와 식생활 관리에 관심이 있는 소비자에게 제안할 수 있으며, 평소 섭취하는 영양 제품을 비교하는 콘텐츠에도 활용할 수 있습니다. 공동구매에서는 실제 균주와 제품 형태, 포장 구성 및 섭취 방법을 중심으로 소개하는 것이 적합합니다. 균수와 기능성 인정 여부, 권장 섭취량은 공식 제품 정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-051",
@@ -1786,7 +1813,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "구강 관리를 위한 액상 치약 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "비타민하우스 키글키글 덴탈케어치약액은 일상적인 구강 관리에 사용하는 액상 치약 제품입니다. 일반적인 페이스트형 치약과 다른 액상 형태를 중심으로 상품을 살펴볼 수 있으며, 가족의 구강 관리 및 세면 루틴을 소개하는 콘텐츠와 함께 제안하기 좋습니다. 공동구매에서는 실제 제품의 사용 방식과 구성, 사용 가능 연령을 명확하게 안내해야 합니다. 성분과 사용량, 효능 및 주의사항은 공식 제품 표시정보를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-052",
@@ -1807,7 +1837,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "휴식 공간에서 사용하는 빌랭킷 담요",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "빌랭킷 담요는 일상적인 휴식 공간에 활용하는 생활용품입니다. 침실이나 거실에서 사용하는 담요를 찾는 소비자에게 제안하기 좋으며, 소파와 침구에 함께 배치한 모습을 통해 공간의 분위기를 보여줄 수 있습니다. 공동구매 콘텐츠에서는 실제 담요의 색감과 표면 질감, 펼쳤을 때의 형태 및 크기를 중심으로 소개할 수 있습니다. 소재와 규격, 계절별 활용에 적합한지 여부 및 세탁 방법은 상세 안내를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-053",
@@ -1834,7 +1867,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "애사비를 구미 형태로 즐기는 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "사노셀 애사비 구미는 애플사이다비니거를 구미 형태로 즐길 수 있도록 선보이는 식품입니다. 애사비 원료에 관심이 있거나 구미 형태의 식품을 선호하는 소비자가 살펴볼 수 있는 상품입니다. 공동구매에서는 구미의 실제 외형과 제품 구성, 맛 및 섭취 방법을 중심으로 소개할 수 있으며, 일상적인 식생활 콘텐츠와 함께 제안하기 좋습니다. 애사비 함량과 영양성분, 섭취 기준은 공식 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-054",
@@ -1862,7 +1898,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "두 가지 종류로 구성된 애사비 콤부차",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "사노셀 애사비 콤부차 2종은 애플사이다비니거와 콤부차를 내세운 두 가지 종류의 식품입니다. 일상에서 다양한 음료를 즐기는 소비자를 대상으로 제안할 수 있으며, 종류별 맛과 음용 방식을 비교하는 콘텐츠로 구성하기 좋습니다. 공동구매에서는 실제 제품 형태와 음료를 준비하는 과정, 두 제품의 구성 차이를 중심으로 소개할 수 있습니다. 원재료와 당류 함량, 섭취 및 보관 방법은 제품 상세 정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-055",
@@ -1884,7 +1923,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "새싹보리굴비를 즐기는 식탁용 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "새싹보리굴비는 굴비를 활용한 식탁용 상품으로, 새싹보리를 내세운 제품입니다. 생선 반찬과 한식 상차림을 선호하는 소비자에게 소개할 수 있으며, 밥과 함께 차린 식탁이나 가족 식사 메뉴를 담은 콘텐츠에 활용하기 좋습니다. 공동구매에서는 실제 굴비의 크기와 판매 구성, 조리 후 모습을 중심으로 상품을 소개할 수 있습니다. 어종과 원산지, 새싹보리의 사용 방식 및 조리·보관 조건은 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-056",
@@ -1915,7 +1957,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "새우와 먹태를 내세운 간식 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "새우앤먹태는 새우와 먹태를 주요 소구점으로 소개하는 간식 제품입니다. 해산물 풍미의 간식이나 안주를 찾는 소비자에게 제안할 수 있으며, 일상적인 간식 시간과 저녁 식탁을 담은 콘텐츠에 활용하기 좋습니다. 실제 제품의 외형과 판매 구성, 취향에 따른 곁들임 메뉴를 중심으로 공동구매 상품을 소개할 수 있습니다. 새우와 먹태의 구성 비율, 조미 여부 및 알레르기 관련 정보는 제품 표시사항을 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-057",
@@ -1958,7 +2003,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "750mg과 1500mg으로 표기된 가바 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "셀핀다 가바 100%는 상품명에 750mg과 1500mg으로 표기된 가바 제품입니다. 가바 원료와 제품별 표시 용량에 관심이 있는 소비자가 비교해 볼 수 있는 건강식품 카테고리 상품입니다. 공동구매에서는 두 표기 용량의 의미와 실제 판매 구성, 원료 함량 및 섭취 방법을 명확하게 안내하는 것이 중요합니다. 해당 수치가 일회 섭취량인지 제품 규격인지와 기능성, 권장 섭취 기준은 공식 표시정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-058",
@@ -1985,7 +2033,10 @@
     "priority": true,
     "priorityRank": 14,
     "summary": "먹태 특유의 풍미를 즐기는 수제 먹태",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "수제먹태는 먹태 특유의 풍미를 간식이나 안주로 즐길 수 있도록 소개하는 식품입니다. 평소 건어물 간식을 선호하는 소비자에게 제안하기 좋으며, 간단한 상차림이나 취향에 맞는 소스를 곁들이는 메뉴 콘텐츠와 함께 구성할 수 있습니다. 공동구매에서는 실제 먹태의 형태와 식감, 판매 구성 및 섭취 방식을 중심으로 상품을 안내할 수 있습니다. 원재료와 제조 방식, 중량 및 보관 방법은 제품 상세 정보를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-059",
@@ -2013,7 +2064,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "식탁에서 즐기는 주꾸미 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "싱싱쭈꾸미는 가정의 식탁에서 주꾸미를 즐길 수 있도록 제안하는 식품입니다. 해산물 요리를 선호하거나 주꾸미를 활용한 식사 메뉴를 찾는 소비자에게 소개하기 좋습니다. 공동구매 콘텐츠에서는 실제 제품의 구성과 조리 과정, 채소나 밥 등과 함께 차린 상차림을 중심으로 상품을 소개할 수 있습니다. 원산지와 양념 포함 여부, 중량, 조리 방법 및 냉장·냉동 보관 조건은 제품 표시사항을 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-060",
@@ -2045,7 +2099,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "일상 관리에 사용하는 클리너 패드",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "쎄담 프로 더마 클리너 항균패드는 일상적인 관리에 사용하는 클리너 패드 제품입니다. 패드 형태의 관리용품을 찾는 소비자에게 실제 제품 구성과 사용 방식을 중심으로 소개할 수 있습니다. 공동구매에서는 패드의 형태와 사용 대상, 공식 사용 방법을 명확하게 전달하는 것이 중요합니다. 구체적인 적용 부위와 성분, 항균 시험 조건 및 성능, 사용 제한은 제품의 공식 표시사항과 확인된 시험 자료를 기준으로 안내해야 합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-061",
