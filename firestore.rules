@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function admin() { return request.auth != null && request.auth.token.admin == true; }
+  match /inquiries/{id} {
+   allow read, update, delete: if admin();
+   allow create: if request.resource.data.keys().hasOnly(['kind','fields','source','createdAt','status'])
+    && request.resource.data.kind in ['seller','brand','contact','product_request']
+    && request.resource.data.fields is map && request.resource.data.fields.size() <= 25
+    && request.resource.data.source is string && request.resource.data.source.size() <= 200
+    && request.resource.data.createdAt == request.time && request.resource.data.status == '접수';
+  }
+  match /catalogLayout/{id} {
+   allow read: if true;
+   allow write: if admin() && id == 'public';
+  }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
