@@ -2140,7 +2140,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "포켓 형태를 내세운 프로더마 패드",
-    "summaryStatus": "needs-review"
+    "summaryStatus": "needs-review",
+    "description": "쎄담 프로더마 포켓패드는 포켓 형태를 내세운 프로더마 패드 제품입니다. 패드형 생활용품에 관심이 있는 소비자에게 제품의 형태와 구성, 사용 방식을 중심으로 소개할 수 있습니다. 공동구매 콘텐츠에서는 실제 패드의 크기와 포장 형태, 공식 사용 안내를 확인하여 전달하는 것이 좋습니다. 구체적인 적용 부위와 성분, 사용 목적 및 주의사항은 하단 상세 이미지와 공식 상품 자료를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-062",
@@ -2170,7 +2173,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "마스크 패치 형태의 피부 관리 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "아바노바 드뉴 마스크 패치는 마스크 패치 형태로 선보이는 피부 관리 제품입니다. 일상적인 스킨케어 과정에서 패치형 제품을 활용하고 싶은 소비자에게 제안하기 좋으며, 실제 패치의 모양과 부착 방식 등을 중심으로 상품을 살펴볼 수 있습니다. 공동구매에서는 제품의 제형과 사용 과정을 시각적으로 전달할 수 있습니다. 적용 부위와 사용 시간, 전성분 및 피부 타입별 주의사항은 공식 제품 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-063",
@@ -2193,7 +2199,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "간식으로 즐기는 꿀고구마",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "아빠가만든 꿀고구마는 고구마를 간식으로 즐길 수 있도록 소개하는 식품입니다. 고구마 특유의 맛을 선호하는 소비자에게 제안하기 좋으며, 가족 간식이나 간단한 식사 메뉴를 담은 콘텐츠와 함께 구성할 수 있습니다. 공동구매에서는 실제 고구마의 크기와 단면, 준비된 상차림 및 판매 구성을 중심으로 상품을 소개하기 좋습니다. 원산지와 품종, 가공 여부, 중량 및 조리·보관 방법은 제품 상세 정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-064",
@@ -2216,7 +2225,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "불가리안 로즈를 내세운 오일 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "앱솔루트 불가리안 로즈 오일은 불가리안 로즈를 주요 소구점으로 내세운 오일 제품입니다. 로즈를 활용한 뷰티 제품에 관심이 있는 소비자가 살펴볼 수 있으며, 제품의 외형과 오일 제형, 공식 사용 방법을 중심으로 소개할 수 있습니다. 공동구매에서는 원료의 특징과 실제 판매 구성을 전달하는 것이 적합합니다. 원료의 배합 비율과 순도, 적용 부위 및 희석 필요 여부는 공식 제품 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-065",
@@ -2252,7 +2264,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "재료를 갈아 사용하는 그라인더",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "오리지니크 그라인더는 재료를 갈아 사용하는 생활용품입니다. 재료를 직접 분쇄하여 활용하는 제품에 관심이 있는 소비자에게 제안할 수 있으며, 실제 제품의 구조와 작동 방식, 분쇄 과정을 보여주는 콘텐츠와 잘 어울립니다. 공동구매에서는 사용할 수 있는 재료의 종류와 분쇄 방식, 제품 구성 등을 중심으로 소개할 수 있습니다. 용량과 소재, 작동 조건 및 세척 방법은 공식 상품 자료를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-066",
@@ -2298,7 +2313,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "생활 공간에서 사용하는 멀티탭",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "오리지니크 멀티탭은 일상적인 생활 공간에서 여러 전기기기의 전원 연결에 활용하는 제품입니다. 책상이나 거실 등 전원 연결이 필요한 공간을 정리하는 생활 콘텐츠와 함께 소개하기 좋습니다. 실제 제품의 외형과 콘센트 구성, 배치 방식을 중심으로 상품을 살펴볼 수 있습니다. 공동구매 안내 시 정격 전압과 허용 전력, 안전 인증, 연결 가능한 기기 및 사용 주의사항은 공식 표시정보를 기준으로 확인해야 합니다.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-067",
@@ -2337,7 +2355,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "의류 보관을 위한 옷걸이",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "오리지니크 옷걸이는 의류를 걸어 보관할 때 사용하는 생활용품입니다. 옷장 정리와 의류 수납에 관심이 있는 소비자에게 제안하기 좋으며, 실제 의류를 걸어 놓은 모습이나 옷장 안에 배치한 모습을 활용하여 소개할 수 있습니다. 공동구매에서는 옷걸이의 형태와 규격, 판매 수량 및 사용 가능한 의류 종류를 중심으로 상품을 안내할 수 있습니다. 소재와 하중 등 구체적인 제품 사양은 상세 정보를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-068",
@@ -2387,7 +2408,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "세제를 자동으로 배출하는 디스펜서",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "오리지니크 자동세제 디스펜서는 세제를 자동으로 배출하는 디스펜서 제품입니다. 생활 공간에서 세제를 사용하는 과정을 간편하게 구성하고 싶은 소비자에게 제안할 수 있으며, 실제 제품의 작동 모습과 배치 방식을 중심으로 상품을 소개하기 좋습니다. 공동구매에서는 세제 충전 과정과 배출 방식, 제품 구성 등을 안내할 수 있습니다. 사용 가능한 세제 유형과 용량, 전원 방식 및 세척 방법은 공식 제품 안내를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-069",
@@ -2413,7 +2437,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "스틱 형태로 즐기는 오징어 간식",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "오징어스틱은 오징어를 스틱 형태로 즐길 수 있도록 소개하는 간식 제품입니다. 오징어 특유의 풍미를 좋아하는 소비자에게 제안하기 좋으며, 간식 시간이나 간단한 안주 메뉴를 담은 콘텐츠와 함께 구성할 수 있습니다. 공동구매에서는 실제 스틱의 크기와 모양, 제품의 식감 및 포장 구성을 중심으로 상품을 소개할 수 있습니다. 오징어 함량과 조미 방식, 알레르기 관련 정보 및 보관 방법은 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-070",
@@ -2438,7 +2465,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "간식과 안주로 즐기는 오징어튀김",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "오징어튀김은 오징어를 활용한 튀김 메뉴로, 간식이나 안주 등으로 소개할 수 있는 식품입니다. 해산물 튀김을 선호하는 소비자에게 제안하기 좋으며, 완성된 튀김의 모습과 취향에 따라 곁들일 수 있는 소스나 다른 메뉴를 활용해 콘텐츠를 구성할 수 있습니다. 공동구매에서는 실제 판매 구성과 조리 후의 형태를 중심으로 상품을 안내할 수 있습니다. 원재료와 중량, 조리 및 보관 방법은 제품 표시정보를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-071",
@@ -2464,7 +2494,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "수딩 케어를 내세운 옥시젠 마스크",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "올가휴 수딩옥시젠 마스크는 수딩 케어를 내세운 올가휴의 피부 관리 마스크입니다. 일상적인 스킨케어와 홈케어에 관심이 있는 소비자에게 제안할 수 있으며, 제품의 제형과 실제 사용 과정을 중심으로 소개하기 좋습니다. 공동구매에서는 세안 후 제품을 활용하는 방식과 판매 구성을 시각적으로 전달할 수 있습니다. 구체적인 피부 관리 효과와 전성분, 사용 시간 및 피부 타입별 주의사항은 공식 제품 자료를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-072",
@@ -2487,7 +2520,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "일라이트를 내세운 피부 관리 마스크",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "올가휴 일라이트 마스크는 일라이트를 주요 소구점으로 선보이는 피부 관리 마스크입니다. 스킨케어 제품의 원료와 제형을 비교해 선택하는 소비자에게 제안할 수 있으며, 실제 제품의 질감과 사용 과정을 활용한 홈케어 콘텐츠와 함께 소개하기 좋습니다. 공동구매에서는 일라이트 원료와 제품 구성, 공식 사용 방법을 중심으로 정보를 전달할 수 있습니다. 원료 함량과 피부 적용 범위, 사용 시간 및 주의사항은 제품 상세 안내를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-073",
@@ -2515,7 +2551,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "세안 단계에 사용하는 컴포팅클렌저",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "올가휴 컴포팅클렌저는 일상적인 스킨케어의 세안 단계에서 사용하는 클렌저 제품입니다. 세안 제품의 제형과 사용 방식을 중요하게 고려하는 소비자에게 제안하기 좋으며, 실제 클렌저를 사용하는 과정과 제품의 외형을 중심으로 뷰티 콘텐츠를 구성할 수 있습니다. 공동구매에서는 제품 구성과 공식 세안 방법을 안내할 수 있습니다. 세정 범위와 전성분, 피부 타입별 적합성 및 사용 시 주의사항은 제품 상세 정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-074",
@@ -2544,7 +2583,10 @@
     "priority": true,
     "priorityRank": 15,
     "summary": "우리 쌀을 활용한 어포튀각 스낵",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "우리쌀 어포튀각은 우리 쌀을 활용한 어포튀각 스낵입니다. 어포를 활용한 간식의 풍미를 즐기고 싶은 소비자에게 제안하기 좋으며, 가족 간식이나 가벼운 안주를 소개하는 콘텐츠와 함께 구성할 수 있습니다. 공동구매에서는 실제 튀각의 모양과 식감, 포장 구성 및 함께 곁들일 수 있는 메뉴를 중심으로 상품을 안내할 수 있습니다. 쌀과 어포의 배합 구성, 원재료의 원산지, 알레르기 정보 및 보관 조건은 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-075",
@@ -2593,7 +2635,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "이동 중에도 사용하는 휴대용 선풍기",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "윈드스토리 휴대용 선풍기는 이동 중에도 사용할 수 있도록 소개하는 휴대형 선풍기입니다. 외출이나 여행 등 다양한 생활 장면에서 개인용 선풍기를 활용하고 싶은 소비자에게 제안하기 좋습니다. 공동구매에서는 실제 제품의 크기와 휴대 방식, 사용 모습을 중심으로 상품을 소개할 수 있습니다. 풍량 단계와 배터리 용량, 충전 방식, 작동 시간 및 전기 안전 관련 정보는 공식 제품 사양과 사용 안내를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-076",
@@ -2620,7 +2665,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "캔디 형태로 즐기는 샐러드캔디",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "이투비 샐러드캔디는 캔디 형태를 특징으로 선보이는 이투비의 건강식품 카테고리 상품입니다. 캔디 형태의 제품을 선호하거나 일상적인 식생활 관련 상품을 살펴보는 소비자에게 제안할 수 있습니다. 공동구매에서는 실제 캔디의 모양과 맛, 포장 구성 및 공식 섭취 방법을 중심으로 소개하기 좋습니다. 원재료의 종류와 함량, 영양성분 및 기능성 인정 여부는 상품명만으로 판단하지 않고 공식 제품 표시정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-077",
@@ -2655,7 +2703,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "이투비의 슈퍼오일3 제품",
-    "summaryStatus": "needs-review"
+    "summaryStatus": "needs-review",
+    "description": "이투비 슈퍼오일3는 이투비에서 선보이는 건강식품 카테고리 제품입니다. 식품 원료와 영양 제품에 관심이 있는 소비자에게 같은 브랜드의 다른 제품과 함께 소개할 수 있습니다. 공동구매에서는 실제 제품의 원료 구성과 형태, 판매 단위 및 섭취 방식을 중심으로 정보를 전달하는 것이 적합합니다. 구체적인 오일의 종류와 배합 비율, 기능성 및 권장 섭취량은 현재 기본 정보만으로 확인하기 어려우므로 공식 상품 자료를 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-078",
@@ -2694,7 +2745,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "헤링오일을 내세운 오메가11 제품",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "이투비 헤링오일 오메가11은 헤링오일을 주요 소구점으로 소개하는 이투비의 제품입니다. 오일 원료와 지방산 구성을 고려하여 영양 제품을 비교하는 소비자가 살펴볼 수 있는 건강식품 카테고리 상품입니다. 공동구매에서는 실제 사용된 오일의 원료와 제품 형태, 섭취 방법 및 판매 구성을 중심으로 소개할 수 있습니다. 오메가11의 구체적인 함량과 기능성 인정 범위, 섭취 시 주의사항은 공식 제품 표시정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-079",
@@ -2719,7 +2773,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "배와 도라지를 활용한 젤리 스틱",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "잇데이 배도라지 젤리스틱은 배와 도라지를 활용한 젤리 스틱형 식품입니다. 배와 도라지를 원료로 한 식품에 관심이 있거나 젤리 형태의 간식을 선호하는 소비자에게 제안하기 좋습니다. 공동구매에서는 젤리의 실제 형태와 맛, 스틱 구성 및 일상에서 즐기는 모습을 중심으로 상품을 소개할 수 있습니다. 배와 도라지의 원료 함량, 당류 및 영양성분, 섭취 대상과 보관 방법은 공식 제품 표시사항을 참고해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-080",
@@ -2765,7 +2822,10 @@
     "priority": false,
     "priorityRank": null,
     "summary": "요리에 곁들여 사용하는 올리브오일",
-    "summaryStatus": "draft"
+    "summaryStatus": "draft",
+    "description": "잇데이 올리브오일은 다양한 요리에 곁들여 사용할 수 있는 올리브오일 제품입니다. 가정에서 직접 요리하거나 식재료의 풍미를 고려하는 소비자에게 제안하기 좋으며, 샐러드와 빵 등 올리브오일을 활용한 식탁 콘텐츠에 함께 소개할 수 있습니다. 공동구매에서는 실제 오일의 형태와 포장 구성, 요리 활용 방법을 중심으로 상품을 안내할 수 있습니다. 원산지와 올리브 품종, 오일 등급 및 조리·보관 조건은 공식 제품 표시정보를 확인해 주세요.",
+    "descriptionStatus": "draft",
+    "descriptionSource": "existing catalog name, category and summary"
   },
   {
     "id": "s2h-081",
