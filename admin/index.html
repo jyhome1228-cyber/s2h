@@ -131,7 +131,7 @@ body{letter-spacing:-.025em}.shell{grid-template-columns:236px minmax(0,1fr)}.si
      <article class="metric"><span class="metric-label">제품 요청</span><div class="metric-value">—</div><div class="metric-footer">상품별 요청 저장 미연결</div></article><article class="metric"><span class="metric-label">일반 문의</span><div class="metric-value">—</div><div class="metric-footer">문의 접수 연결 필요</div></article>
    </div>
    <section class="panel traffic-panel" data-traffic><div class="panel-header"><h2>방문자 통계</h2><button type="button" class="btn">새로고침</button></div><div class="panel-body"><div class="traffic-metrics"><div><span>오늘 방문</span><strong data-count="0:0">—</strong><small>페이지 조회 <b data-count="0:1">—</b></small></div><div><span>이번 주 방문</span><strong data-count="1:0">—</strong><small>페이지 조회 <b data-count="1:1">—</b></small></div><div><span>이번 달 방문</span><strong data-count="2:0">—</strong><small>페이지 조회 <b data-count="2:1">—</b></small></div></div><p data-status role="status" class="admin-note"></p><div data-bars></div><p class="admin-note">방문은 브라우저 탭의 일별 세션 기준이며, 주간·월간은 일별 방문의 합계입니다.</p></div></section><div class="dashboard-grid">
-     <section class="panel" id="recentInquiries"><div class="panel-header"><h2>최근 접수 현황</h2><span>연동 준비 중</span></div><div class="panel-body"><div class="empty-state"><div class="empty-icon">◎</div><strong>접수 데이터가 아직 연결되지 않았습니다.</strong><p>홈페이지의 신청 폼을 API에 연결하면<br>실제 접수 내역이 이곳에 표시됩니다.</p></div></div></section>
+     <section class="panel" id="recentInquiries"><div class="panel-header"><h2>최근 접수 현황</h2><span>조회 대기</span></div><div class="panel-body"><div class="empty-state"><div class="empty-icon">◎</div><strong>접수 내역을 확인할 수 있습니다.</strong><p>관리자 로그인 후 최근 접수 내역을 확인하세요.</p></div></div></section>
      
    </div>
   </section>
@@ -236,9 +236,9 @@ function renderInquiryPage(page,items,total,connected=true){
 }
 function resetInquiries(){
  closeInquiry();
- for(const [page] of Object.entries(inquiryKinds)){delete rowsByPage[page];const section=document.getElementById("page-"+page);setText(section.querySelector(".date-tag"),"인증 필요");setText(section.querySelector(".panel-header span"),"데이터 미연결");renderInquiryPage(page,[],0,false)}
- const cards=document.querySelectorAll("#inquiryMetrics .metric");for(let i=0;i<cards.length;i++){setText(cards[i].querySelector(".metric-value"),"—");setText(cards[i].querySelector(".metric-footer"),"데이터 미연결")}
- const recent=document.getElementById("recentInquiries");setText(recent.querySelector(".panel-header span"),"연동 대기");recent.querySelector(".panel-body").replaceChildren(make("p","접수 데이터가 연결되지 않았습니다.","admin-note"));
+ for(const [page] of Object.entries(inquiryKinds)){delete rowsByPage[page];const section=document.getElementById("page-"+page);setText(section.querySelector(".date-tag"),"인증 필요");setText(section.querySelector(".panel-header span"),"조회 대기");renderInquiryPage(page,[],0,false)}
+ const cards=document.querySelectorAll("#inquiryMetrics .metric");for(let i=0;i<cards.length;i++){setText(cards[i].querySelector(".metric-value"),"—");setText(cards[i].querySelector(".metric-footer"),"조회 대기")}
+ const recent=document.getElementById("recentInquiries");setText(recent.querySelector(".panel-header span"),"조회 대기");recent.querySelector(".panel-body").replaceChildren(make("p","접수 내역을 조회할 수 없습니다. 로그인 상태를 확인해 주세요.","admin-note"));
 }
 function updateDashboard(){
  const cards=document.querySelectorAll("#inquiryMetrics .metric");Object.keys(inquiryKinds).forEach((page,i)=>{const result=rowsByPage[page];setText(cards[i].querySelector(".metric-value"),result?result.total:"—");setText(cards[i].querySelector(".metric-footer"),result?"실제 서버 접수 건수":"조회 실패")});
