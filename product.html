@@ -257,7 +257,7 @@ body main .product-dialog-photo{border-radius:2px}
           <div class="product-request-field"><label for="requestMessage">요청사항 <span>*</span></label><textarea id="requestMessage" name="message" maxlength="2000" rows="5" placeholder="희망 공구 일정, 요청 내용 등을 작성해 주세요." required></textarea></div>
           <label class="product-request-consent"><input id="requestConsent" name="consent" value="confirmed" type="checkbox" required><span>문의 목적의 개인정보 이용 내용을 확인했습니다. <a href="privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a></span></label>
           <button class="product-request-submit" type="submit">선택한 제품 요청하기</button>
-          <p id="productRequestNotice" class="product-request-notice"></p><p id="productRequestStatus" class="product-request-status" role="status" aria-live="polite" hidden></p><a id="productEmailFallback" class="btn product-email-fallback" hidden>이메일로 요청하기</a>
+          <p id="productRequestNotice" class="product-request-notice" hidden></p><p id="productRequestStatus" class="product-request-status" role="status" aria-live="polite" hidden></p><a id="productEmailFallback" class="btn product-email-fallback" hidden>이메일로 요청하기</a>
         </form>
       </div>
     </div>
@@ -275,7 +275,7 @@ body main .product-dialog-photo{border-radius:2px}
   <div class="foot-legal"><div class="foot-legal-info">주식회사 에스투에이치 코퍼레이션 &nbsp;|&nbsp; 대표자 채희철 &nbsp;|&nbsp; 사업자등록번호 463-87-02632<br>경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호 (다산동, 현대프리미어캠퍼스)<div class="foot-policy-links"><a href="privacy.html">개인정보처리방침</a><a href="terms.html">홈페이지 이용약관 (검토본)</a></div></div><div class="foot-legal-copy">© <span id="year"></span> S2H CORPORATION. ALL RIGHTS RESERVED.</div></div>
 </div>
 </footer>
-<script src="assets/inquiry-api.js?v=20261211-auth2" defer></script>
+<script src="assets/inquiry-api.js?v=20261211-submit3" defer></script>
 <script>
 
 const entry=document.getElementById("entryScreen");
@@ -323,8 +323,8 @@ queryInput.addEventListener("input",renderProducts);sortInput.addEventListener("
 clearSearch.addEventListener("click",()=>{queryInput.value="";renderProducts();queryInput.focus()});
 document.getElementById("resetProductFilters").addEventListener("click",()=>{queryInput.value="";sortInput.value="latest";selectCategory("전체");renderProducts();filterButtons[0].focus()});
 function setStatus(message){requestStatus.textContent=message;requestStatus.hidden=!message}
-function setBusy(busy){submitting=busy;submitButton.disabled=busy;productClose.disabled=busy;submitButton.textContent=busy?"요청을 처리하고 있습니다…":window.S2HInquiryAPI?.isConfigured()?"선택한 제품 요청하기":"이메일로 제품 요청하기";requestForm.setAttribute("aria-busy",String(busy))}
-function updateNotice(){requestNotice.textContent=window.S2HInquiryAPI?.isConfigured()?"입력한 내용이 담당자에게 접수됩니다.":"이메일 앱에서 발송을 완료해야 요청이 전달됩니다. 홈페이지에 자동 저장되지 않습니다."}
+function setBusy(busy){submitting=busy;submitButton.disabled=busy;productClose.disabled=busy;submitButton.textContent=busy?"요청을 처리하고 있습니다…":"선택한 제품 요청하기";requestForm.setAttribute("aria-busy",String(busy))}
+function updateNotice(){requestNotice.textContent="";requestNotice.hidden=true;}
 modalImage.addEventListener("error",()=>{modalImage.hidden=true;modalFallback.hidden=false});
 const backgroundElements=[document.querySelector(".s2h-skip"),document.querySelector(".top"),document.querySelector(".product-v3"),document.querySelector(".site-footer")].filter(Boolean);
 function openProduct(p){
@@ -351,7 +351,7 @@ requestForm.addEventListener("submit",async e=>{
  const mailUrl="mailto:s2hcorp@naver.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
  emailFallback.hidden=true;setStatus("");
  const api=window.S2HInquiryAPI;
- if(!api?.isConfigured()){setStatus("이메일 앱이 열리면 발송을 완료해 주세요. 아직 요청이 접수된 것은 아닙니다.");emailFallback.href=mailUrl;emailFallback.hidden=false;location.href=mailUrl;return}
+ if(!api?.isConfigured()){setStatus("접수 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");return}
  setBusy(true);
  try{const receipt=await api.submit("product_request",{...Object.fromEntries(f.entries()),productId:p.id,productName:p.name,category:p.category});if(!receipt?.success)throw new Error("No acknowledgement");requestForm.reset();setStatus("제품 요청이 접수되었습니다. 접수번호: "+receipt.id)}
  catch(error){setStatus("접수 여부를 확인하지 못했습니다. 재시도 전 담당자에게 확인하거나 이메일로 문의해 주세요.");emailFallback.href=mailUrl;emailFallback.hidden=false}
