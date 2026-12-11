@@ -257,7 +257,7 @@ body main .product-dialog-photo{border-radius:2px}
           <div class="product-request-field"><label for="requestMessage">요청사항 <span>*</span></label><textarea id="requestMessage" name="message" maxlength="2000" rows="5" placeholder="희망 공구 일정, 요청 내용 등을 작성해 주세요." required></textarea></div>
           <label class="product-request-consent"><input id="requestConsent" name="consent" value="confirmed" type="checkbox" required><span>문의 목적의 개인정보 이용 내용을 확인했습니다. <a href="privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a></span></label>
           <button class="product-request-submit" type="submit">선택한 제품 요청하기</button>
-          <p id="productRequestNotice" class="product-request-notice" hidden></p><p id="productRequestStatus" class="product-request-status" role="status" aria-live="polite" hidden></p><a id="productEmailFallback" class="btn product-email-fallback" hidden>이메일로 요청하기</a>
+          <p id="productRequestNotice" class="product-request-notice" hidden></p><p id="productRequestStatus" class="product-request-status" role="status" aria-live="polite" hidden></p><a id="productEmailFallback" class="btn product-email-fallback" hidden></a>
         </form>
       </div>
     </div>
@@ -354,7 +354,7 @@ requestForm.addEventListener("submit",async e=>{
  if(!api?.isConfigured()){setStatus("접수 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");return}
  setBusy(true);
  try{const receipt=await api.submit("product_request",{...Object.fromEntries(f.entries()),productId:p.id,productName:p.name,category:p.category});if(!receipt?.success)throw new Error("No acknowledgement");requestForm.reset();setStatus("제품 요청이 접수되었습니다. 접수번호: "+receipt.id)}
- catch(error){setStatus("접수 여부를 확인하지 못했습니다. 재시도 전 담당자에게 확인하거나 이메일로 문의해 주세요.");emailFallback.href=mailUrl;emailFallback.hidden=false}
+ catch(error){setStatus("접수 여부를 확인하지 못했습니다. 중복 접수를 방지하려면 담당자에게 확인해 주세요.");emailFallback.hidden=true}
  finally{setBusy(false)}
 });
 </script>
