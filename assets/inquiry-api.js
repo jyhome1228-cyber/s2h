@@ -14,7 +14,7 @@ window.S2HInquiryAPI={
  async submit(kind,fields){
  const {store:s,db}=await ready;
  if(!["seller","brand","contact","product_request"].includes(kind))throw Error("Invalid kind");
- const doc=await s.addDoc(s.collection(db,"inquiries"),{kind,fields,source:location.pathname,createdAt:s.serverTimestamp(),status:"접수"});
+ const entry=window.S2HEntrySource?.()||"unknown";const trackedFields={...fields};if(Object.keys(trackedFields).length<25)trackedFields.entryChannel=entry;const doc=await s.addDoc(s.collection(db,"inquiries"),{kind,fields:trackedFields,source:location.pathname,createdAt:s.serverTimestamp(),status:"접수"});
  return {configured:true,success:true,id:doc.id};
  },
  async login(email,password){
