@@ -25,6 +25,7 @@ service cloud.firestore {
    allow read, delete: if admin();
    allow update: if false;
    allow create: if request.auth != null
+    && request.auth.uid == 'JiY3e78woJPmso78OhAncKAUSi53'
     && request.auth.token.email == 'downloads@s2hcorp.com'
     && request.auth.token.firebase.sign_in_provider == 'password'
     && request.resource.data.keys().hasAll(['sellerName','phone','productId','productName','groups','imageCount','createdAt','consent','status'])
@@ -33,13 +34,9 @@ service cloud.firestore {
     && request.resource.data.sellerName.size() > 0
     && request.resource.data.sellerName.size() <= 100
     && request.resource.data.phone is string
-    && request.resource.data.phone.matches('^[0-9]{9,15} { allow read, write: if false; }
- }
-})
+    && request.resource.data.phone.matches('^[0-9]{9,15}$')
     && request.resource.data.productId is string
-    && request.resource.data.productId.matches('^s2h-[0-9]+ { allow read, write: if false; }
- }
-})
+    && request.resource.data.productId.matches('^s2h-[0-9]+$')
     && request.resource.data.productName is string
     && request.resource.data.productName.size() <= 150
     && request.resource.data.groups is list
