@@ -394,7 +394,7 @@ body main .r68-business-grid .s08-flow>div:hover,body main .r68-business-grid .s
 body main .r68-business-grid .s08-flow>div:active,body main .r68-business-grid .s08-ops article:active{transform:scale(.975)}
 }
 @media(prefers-reduced-motion:reduce){body main .r68-business-grid .s08-flow>div,body main .r68-business-grid .s08-ops article{transition:none!important;transform:none!important}}
-</style></head>
+</style><script src="assets/catalog-layout.js?v=20261211-visibility" defer></script></head>
 <body>
 <div class="entry-screen" id="entryScreen" role="status" aria-label="S2H 시작 화면"><div class="entry-inner"><img class="entry-logo" src="assets/logo.svg" alt="S2H Corporation" width="142" height="50"></div></div>
 <a class="s2h-skip" href="#main-content">본문 바로가기</a>
@@ -432,4 +432,4 @@ window.addEventListener("scroll",()=>document.querySelector(".top").classList.to
 </script>
 <script src="assets/s2h-motion.js?v=20261208-s14" defer></script>
 <script>(()=>{for(const img of document.querySelectorAll(".co-product-triptych img,.sl-visual>a img")){const fallback=()=>{const frame=img.parentElement;if(!frame||frame.classList.contains("s2h-image-error"))return;img.hidden=true;frame.classList.add("s2h-image-error");const label=document.createElement("span");label.className="s2h-r08-fallback";label.textContent=img.alt||"제품 이미지 준비 중";frame.append(label)};img.addEventListener("error",fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback()}})();</script>
-</body></html>
+<script>document.addEventListener("DOMContentLoaded",async()=>{const layout=await window.S2HCatalogLayout;if(!layout)return;const excluded=new Set([...(layout.hidden||[]),...Object.keys(layout.trashedProducts||{}),...Object.keys(layout.purgedProducts||{})]);for(const a of document.querySelectorAll('a[href*="product-detail.html?id="]')){const id=new URL(a.href,location.href).searchParams.get("id");if(excluded.has(id)){const card=a.closest(".s09-brand");if(card){card.hidden=true;card.style.display="none"}else{a.hidden=true;a.style.display="none"}}}});</script></body></html>
