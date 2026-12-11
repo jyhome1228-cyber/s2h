@@ -72,4 +72,4 @@
  const title=document.getElementById("heroTitle");
  if(title&&"MutationObserver" in window){let animation;new MutationObserver(()=>{if(reduced.matches||document.hidden||!title.animate)return;animation?.cancel();animation=title.animate([{opacity:.35,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],{duration:340,easing:"cubic-bezier(.22,.7,.2,1)"});}).observe(title,{childList:true,subtree:true});reduced.addEventListener?.("change",()=>{if(reduced.matches)animation?.cancel()})}
 })();
-;(()=>{if(location.pathname.split('/').includes('admin'))return;const el=document.createElement("script");el.src=new URL("s2h-traffic.js?v=20261211",document.currentScript.src);document.head.append(el)})();
+;(()=>{if(location.pathname.split('/').includes('admin'))return;const root=new URL(".",document.currentScript.src);const el=document.createElement("script");el.src=new URL("entry-source.js?v=20261211",root);const traffic=()=>{const t=document.createElement("script");t.src=new URL("s2h-traffic.js?v=20261211-acq",root);document.head.append(t)};el.onload=traffic;el.onerror=traffic;document.head.append(el)})();
