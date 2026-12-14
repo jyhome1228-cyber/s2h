@@ -14,6 +14,9 @@ S2H connects brands and manufacturers with sellers and creators preparing group-
 - [제휴 문의](https://s2hcorp.com/contact.html): 대표전화 1800-5112, s2hcorp@naver.com.
 - [사이트맵](https://s2hcorp.com/sitemap.xml): 제품·브랜드 상세 URL.
 
+## 카테고리별 상품 소싱 안내
+- [카테고리별 상품 소싱 가이드](https://s2hcorp.com/category-guide.html): 식품, 건강식품, 뷰티, 생활·리빙, 패션, 반려동물의 상품 검토 기준과 현재 상품 목록 연결.
+
 ## 소비자 구매 안내 및 공식 제품 출처
 - [김미떡 5종](https://s2hcorp.com/product-detail.html?id=s2h-013): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
 - [수제먹태](https://s2hcorp.com/product-detail.html?id=s2h-058): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
