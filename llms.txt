@@ -18,6 +18,10 @@ S2H connects brands and manufacturers with sellers and creators preparing group-
 - [셀러 제휴 FAQ](https://s2hcorp.com/seller.html#seller-faq): 벤더 선택, 인플루언서 제휴 제안, 활동 채널과 상품 검토 기준.
 - [공동구매 판매 준비 체크리스트](https://s2hcorp.com/seller-guide.html#campaign-checklist): 판매 구성, 일정, 배송, 고객 문의, 정산 및 홍보 자료 사용 범위 협의.
 
+## 브랜드 및 제조사 협업 준비
+- [브랜드 입점 FAQ](https://s2hcorp.com/brand-partnership.html#brand-faq): 제조사 상품 공급 제안, 신제품 검토, 입점 비용 및 판매 조건 협의, 이미지와 홍보 자료 준비.
+- [공동구매 운영 소개](https://s2hcorp.com/company.html): S2H의 브랜드·셀러 매칭, 판매 운영 및 물류·정산 지원 안내.
+
 ## 카테고리별 상품 소싱 안내
 - [카테고리별 상품 소싱 가이드](https://s2hcorp.com/category-guide.html): 식품, 건강식품, 뷰티, 생활·리빙, 패션, 반려동물의 상품 검토 기준과 현재 상품 목록 연결.
 
