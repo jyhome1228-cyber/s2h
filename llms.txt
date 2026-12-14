@@ -1,7 +1,7 @@
 # S2H CORPORATION (에스투에이치 코퍼레이션)
 > 국내 공동구매 상품 소싱, 셀러와 브랜드 매칭, 공동구매 운영 지원을 제공하는 온라인 벤더.
 
-S2H connects brands and manufacturers with sellers and creators preparing group-buying campaigns in Korea. Product availability, supply terms, scheduling, and settlement conditions are confirmed through individual consultation. S2H is a business-to-business partnership service, not a direct consumer checkout site.
+S2H connects brands and manufacturers with sellers and creators preparing group-buying campaigns in Korea. Product availability, supply terms, scheduling, and settlement conditions are confirmed through individual consultation. S2H is primarily a business-to-business partnership service. Its corporate website does not process consumer checkout directly. Selected product pages provide external retail links; current prices, ordering availability, shipping and returns must be confirmed on the linked sales page.
 
 ## 공식 서비스 안내
 - [회사소개 및 공동구매 운영](https://s2hcorp.com/company.html): 상품 소싱, 셀러 매칭, 물류·결제·정산 지원.
@@ -13,6 +13,11 @@ S2H connects brands and manufacturers with sellers and creators preparing group-
 - [브랜드 입점 제안](https://s2hcorp.com/brand-partnership.html): 제조사와 브랜드의 공급 제안.
 - [제휴 문의](https://s2hcorp.com/contact.html): 대표전화 1800-5112, s2hcorp@naver.com.
 - [사이트맵](https://s2hcorp.com/sitemap.xml): 제품·브랜드 상세 URL.
+
+## 소비자 구매 안내 및 공식 제품 출처
+- [김미떡 5종](https://s2hcorp.com/product-detail.html?id=s2h-013): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
+- [수제먹태](https://s2hcorp.com/product-detail.html?id=s2h-058): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
+- 일반 제품은 제품 상세페이지에서 공동구매 진행 문의, 홍보 자료 이용 방법 및 공급 조건 확인 절차를 안내합니다. 제품별 공급 조건 및 판매 가능 여부는 개별 협의가 필요합니다.
 
 ## 브랜드별 상품 안내
 - [NGT](https://s2hcorp.com/brand-showroom.html?brand=NGT)
