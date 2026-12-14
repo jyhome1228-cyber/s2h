@@ -1,0 +1,58 @@
+name: S2H product SEO build
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'assets/**'
+      - 'data/**'
+      - 'admin/**'
+      - 'scripts/build-product-seo.mjs'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'llms.txt'
+      - '.github/workflows/product-seo.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Deploy the verified static site (requires Pages source GitHub Actions)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: s2h-product-seo
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'schedule' || vars.S2H_STATIC_SEO_DEPLOY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify static generation and visibility filters
+        run: node scripts/build-product-seo.mjs --test
+      - name: Generate current public product pages
+        run: node scripts/build-product-seo.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _seo_site
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || vars.S2H_STATIC_SEO_DEPLOY == 'true')
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified site
+        id: deployment
+        uses: actions/deploy-pages@v4
