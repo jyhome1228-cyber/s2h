@@ -14,6 +14,10 @@ S2H connects brands and manufacturers with sellers and creators preparing group-
 - [제휴 문의](https://s2hcorp.com/contact.html): 대표전화 1800-5112, s2hcorp@naver.com.
 - [사이트맵](https://s2hcorp.com/sitemap.xml): 제품·브랜드 상세 URL.
 
+## 셀러 협업 준비
+- [셀러 제휴 FAQ](https://s2hcorp.com/seller.html#seller-faq): 벤더 선택, 인플루언서 제휴 제안, 활동 채널과 상품 검토 기준.
+- [공동구매 판매 준비 체크리스트](https://s2hcorp.com/seller-guide.html#campaign-checklist): 판매 구성, 일정, 배송, 고객 문의, 정산 및 홍보 자료 사용 범위 협의.
+
 ## 카테고리별 상품 소싱 안내
 - [카테고리별 상품 소싱 가이드](https://s2hcorp.com/category-guide.html): 식품, 건강식품, 뷰티, 생활·리빙, 패션, 반려동물의 상품 검토 기준과 현재 상품 목록 연결.
 
