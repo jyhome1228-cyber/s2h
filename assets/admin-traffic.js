@@ -1,6 +1,6 @@
 (()=>{
   "use strict";
-  const DAY=86400000, OFFSET=9*3600000;
+  const DAY=86400000, OFFSET=9*3600000, DAILY_DAYS=20;
   const fmt=n=>n.toLocaleString("ko-KR");
   const dateAt=t=>new Date(t+OFFSET);
   const midnight=t=>Math.floor((t+OFFSET)/DAY)*DAY-OFFSET;
@@ -8,7 +8,7 @@
   const monthStart=(t,offset=0)=>{const d=dateAt(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+offset,1)-OFFSET};
   const shortDate=t=>{const d=dateAt(t);return `${d.getUTCMonth()+1}.${d.getUTCDate()}`};
   const fullDate=t=>{const d=dateAt(t);return `${d.getUTCFullYear()}.${d.getUTCMonth()+1}.${d.getUTCDate()}`};
-  const periodNames={day:"최근 7일",week:"최근 6주",month:"최근 6개월"};
+  const periodNames={day:`최근 ${DAILY_DAYS}일`,week:"최근 6주",month:"최근 6개월"};
   function buckets(today,period){
     const end=today+DAY;
     if(period==="week")return Array.from({length:6},(_,i)=>{
@@ -19,8 +19,8 @@
       const start=monthStart(today,i-5),stop=Math.min(monthStart(today,i-4),end),d=dateAt(start);
       return {start,stop,label:`${d.getUTCMonth()+1}월`,secondary:`${d.getUTCFullYear()}`};
     });
-    return Array.from({length:7},(_,i)=>{
-      const start=today-(6-i)*DAY;
+    return Array.from({length:DAILY_DAYS},(_,i)=>{
+      const start=today-(DAILY_DAYS-1-i)*DAY;
       return {start,stop:start+DAY,label:shortDate(start),secondary:"일월화수목금토"[dateAt(start).getUTCDay()]};
     });
   }
@@ -42,7 +42,7 @@
   function axis(values){
     const max=Math.max(1,...values.flat()),rough=max/4;
     const magnitude=10**Math.floor(Math.log10(Math.max(1,rough)));
-    const step=Math.max(1,[1,2,5,10].map(n=>n*magnitude).find(n=>n>=rough)||10*magnitude);
+    const step=Math.max(1,Math.ceil([1,2,2.5,3,4,5,6,8,10].map(n=>n*magnitude).find(n=>n>=rough)||10*magnitude));
     return {max:step*4,ticks:[4,3,2,1,0].map(n=>n*step)};
   }
   if(typeof module!=="undefined"&&module.exports){module.exports={DAY,midnight,monday,monthStart,buckets,aggregate,sum,axis};return;}
@@ -73,12 +73,12 @@
       t.querySelector("[data-status]").textContent=`${periodNames[period]} · ${fullDate(rows[0].start)} ~ ${fullDate(today)} (한국 시간)`;
       t.querySelector("[data-traffic-summary]").textContent=`총 ${fmt(selectedTotal[0])} 방문 · ${fmt(selectedTotal[1])} 조회`;
       t.setAttribute("aria-busy","false");t.querySelector("[data-traffic-refresh]").disabled=false;
-      const chart=el("div","traffic-chart-grid");chart.style.setProperty("--traffic-columns",String(rows.length));
+      const chart=el("div",`traffic-chart-grid${period==="day"?" traffic-chart-daily":""}`);chart.style.setProperty("--traffic-columns",String(rows.length));
       const rail=el("div","traffic-axis");rail.setAttribute("aria-hidden","true");
       for(const tick of scale.ticks)rail.append(el("span","",fmt(tick)));
       chart.append(rail);
       rows.forEach((b,i)=>{
-        const [visits,views]=values[i],group=el("div","traffic-column");
+        const [visits,views]=values[i],group=el("div",`traffic-column${i===rows.length-1?" traffic-column-current":""}`);
         const plot=el("div","traffic-bars");plot.setAttribute("aria-hidden","true");
         for(const [n,kind] of [[visits,"visits"],[views,"views"]]){
           const bar=el("div",`traffic-bar traffic-bar-${kind}`);bar.style.height=`${100*n/scale.max}%`;plot.append(bar);
@@ -91,6 +91,8 @@
         group.append(plot,caption,numbers);chart.append(group);
       });
       const host=t.querySelector("[data-bars]");host.replaceChildren(chart);
+      // Narrow screens open at the latest dates, while the full range remains scrollable.
+      if(host.clientWidth>0)host.scrollLeft=Math.max(0,host.scrollWidth-host.clientWidth);
     }
   }
   function clear(){

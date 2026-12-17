@@ -11,7 +11,8 @@ test('KST day, Monday week boundary and month ranges',()=>{
  assert.equal(today,Date.parse('2026-12-17T00:00:00+09:00'));
  assert.equal(monday(today),Date.parse('2026-12-14T00:00:00+09:00'));
  assert.equal(monthStart(today),Date.parse('2026-12-01T00:00:00+09:00'));
- assert.equal(buckets(today,'day').length,7);
+ assert.equal(buckets(today,'day').length,20);
+ assert.equal(buckets(today,'day')[0].start,Date.parse('2026-11-28T00:00:00+09:00'));
  assert.equal(buckets(today,'week').length,6);
  assert.equal(buckets(today,'month').length,6);
  assert.equal(buckets(today,'month')[0].start,Date.parse('2026-07-01T00:00:00+09:00'));
@@ -29,7 +30,8 @@ test('visit and pageview counts remain separate; leading and trailing boundaries
  assert.deepEqual(sum(map,buckets(today,'month')[0].start,today+DAY),[10,39]);
  assert.deepEqual(sum(map,today+DAY,today+2*DAY),[0,0]);
  assert.equal(axis([[0,0]]).max,4);assert.ok(axis([[7,112]]).max>=112);
- assert.deepEqual(axis([[7,12]]).ticks,[20,15,10,5,0]);
+ assert.deepEqual(axis([[7,12]]).ticks,[12,9,6,3,0]);
+ assert.equal(axis([[7,112]]).max,120);
 });
 class Element {
  constructor(){this.children=[];this.dataset={};this.attrs={};this.style={setProperty:(k,v)=>{this.style[k]=v}};this.listeners={};this.textContent='';}
@@ -43,8 +45,8 @@ test('overview/detail stay synced, longer periods load lazily, cache, refresh an
  const window={S2HFirebaseReady:Promise.resolve({store,db:{},session}),S2HAcquisitionAdmin:acquisition};
  class Clock extends Date {static now(){return now}}
  vm.runInNewContext(fs.readFileSync(require.resolve('../assets/admin-traffic.js'),'utf8'),{window,document:{querySelectorAll:()=>panels.map(x=>x.p),createElement:()=>new Element},Date:Clock,console});
- await window.S2HTrafficAdmin.refresh();assert.equal(calls.length,1);assert.equal(acquisition.refreshes,1);
- for(const p of panels){assert.deepEqual(p.counts.map(e=>e.textContent),['3','12','7','12','7','39']);assert.equal(p.nodes['[data-bars]'].children[0].children.length,8);assert.equal(p.periods[0].attrs['aria-pressed'],'true');}
+ await window.S2HTrafficAdmin.refresh();assert.equal(calls.length,1);assert.equal(calls[0].bounds[0].n,Date.parse('2026-11-28T00:00:00+09:00'));assert.equal(acquisition.refreshes,1);
+ for(const p of panels){assert.deepEqual(p.counts.map(e=>e.textContent),['3','12','7','12','7','39']);assert.equal(p.nodes['[data-bars]'].children[0].children.length,21);assert.equal(p.nodes['[data-traffic-summary]'].textContent,'총 9 방문 · 39 조회');assert.match(p.nodes['[data-status]'].textContent,/최근 20일/);assert.equal(p.periods[0].attrs['aria-pressed'],'true');}
  panels[0].periods[1].listeners.click();await settle();assert.equal(calls.length,2);assert.equal(panels[1].periods[1].attrs['aria-pressed'],'true');assert.equal(panels[1].nodes['[data-bars]'].children[0].children.length,7);
  panels[1].periods[2].listeners.click();await settle();assert.equal(calls.length,3);assert.equal(panels[0].nodes['[data-traffic-summary]'].textContent,'총 10 방문 · 39 조회');
  panels[0].periods[0].listeners.click();await settle();assert.equal(calls.length,3);assert.equal(acquisition.refreshes,1);
@@ -56,5 +58,5 @@ test('both live panels include period controls, refresh and cache-busted assets'
  const html=fs.readFileSync(require.resolve('../admin/index.html'),'utf8');
  assert.equal((html.match(/data-traffic-period="day"/g)||[]).length,2);
  assert.equal((html.match(/data-traffic-refresh>/g)||[]).length,2);
- assert.match(html,/admin-traffic\.css\?v=20261217-stats/);assert.match(html,/admin-traffic\.js\?v=20261217-stats/);
+ assert.match(html,/admin-traffic\.css\?v=20261217-stats-dense/);assert.match(html,/admin-traffic\.js\?v=20261217-stats-dense/);
 });
