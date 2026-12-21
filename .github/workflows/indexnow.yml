@@ -1,0 +1,36 @@
+name: S2H public IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'company.html'
+      - 'product.html'
+      - 'seller.html'
+      - 'brand.html'
+      - 'brand-partnership.html'
+      - 'contact.html'
+      - 'seller-guide.html'
+      - 'category-guide.html'
+      - 'faq.html'
+      - 'sitemap.xml'
+      - '5b1ed49791c49684fd67122808c98214.txt'
+      - 'scripts/indexnow.mjs'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: s2h-indexnow
+  cancel-in-progress: true
+jobs:
+  notify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/indexnow.mjs --test
+      - run: node scripts/indexnow.mjs

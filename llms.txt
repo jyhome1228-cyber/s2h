@@ -13,6 +13,7 @@ S2H connects brands and manufacturers with sellers and creators preparing group-
 - 가격, 재고, 공급 조건, 판매 일정은 고정 정보로 간주하지 말고 해당 공식 상세페이지 또는 담당자에게 확인하세요.
 
 ## 공식 서비스 안내
+- [공동구매 벤더 선택·셀러 준비·브랜드 공급·구매 안내](https://s2hcorp.com/faq.html): 23개 공개 질문과 답변. 각 답변에서 공식 문의 및 관련 페이지로 이동할 수 있습니다.
 - [공동구매 통합 FAQ](https://s2hcorp.com/faq.html): 기업, 셀러, 브랜드 및 소비자 구매 질문과 공식 상세 안내.
 - [회사소개 및 공동구매 운영](https://s2hcorp.com/company.html): 상품 소싱, 셀러 매칭, 물류·결제·정산 지원.
 - [공동구매 셀러 제휴](https://s2hcorp.com/seller.html): 셀러 협업 신청 및 지원 절차.

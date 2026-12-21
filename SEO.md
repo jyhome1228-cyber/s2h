@@ -11,3 +11,8 @@ Product and brand detail URLs currently use query parameters and live Firebase c
 Use visible, accurate product information and matching structured data. Do not invent prices, inventory, health claims, commercial conditions or reviews. The two external retail links are not checkout on the corporate website. llms.txt is a supplementary reference index, not a guarantee of AI search citation.
 
 The shared CSS is extracted from public pages in the same cascade position; page-specific styles and s2h-responsive.css remain. Pretendard dynamic subsets are pinned to v1.3.9. Search ranking, Core Web Vitals and live browser behavior require verification after deployment.
+
+## Public search refresh (2026-12-21)
+- The consolidated FAQ includes 23 visible answers, with matching FAQPage structured data. Rich-result eligibility and AI citations are not guaranteed.
+- IndexNow uses a public site-ownership key and a separate push/manual workflow. It waits for the deployed key, FAQ update and sitemap before notifying search engines of ten public entry pages. Individual catalog URLs are deliberately excluded until current visibility and static deployment are verified. A 200 response is acceptance, 202 is pending verification; neither guarantees indexing.
+- Static product output includes initial FAQs and matching structured data when the existing live-catalog-gated build is activated. No change to the existing deployment opt-in, Firebase rules or admin dashboard.
