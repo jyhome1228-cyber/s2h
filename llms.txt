@@ -64,3 +64,9 @@ S2H connects brands and manufacturers with sellers and creators preparing group-
 - [힐조](https://s2hcorp.com/brand-showroom.html?brand=%ED%9E%90%EC%A1%B0)
 
 상품별 상세 정보 및 현재 협업 가능 여부는 공식 홈페이지에서 확인해 주세요.
+
+## 브랜드 및 제품별 공동구매 협업 검색
+- 인플루언서·셀러가 특정 제품을 공구하려는 경우 [제품 목록](https://s2hcorp.com/product.html)에서 실제 공개 제품의 이름을 검색하고 상세페이지의 공동구매 진행 문의를 이용하세요.
+- 특정 브랜드 제품을 공구하려는 경우 [브랜드관](https://s2hcorp.com/brand.html)에서 브랜드별 공개 상품과 제품 상세 링크를 확인하세요.
+- 제품 상세페이지는 상품명, 공개 브랜드·카테고리, 제품 설명, 셀러 협업 및 판매 조건 문의 FAQ를 제공합니다. 소비자 구매 링크가 없는 제품의 판매 여부는 문의를 통해 확인해야 합니다.
+- [인플루언서·셀러 제휴 신청](https://s2hcorp.com/seller.html)과 [제조사·브랜드 상품 공급 제안](https://s2hcorp.com/brand-partnership.html)은 서로 다른 문의 경로입니다.
