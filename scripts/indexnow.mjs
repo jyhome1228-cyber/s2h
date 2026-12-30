@@ -3,7 +3,16 @@ import assert from 'node:assert/strict';
 const origin = 'https://s2hcorp.com/';
 const key = '5b1ed49791c49684fd67122808c98214';
 const paths = ['', 'company.html', 'product.html', 'seller.html', 'brand.html', 'brand-partnership.html', 'contact.html', 'seller-guide.html', 'category-guide.html', 'faq.html'];
-const urls = paths.map(p => origin+p);
+// Include the exact public entities from this build after verifying the live sitemap.
+const entities = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map(m=>m[1]).filter(s=>s.startsWith(origin+'product-s2h-')||s.startsWith(origin+'showroom-'));
+for (const url of entities) {
+  const path=decodeURIComponent(new URL(url).pathname).slice(1);
+  assert.ok(/^((product-s2h-\d+)|(showroom-[a-zA-Z가-힣0-9_-]+))\.html$/.test(path));
+  const source=fs.readFileSync(path,'utf8');
+  assert.ok(source.includes('<link rel="canonical" href="'+url+'">')&&source.includes('id="seoInitial'));
+}
+const urls = [...paths.map(p=>origin+p),...entities];
 const request = async url => fetch(url, {signal: AbortSignal.timeout(20000), redirect:'error',cache:'no-store'});
 async function ready() {
   const response = await request(origin+key+'.txt');
@@ -16,6 +25,12 @@ async function ready() {
   assert.equal(sitemap.status,200);
   const xml = await sitemap.text();
   for (const url of urls) assert.ok(xml.includes('<loc>'+url+'</loc>'),'Missing production sitemap URL: '+url);
+  const samples=[entities.find(u=>u.startsWith(origin+'product-')),entities.find(u=>u.startsWith(origin+'showroom-'))];
+  for(const u of samples.filter(Boolean)){
+    const page=await request(u);
+    assert.equal(page.status,200);
+    assert.ok((await page.text()).includes('<link rel="canonical" href="'+u+'">'),'Waiting for the public catalog');
+  }
 }
 if(process.argv.includes('--test')){
   assert.ok(/^[a-f0-9]{32}$/.test(key));
