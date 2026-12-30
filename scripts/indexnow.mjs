@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const origin = 'https://s2hcorp.com/';
 const key = '5b1ed49791c49684fd67122808c98214';
-const paths = ['', 'company.html', 'product.html', 'seller.html', 'brand.html', 'brand-partnership.html', 'contact.html', 'seller-guide.html', 'category-guide.html', 'faq.html'];
+const paths = ['', 'company.html', 'product.html', 'seller.html', 'brand.html', 'brand-partnership.html', 'contact.html', 'seller-guide.html', 'category-guide.html', 'faq.html', 'vendor-guide.html', 'vendor-guide-en.html', 'vendor-guide-zh.html'];
 // Include the exact public entities from this build after verifying the live sitemap.
 const entities = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(m=>m[1]).filter(s=>s.startsWith(origin+'product-s2h-')||s.startsWith(origin+'showroom-'));
@@ -23,17 +23,18 @@ async function ready() {
   const faq = await request(origin+'faq.html');
   assert.equal(faq.status,200);
   const faqHTML=await faq.text();
-  assert.ok(faqHTML.includes(marker),'Waiting for this deployment');
+  assert.ok(faqHTML.includes('vendor-guide.html#comparison')&&faqHTML.includes(marker),'Waiting for this deployment');
   assert.ok(faqHTML.includes('id="vendor-selection"'),'Updated FAQ not deployed');
   const sitemap = await request(origin+'sitemap.xml');
   assert.equal(sitemap.status,200);
   const xml = await sitemap.text();
   for (const url of urls) assert.ok(xml.includes('<loc>'+url+'</loc>'),'Missing production sitemap URL: '+url);
-  const samples=[entities.find(u=>u.startsWith(origin+'product-')),entities.find(u=>u.startsWith(origin+'showroom-'))];
+  const samples=[...paths.filter(p=>p.startsWith('vendor-guide')).map(p=>origin+p),entities.find(u=>u.startsWith(origin+'product-')),entities.find(u=>u.startsWith(origin+'showroom-'))];
   for(const u of samples.filter(Boolean)){
     const page=await request(u);
     assert.equal(page.status,200);
     const html=await page.text();
+    if(entities.includes(u))assert.ok(html.includes('entity-seo.js?v=20261230-geo'),'Waiting for entity update');
     assert.ok(html.includes(marker)&&html.includes('<link rel="canonical" href="'+u+'">'),'Waiting for the public catalog');
   }
 }

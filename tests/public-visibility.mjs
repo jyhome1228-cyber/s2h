@@ -46,3 +46,30 @@ const reachable=new Set([origin]);
 for(const url of reachable)for(const v of tree.get(url))reachable.add(v);
 assert.deepEqual(reachable,listed,'Every URL in the sitemap must have a crawlable path from the homepage');
 console.log('Verified '+urls.length+' public URLs, unique metadata, structured data, links and tracking.');
+const sourceDoc=read('llms.txt');
+assert.ok(!sourceDoc.includes('brand-showroom.html?')&&!sourceDoc.includes('product-detail.html?'));
+const sourceUrls=[...sourceDoc.matchAll(/\]\((https:\/\/s2hcorp\.com\/[^)\n]+)\)/g)].map(m=>m[1]);
+for(const u of sourceUrls)assert.ok(listed.has(u),u);
+for(const e of entities)assert.ok(sourceUrls.includes(origin+e),'Missing source '+e);
+const guide=read('category-guide.html');
+assert.deepEqual([...guide.matchAll(/data-guide-product="([^"]+)"/g)].map(m=>m[1]).sort(),[...dir.products].sort());
+const localized=['vendor-guide.html','vendor-guide-en.html','vendor-guide-zh.html'];
+for(const page of localized){
+ const s=read(page);
+ for(const [i,lang] of ['ko','en','zh-Hans','x-default'].entries()){
+  assert.ok(s.includes('rel="alternate" hreflang="'+lang+'" href="'+origin+localized[i%3]+'"'));
+ }
+}
+const questions=new Set();
+for(const e of entities){
+ const s=read(decodeURIComponent(e));
+ const schema=JSON.parse(s.match(/<script type="application\/ld\+json" id="s2h-entity-schema">([\s\S]+?)<\/script>/)[1]);
+ const faq=schema['@graph'].find(x=>x['@type']==='FAQPage');
+ const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+ for(const q of faq.mainEntity){
+  assert.ok(s.includes('<h3>'+esc(q.name)+'</h3><p>'+esc(q.acceptedAnswer.text)+'</p>'),e);
+  assert.ok(!questions.has(q.name),e+' repeated question '+q.name);
+  questions.add(q.name);
+ }
+}
+console.log('Verified '+questions.size+' FAQ entries against rendered text, canonical product and showroom sources and reciprocal language tags.');

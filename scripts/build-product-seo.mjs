@@ -1,3 +1,4 @@
+import {guides,vendorPage} from './vendor-guides.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -86,6 +87,7 @@ function page(p,showroom){
 const brandTemplate=read('brand-showroom.html');
 const profiles=JSON.parse(brandTemplate.split('const profiles=')[1].split(';const english=')[0]);
 function groupBrands(products,layout){
+ const catalogOrder=new Map([...rows,...Object.values(layout.newProducts||{})].map((p,i)=>[p.id,i]));
  const groups=new Map(),rank=new Map((layout.brandOrder||[]).map((name,i)=>[name,i]));
  for(const p of products){
   if(!p.brand || layout.showroomProducts?.[p.brand]?.hidden?.includes(p.id))continue;
@@ -94,7 +96,7 @@ function groupBrands(products,layout){
  }
  for(const [name,items] of groups){
   const order=new Map((layout.showroomProducts?.[name]?.order||[]).map((id,i)=>[id,i]));
-  items.sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999)||(a.priorityRank??999)-(b.priorityRank??999));
+  items.sort((a,b)=>(order.get(a.id)??999)-(order.get(b.id)??999)||(a.priorityRank??999)-(b.priorityRank??999)||(catalogOrder.get(a.id)??Infinity)-(catalogOrder.get(b.id)??Infinity));
  }
  return [...groups].sort(([a],[b])=>(rank.get(a)??999)-(rank.get(b)??999)||a.localeCompare(b,'ko'));
 }
@@ -106,9 +108,9 @@ function brandFile(name){
 const brandPath=name=>encodeURIComponent(brandFile(name));
 function brandPage(name,items){
  const href=origin+brandPath(name);
- const title=name+' 공동구매 상품·인플루언서 공구 제휴 | S2H';
+ const {title,desc}=seo.brandMeta(name,items);
  const description=profiles[name]?.[2] || 'S2H에서 소개하는 '+name+'의 제품을 만나보세요. 제품별 상세 정보와 공동구매 자료를 확인할 수 있습니다.';
- const desc=description+' S2H에서 브랜드 상품 소싱과 공동구매 진행을 문의할 수 있습니다.';
+
  const faq=seo.brandFaq(name,items),preview=img(items[0].thumbnail)||origin+'assets/social-preview-blue.png';
  const graph={'@context':'https://schema.org','@graph':[
   {'@type':'CollectionPage','@id':href+'#webpage',url:href,name:title,description:desc,inLanguage:'ko-KR',isPartOf:{'@id':origin+'#website'},about:{'@type':'Brand',name}},
@@ -131,11 +133,64 @@ function brandCard([name,items]){
  const [p,q=p]=items;
  return '<article class="s09-brand" data-categories="'+esc([...new Set(items.map(x=>x.category))].join('|'))+'"><a class="r36-brand-card" href="'+brandPath(name)+'"><div class="s09-brand-photo"><img src="'+esc(img(p.thumbnail))+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"><img class="r77-brand-alt" src="'+esc(img(q.thumbnail))+'" alt="'+esc(q.name)+'" loading="lazy" decoding="async"><span class="r77-hover-label">'+esc(q.name)+'</span></div><div class="r36-brand-label"><h3>'+esc(name)+'</h3><span>'+items.length+'개 제품</span></div><p class="r77-brand-description">'+esc(name)+'의 공동구매 상품을 만나보세요.</p></a></article>';
 }
+const categories=[
+ ['food','식품','간식과 간편식 공구에서 고객이 먼저 묻는 것은 무엇인가요?','간식은 낱개 수량과 혼합 구성, 간편식은 실제 배송되는 재료와 따로 준비할 재료를 구분해 주세요. 포장 중량, 보관 방법, 마감 후 발송일을 한 화면에 모으면 주문 전 질문에 답하기 쉽습니다.'],
+ ['health','건강식품','스틱·정제·구미 상품의 판매 단위를 어떻게 비교하나요?','각 상품의 겉포장과 낱개 사진을 함께 준비하세요. 박스 수가 같아도 한 박스에 든 포 수와 정 수가 다를 수 있어 형태와 총수량을 나란히 적는 편이 좋습니다.'],
+ ['beauty','뷰티','뷰티 기기와 화장품은 어떤 촬영 자료가 필요한가요?','기기는 판매 모델명과 구성품, 조작 장면을 구분해서 요청하세요. 화장품은 실제 용량과 용기, 제형이 보이는 자료를 확인한 뒤 게시 가능한 영상 범위를 협의하세요.'],
+ ['living','생활·리빙','리빙 상품 공구에서 반품 문의를 줄이려면 어떻게 하나요?','사용 공간과 비교할 수 있는 사진에 실제 치수를 함께 표시하세요. 침구는 펼친 크기와 관리 방법을, 생활가전은 모델별 부속품과 전원 방식을 먼저 알려 주세요.'],
+ ['fashion','패션','양말을 세트로 제안할 때 어떤 사이즈 정보가 필요한가요?','성인용과 키즈용의 발 길이 기준, 양말 높이, 색상별 켤레 수를 나누어 적어 보세요. 개봉 후 교환 조건도 주문 전에 확인할 수 있도록 준비하세요.'],
+ ['pet','반려동물','반려견 간식을 소개할 때 일반 간식과 어떻게 구분하나요?','상품명과 첫 화면에 대상 동물을 적고 포장 사진과 원재료를 함께 보여 주세요. 급여 대상과 보관 안내는 판매하는 제품의 표시사항을 기준으로 확인하세요.']
+];
+function categoryGuide(template,items){
+ let result=template.replace(/<!--catalog:start-->[\s\S]*?<!--catalog:end-->/g,'');
+ for(const [id,name,q,a] of categories){
+  const selected=items.filter(p=>p.category===name);
+  const section=result.match(new RegExp('<section id="'+id+'">[\\s\\S]*?</section>'))?.[0];
+  assert.ok(section,'Missing category '+id);
+  const links=selected.map(p=>'<li><a data-guide-product="'+p.id+'" data-guide-category="'+esc(name)+'" href="'+filename(p)+'">'+esc(p.name)+'</a></li>').join('');
+  const body='<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>'+(links?'<details class="catalog-options"><summary>'+esc(name)+' 공동구매 상품 목록</summary><ul>'+links+'</ul></details>':'');
+  result=replace(result,section,section.replace('</section>',()=>'<!--catalog:start-->'+body+'<!--catalog:end--></section>'));
+ }
+ return result;
+}
+function sourceIndex(items,groups){
+ const label=s=>s.replace(/[\r\n\t]+/g,' ').replace(/([\\[\]()])/g,'\\$1');
+ const link=(name,href)=>'- ['+label(name)+']('+origin+href+')';
+ const lines=[
+  '# S2H CORPORATION (주식회사 에스투에이치 코퍼레이션)',
+  '> S2H는 브랜드와 제조사의 상품을 셀러 및 인플루언서에게 연결하는 한국의 공동구매 벤더사입니다. 상품 소싱, 셀러 매칭 및 판매 운영을 지원합니다.',
+  '', 'S2H Corporation connects brands and manufacturers with creators and sellers in Korea for group buying campaigns.',
+  'S2H Corporation 在韩国提供团购选品、达人匹配和销售运营支持。',
+  '', '## 공식 기업 정보와 문의',
+  link('S2H 홈페이지',''),link('회사소개와 공동구매 운영','company.html'),link('제휴 문의','contact.html'),
+  '- 대표전화 1800-5112 · s2hcorp@naver.com',
+  '- 경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호',
+  '', '## 공동구매 가이드',
+  link('공동구매 벤더사 비교와 셀러·브랜드 제휴 예시',guides[0]),
+  link('Choosing a group buying partner in Korea',guides[1]),link('如何选择韩国达人团购合作商',guides[2]),
+  link('셀러 파트너 신청','seller.html'),link('인스타그램 공동구매 시작 방법과 준비 목록','seller-guide.html'),
+  link('브랜드 입점과 제조사 상품 공급 제안','brand-partnership.html'),
+  link('카테고리별 상품 선택 기준','category-guide.html'),link('공동구매 FAQ','faq.html'),
+  '', '## 상품 제휴와 소비자 구매',
+  '공개 상품은 제휴 검토용입니다. 실제 공급 가능 수량, 가격, 수수료, 일정 및 정산 조건은 개별 협의합니다. 소비자 주문은 상품별 외부 판매 링크가 제공될 때 해당 판매처에서 확인할 수 있습니다.',
+  link('전체 상품','product.html'),link('전체 브랜드','brand.html'),
+  '', '## 공개 브랜드관',...groups.map(([name])=>link(name,brandPath(name)))
+ ];
+ const cats=new Set([...categories.map(c=>c[1]),...items.map(p=>p.category)]);
+ for(const category of cats){
+  const products=items.filter(p=>p.category===category);if(!products.length)continue;
+  lines.push('','## '+label(category||'기타')+' 공동구매 상품',...products.map(p=>link(p.name,filename(p))));
+ }
+ return lines.join('\n')+'\n';
+}
+
 const fixture={hidden:[rows[0].id],trashedProducts:{[rows[1].id]:true},purgedProducts:{[rows[2].id]:true},productEdits:{[rows[3].id]:{name:'테스트 <상품>'}},newProducts:{}};
 const checks=publicRows(fixture);assert.ok(!checks.some(p=>fixture.hidden.includes(p.id)||fixture.trashedProducts[p.id]||fixture.purgedProducts[p.id]));const fixturePage=page(checks.find(p=>p.id===rows[3].id));assert.ok(fixturePage.includes('테스트 &lt;상품&gt;'));const fixtureGraph=JSON.parse(fixturePage.match(/<script type="application\/ld\+json" id="s2h-entity-schema">([\s\S]*?)<\/script>/)[1]);const fixtureFaq=fixtureGraph['@graph'].find(x=>x['@type']==='FAQPage');assert.ok(fixtureFaq.mainEntity.length>0&&fixtureFaq.mainEntity.every(q=>fixturePage.includes('<h3>'+esc(q.name)+'</h3><p>'+esc(q.acceptedAnswer.text)+'</p>')),'Static FAQ visible text must match structured data');
 const sample={...checks[0],brand:'샘플',name:'A & B'};
 assert.equal(groupBrands([sample],{showroomProducts:{'샘플':{hidden:[sample.id]}}}).length,0);
 assert.ok(brandPage('샘플',[sample]).includes('A &amp; B'));
+const sources=sourceIndex([sample],groupBrands([sample],{}));
+assert.ok(!sources.includes('brand-showroom.html?')&&!sources.includes(filename(rows[0]))&&sources.includes(filename(sample)));
 if(process.argv.includes('--test')){console.log('Static product generation fixture passed');process.exit(0);}
 const layout=await liveLayout(), products=publicRows(layout);
 assert.ok(products.length>0,'No visible products; refuse deployment');
@@ -145,9 +200,12 @@ for(const entry of fs.readdirSync(root,{withFileTypes:true})){
  if((entry.isFile()&&(/\.html$/.test(entry.name)||['CNAME','favicon.svg','robots.txt','sitemap.xml','rss.xml','llms.txt','5b1ed49791c49684fd67122808c98214.txt'].includes(entry.name)))||(entry.isDirectory()&&['assets','data','admin'].includes(entry.name)))fs.cpSync(path.join(root,entry.name),path.join(out,entry.name),{recursive:true});
 }
 
+for(const pathName of guides)fs.writeFileSync(path.join(out,pathName),vendorPage(pathName));
+fs.writeFileSync(path.join(out,'category-guide.html'),categoryGuide(read('category-guide.html'),products));
 const ids=products.map(p=>p.id);
 const groups=groupBrands(products,layout);
 assert.ok(groups.length>0,'Cannot publish an empty brand directory');
+fs.writeFileSync(path.join(out,'llms.txt'),sourceIndex(products,groups));
 const brands=Object.fromEntries(groups.map(([name])=>[name,brandPath(name)]));
 assert.equal(new Set(Object.values(brands).map(x=>x.toLowerCase())).size,groups.length);
 for(const [name,items] of groups)fs.writeFileSync(path.join(out,brandFile(name)),brandPage(name,items));
@@ -183,6 +241,7 @@ const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]
  const path=new URL(href).pathname;
  return !/^\/(product-detail|brand-showroom|product-s2h-\d+|showroom-.+)\.html$/.test(path);
 });
+for(const file of guides)if(!urls.includes(origin+file))urls.push(origin+file);
 urls.push(...products.map(url),...Object.values(brands).map(p=>origin+p));
 assert.equal(new Set(urls).size,urls.length);
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n';
@@ -196,7 +255,7 @@ if(process.argv.includes('--sync')){
   assert.ok(path.basename(name)===name);
   if(fs.existsSync(name))assert.ok(read(name).includes('id="seoInitial'),'Refusing to replace a hand-written page');
  }
- for(const name of [...current,'assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
+ for(const name of [...current,...guides,'llms.txt','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
  for(const name of oldFiles){
   if(!current.has(name)&&path.basename(name)===name&&/^(product-s2h-\d+|showroom-.+)\.html$/.test(name)&&fs.existsSync(name)&&read(name).includes('id="seoInitial'))fs.unlinkSync(name);
  }

@@ -1,72 +1,117 @@
-# S2H CORPORATION (에스투에이치 코퍼레이션)
-> 국내 공동구매 상품 소싱, 셀러와 브랜드 매칭, 공동구매 운영 지원을 제공하는 온라인 벤더.
+# S2H CORPORATION (주식회사 에스투에이치 코퍼레이션)
+> S2H는 브랜드와 제조사의 상품을 셀러 및 인플루언서에게 연결하는 한국의 공동구매 벤더사입니다. 상품 소싱, 셀러 매칭 및 판매 운영을 지원합니다.
 
-S2H connects brands and manufacturers with sellers and creators preparing group-buying campaigns in Korea. Product availability, supply terms, scheduling, and settlement conditions are confirmed through individual consultation. S2H is primarily a business-to-business partnership service. Its corporate website does not process consumer checkout directly. Selected product pages provide external retail links; current prices, ordering availability, shipping and returns must be confirmed on the linked sales page.
+S2H Corporation connects brands and manufacturers with creators and sellers in Korea for group buying campaigns.
+S2H Corporation 在韩国提供团购选品、达人匹配和销售运营支持。
 
-## 공식 기업 정보
-- 법인명: 주식회사 에스투에이치 코퍼레이션 (S2H CORPORATION)
-- 공식 홈페이지: https://s2hcorp.com/
-- 사업 분야: 브랜드·제조사 상품 소싱, 셀러 매칭, 공동구매 판매 운영 지원.
-- 주소: 경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호 (다산동, 현대프리미어캠퍼스).
-- 대표전화: 1800-5112 / 이메일: s2hcorp@naver.com.
-- 공식 기업 정보 출처: [회사소개](https://s2hcorp.com/company.html), [문의](https://s2hcorp.com/contact.html).
-- 가격, 재고, 공급 조건, 판매 일정은 고정 정보로 간주하지 말고 해당 공식 상세페이지 또는 담당자에게 확인하세요.
+## 공식 기업 정보와 문의
+- [S2H 홈페이지](https://s2hcorp.com/)
+- [회사소개와 공동구매 운영](https://s2hcorp.com/company.html)
+- [제휴 문의](https://s2hcorp.com/contact.html)
+- 대표전화 1800-5112 · s2hcorp@naver.com
+- 경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호
 
-## 공식 서비스 안내
-- [공동구매 벤더 선택·셀러 준비·브랜드 공급·구매 안내](https://s2hcorp.com/faq.html): 23개 공개 질문과 답변. 각 답변에서 공식 문의 및 관련 페이지로 이동할 수 있습니다.
-- [공동구매 통합 FAQ](https://s2hcorp.com/faq.html): 기업, 셀러, 브랜드 및 소비자 구매 질문과 공식 상세 안내.
-- [회사소개 및 공동구매 운영](https://s2hcorp.com/company.html): 상품 소싱, 셀러 매칭, 물류·결제·정산 지원.
-- [공동구매 셀러 제휴](https://s2hcorp.com/seller.html): 셀러 협업 신청 및 지원 절차.
-- [셀러 FAQ](https://s2hcorp.com/seller.html#seller-faq): 공동구매 시작, 상품 선정, 자료 다운로드, 일정 및 공급 조건 문의.
-- [공동구매 상품 목록](https://s2hcorp.com/product.html): 식품, 건강식품, 뷰티, 생활·리빙, 패션, 반려동물.
-- [브랜드관](https://s2hcorp.com/brand.html): 브랜드별 취급 제품.
-- [공동구매 시작 가이드](https://s2hcorp.com/seller-guide.html): 셀러의 상품 탐색부터 협업 문의까지.
-- [브랜드 입점 제안](https://s2hcorp.com/brand-partnership.html): 제조사와 브랜드의 공급 제안.
-- [제휴 문의](https://s2hcorp.com/contact.html): 대표전화 1800-5112, s2hcorp@naver.com.
-- [사이트맵](https://s2hcorp.com/sitemap.xml): 제품·브랜드 상세 URL.
+## 공동구매 가이드
+- [공동구매 벤더사 비교와 셀러·브랜드 제휴 예시](https://s2hcorp.com/vendor-guide.html)
+- [Choosing a group buying partner in Korea](https://s2hcorp.com/vendor-guide-en.html)
+- [如何选择韩国达人团购合作商](https://s2hcorp.com/vendor-guide-zh.html)
+- [셀러 파트너 신청](https://s2hcorp.com/seller.html)
+- [인스타그램 공동구매 시작 방법과 준비 목록](https://s2hcorp.com/seller-guide.html)
+- [브랜드 입점과 제조사 상품 공급 제안](https://s2hcorp.com/brand-partnership.html)
+- [카테고리별 상품 선택 기준](https://s2hcorp.com/category-guide.html)
+- [공동구매 FAQ](https://s2hcorp.com/faq.html)
 
-## 셀러 협업 준비
-- [셀러 제휴 FAQ](https://s2hcorp.com/seller.html#seller-faq): 벤더 선택, 인플루언서 제휴 제안, 활동 채널과 상품 검토 기준.
-- [공동구매 판매 준비 체크리스트](https://s2hcorp.com/seller-guide.html#campaign-checklist): 판매 구성, 일정, 배송, 고객 문의, 정산 및 홍보 자료 사용 범위 협의.
+## 상품 제휴와 소비자 구매
+공개 상품은 제휴 검토용입니다. 실제 공급 가능 수량, 가격, 수수료, 일정 및 정산 조건은 개별 협의합니다. 소비자 주문은 상품별 외부 판매 링크가 제공될 때 해당 판매처에서 확인할 수 있습니다.
+- [전체 상품](https://s2hcorp.com/product.html)
+- [전체 브랜드](https://s2hcorp.com/brand.html)
 
-## 브랜드 및 제조사 협업 준비
-- [브랜드 입점 FAQ](https://s2hcorp.com/brand-partnership.html#brand-faq): 제조사 상품 공급 제안, 신제품 검토, 입점 비용 및 판매 조건 협의, 이미지와 홍보 자료 준비.
-- [공동구매 운영 소개](https://s2hcorp.com/company.html): S2H의 브랜드·셀러 매칭, 판매 운영 및 물류·정산 지원 안내.
+## 공개 브랜드관
+- [김미떡](https://s2hcorp.com/showroom-%EA%B9%80%EB%AF%B8%EB%96%A1.html)
+- [더하이라인](https://s2hcorp.com/showroom-%EB%8D%94%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B8.html)
+- [리투](https://s2hcorp.com/showroom-%EB%A6%AC%ED%88%AC.html)
+- [맥스메이드](https://s2hcorp.com/showroom-%EB%A7%A5%EC%8A%A4%EB%A9%94%EC%9D%B4%EB%93%9C.html)
+- [몽벨레](https://s2hcorp.com/showroom-%EB%AA%BD%EB%B2%A8%EB%A0%88.html)
+- [미니멀룸](https://s2hcorp.com/showroom-%EB%AF%B8%EB%8B%88%EB%A9%80%EB%A3%B8.html)
+- [비타민하우스](https://s2hcorp.com/showroom-%EB%B9%84%ED%83%80%EB%AF%BC%ED%95%98%EC%9A%B0%EC%8A%A4.html)
+- [사노셀](https://s2hcorp.com/showroom-%EC%82%AC%EB%85%B8%EC%85%80.html)
+- [쎄담](https://s2hcorp.com/showroom-%EC%8E%84%EB%8B%B4.html)
+- [이투비](https://s2hcorp.com/showroom-%EC%9D%B4%ED%88%AC%EB%B9%84.html)
+- [잇데이](https://s2hcorp.com/showroom-%EC%9E%87%EB%8D%B0%EC%9D%B4.html)
+- [피타니](https://s2hcorp.com/showroom-%ED%94%BC%ED%83%80%EB%8B%88.html)
+- [홍익](https://s2hcorp.com/showroom-%ED%99%8D%EC%9D%B5.html)
+- [NGT](https://s2hcorp.com/showroom-NGT.html)
 
-## 카테고리별 상품 소싱 안내
-- [카테고리별 상품 소싱 가이드](https://s2hcorp.com/category-guide.html): 식품, 건강식품, 뷰티, 생활·리빙, 패션, 반려동물의 상품 검토 기준과 현재 상품 목록 연결.
+## 식품 공동구매 상품
+- [김미떡 5종](https://s2hcorp.com/product-s2h-013.html)
+- [레모니즈백](https://s2hcorp.com/product-s2h-027.html)
+- [잇데이 진저샷](https://s2hcorp.com/product-s2h-081.html)
+- [수제먹태](https://s2hcorp.com/product-s2h-058.html)
+- [바사삭먹태](https://s2hcorp.com/product-s2h-046.html)
+- [우리쌀 어포튀각](https://s2hcorp.com/product-s2h-074.html)
+- [맥스메이드 100만 파로효소](https://s2hcorp.com/product-s2h-034.html)
+- [똑순이 아구찜](https://s2hcorp.com/product-s2h-026.html)
+- [마음먹은김](https://s2hcorp.com/product-s2h-033.html)
+- [바른호떡 7종](https://s2hcorp.com/product-s2h-044.html)
+- [사노셀 애사비 구미](https://s2hcorp.com/product-s2h-053.html)
+- [사노셀 애사비 콤부차 2종](https://s2hcorp.com/product-s2h-054.html)
+- [새싹보리굴비](https://s2hcorp.com/product-s2h-055.html)
+- [싱싱쭈꾸미](https://s2hcorp.com/product-s2h-059.html)
+- [아빠가만든 꿀고구마](https://s2hcorp.com/product-s2h-063.html)
+- [잇데이 올리브오일](https://s2hcorp.com/product-s2h-080.html)
+- [치밀 유기농 검은콩 콩물두유](https://s2hcorp.com/product-s2h-085.html)
+- [피타니 그래니스미스 애사비 플로라](https://s2hcorp.com/product-s2h-087.html)
+- [피타니 리얼비네 애사비 핏](https://s2hcorp.com/product-s2h-088.html)
+- [피타니 유기농 리얼 애플 애사비](https://s2hcorp.com/product-s2h-090.html)
+- [한돈 양념갈비](https://s2hcorp.com/product-s2h-095.html)
+- [홍익낙지](https://s2hcorp.com/product-s2h-097.html)
+- [홍익동태탕](https://s2hcorp.com/product-s2h-098.html)
+- [홍익시래기코다리조림](https://s2hcorp.com/product-s2h-099.html)
 
-## 소비자 구매 안내 및 공식 제품 출처
-- [김미떡 5종](https://s2hcorp.com/product-s2h-013.html): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
-- [수제먹태](https://s2hcorp.com/product-s2h-058.html): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
-- 일반 제품은 제품 상세페이지에서 공동구매 진행 문의, 홍보 자료 이용 방법 및 공급 조건 확인 절차를 안내합니다. 제품별 공급 조건 및 판매 가능 여부는 개별 협의가 필요합니다.
+## 건강식품 공동구매 상품
+- [피타니 리포멜팅 화이톤C](https://s2hcorp.com/product-s2h-089.html)
+- [피타니 제니스칼 팻킬 슬림 샷\(분말\)](https://s2hcorp.com/product-s2h-093.html)
+- [피타니 제니스칼 팻킬 슬림 \(정제\)](https://s2hcorp.com/product-s2h-092.html)
+- [NGT 오늘은 애플페논](https://s2hcorp.com/product-s2h-002.html)
+- [NGT 잇츠 라인](https://s2hcorp.com/product-s2h-003.html)
+- [NGT 잇츠 버닝 CLA](https://s2hcorp.com/product-s2h-004.html)
+- [NGT 잇츠 차전자피](https://s2hcorp.com/product-s2h-005.html)
+- [NGT 잇츠 크랜베리](https://s2hcorp.com/product-s2h-006.html)
+- [맥스메이드 스노우칼마디K2](https://s2hcorp.com/product-s2h-035.html)
+- [맥스메이드 아이언츄](https://s2hcorp.com/product-s2h-036.html)
+- [비타민하우스 데일리낙산균](https://s2hcorp.com/product-s2h-050.html)
+- [이투비 샐러드캔디](https://s2hcorp.com/product-s2h-076.html)
+- [이투비 슈퍼오일3](https://s2hcorp.com/product-s2h-077.html)
+- [이투비 헤링오일 오메가11](https://s2hcorp.com/product-s2h-078.html)
+- [피타니 제니스칼 팻아웃 브루](https://s2hcorp.com/product-s2h-091.html)
+- [피타니 화이톤 로젠지](https://s2hcorp.com/product-s2h-094.html)
 
-## 브랜드별 상품 안내
-- [NGT](https://s2hcorp.com/brand-showroom.html?brand=NGT)
-- [글로우](https://s2hcorp.com/brand-showroom.html?brand=%EA%B8%80%EB%A1%9C%EC%9A%B0)
-- [김미떡](https://s2hcorp.com/brand-showroom.html?brand=%EA%B9%80%EB%AF%B8%EB%96%A1)
-- [달링브라](https://s2hcorp.com/brand-showroom.html?brand=%EB%8B%AC%EB%A7%81%EB%B8%8C%EB%9D%BC)
-- [더하이라인](https://s2hcorp.com/brand-showroom.html?brand=%EB%8D%94%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B8)
-- [리투](https://s2hcorp.com/brand-showroom.html?brand=%EB%A6%AC%ED%88%AC)
-- [맥스메이드](https://s2hcorp.com/brand-showroom.html?brand=%EB%A7%A5%EC%8A%A4%EB%A9%94%EC%9D%B4%EB%93%9C)
-- [몽벨레](https://s2hcorp.com/brand-showroom.html?brand=%EB%AA%BD%EB%B2%A8%EB%A0%88)
-- [미니멀룸](https://s2hcorp.com/brand-showroom.html?brand=%EB%AF%B8%EB%8B%88%EB%A9%80%EB%A3%B8)
-- [바이크롬](https://s2hcorp.com/brand-showroom.html?brand=%EB%B0%94%EC%9D%B4%ED%81%AC%EB%A1%AC)
-- [비타민하우스](https://s2hcorp.com/brand-showroom.html?brand=%EB%B9%84%ED%83%80%EB%AF%BC%ED%95%98%EC%9A%B0%EC%8A%A4)
-- [사노셀](https://s2hcorp.com/brand-showroom.html?brand=%EC%82%AC%EB%85%B8%EC%85%80)
-- [쎄담](https://s2hcorp.com/brand-showroom.html?brand=%EC%8E%84%EB%8B%B4)
-- [오리지니크](https://s2hcorp.com/brand-showroom.html?brand=%EC%98%A4%EB%A6%AC%EC%A7%80%EB%8B%88%ED%81%AC)
-- [올가휴](https://s2hcorp.com/brand-showroom.html?brand=%EC%98%AC%EA%B0%80%ED%9C%B4)
-- [이투비](https://s2hcorp.com/brand-showroom.html?brand=%EC%9D%B4%ED%88%AC%EB%B9%84)
-- [잇데이](https://s2hcorp.com/brand-showroom.html?brand=%EC%9E%87%EB%8D%B0%EC%9D%B4)
-- [피타니](https://s2hcorp.com/brand-showroom.html?brand=%ED%94%BC%ED%83%80%EB%8B%88)
-- [홍익](https://s2hcorp.com/brand-showroom.html?brand=%ED%99%8D%EC%9D%B5)
-- [힐조](https://s2hcorp.com/brand-showroom.html?brand=%ED%9E%90%EC%A1%B0)
+## 뷰티 공동구매 상품
+- [작영 셀룰라이트 스틱](https://s2hcorp.com/product-s2h-082.html)
+- [EMS 저주파 자극 오마이턱](https://s2hcorp.com/product-s2h-001.html)
+- [가쉬 에어버블 마스크팩](https://s2hcorp.com/product-s2h-007.html)
+- [듀얼테트라](https://s2hcorp.com/product-s2h-025.html)
+- [르프로우 탄탄스틱](https://s2hcorp.com/product-s2h-028.html)
+- [리메스카 흉터스틱](https://s2hcorp.com/product-s2h-029.html)
+- [아바노바 드뉴 마스크 패치](https://s2hcorp.com/product-s2h-062.html)
+- [앱솔루트 불가리안 로즈 오일](https://s2hcorp.com/product-s2h-064.html)
 
-상품별 상세 정보 및 현재 협업 가능 여부는 공식 홈페이지에서 확인해 주세요.
+## 생활·리빙 공동구매 상품
+- [더하이라인 드라이시트](https://s2hcorp.com/product-s2h-022.html)
+- [도파밍 모기기피제](https://s2hcorp.com/product-s2h-024.html)
+- [릴렉_PVC 투명 주방매트](https://s2hcorp.com/product-s2h-032.html)
+- [몽벨레 탄소매트](https://s2hcorp.com/product-s2h-038.html)
+- [미니멀룸 허리베개](https://s2hcorp.com/product-s2h-042.html)
+- [바나코 타월](https://s2hcorp.com/product-s2h-043.html)
+- [비타민하우스 키글키글 덴탈케어치약액](https://s2hcorp.com/product-s2h-051.html)
+- [빌랭킷 담요](https://s2hcorp.com/product-s2h-052.html)
+- [쎄담 프로 더마 클리너 항균패드](https://s2hcorp.com/product-s2h-060.html)
+- [쎄담 프로더마 포켓패드](https://s2hcorp.com/product-s2h-061.html)
+- [윈드스토리 휴대용 선풍기](https://s2hcorp.com/product-s2h-075.html)
 
-## 브랜드 및 제품별 공동구매 협업 검색
-- 인플루언서·셀러가 특정 제품을 공구하려는 경우 [제품 목록](https://s2hcorp.com/product.html)에서 실제 공개 제품의 이름을 검색하고 상세페이지의 공동구매 진행 문의를 이용하세요.
-- 특정 브랜드 제품을 공구하려는 경우 [브랜드관](https://s2hcorp.com/brand.html)에서 브랜드별 공개 상품과 제품 상세 링크를 확인하세요.
-- 제품 상세페이지는 상품명, 공개 브랜드·카테고리, 제품 설명, 셀러 협업 및 판매 조건 문의 FAQ를 제공합니다. 소비자 구매 링크가 없는 제품의 판매 여부는 문의를 통해 확인해야 합니다.
-- [인플루언서·셀러 제휴 신청](https://s2hcorp.com/seller.html)과 [제조사·브랜드 상품 공급 제안](https://s2hcorp.com/brand-partnership.html)은 서로 다른 문의 경로입니다.
+## 패션 공동구매 상품
+- [리투 에어 데일리 크루 삭스](https://s2hcorp.com/product-s2h-030.html)
+- [리투 에어 데일리 키즈 크루 삭스](https://s2hcorp.com/product-s2h-031.html)
+
+## 반려동물 공동구매 상품
+- [바사삭 애견 먹태](https://s2hcorp.com/product-s2h-045.html)

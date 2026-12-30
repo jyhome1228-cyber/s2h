@@ -1,7 +1,7 @@
 [
   {
     "id": "s2h-001",
-    "name": "EMS 자주파자극 오마이턱",
+    "name": "EMS 저주파 자극 오마이턱",
     "thumbnail": "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-081002-05-150d84ec.webp",
     "gallery": [
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-081002-05-150d84ec.webp",
@@ -831,15 +831,15 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-122831-51-3226385f.webp",
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-122831-52-5f643bea.webp"
     ],
-    "category": "생활·리빙",
+    "category": "뷰티",
     "brand": null,
     "priority": false,
     "priorityRank": null,
-    "summary": "듀얼테트라 제품",
-    "summaryStatus": "needs-review",
-    "description": "듀얼테트라는 S2H에서 생활·리빙 카테고리로 소개하는 상품입니다. 생활용품 공동구매를 기획하는 셀러가 제품의 실제 형태와 판매 구성을 확인하고 제안 여부를 검토할 수 있습니다. 구체적인 사용 목적과 주요 기능, 소재 및 규격은 현재 등록된 기본 정보만으로 확인하기 어려우므로, 하단 상세 이미지와 공식 상품 자료를 기준으로 확인해 주세요.",
+    "summary": "두 개의 헤드가 달린 휴대형 피부 관리 기기",
+    "summaryStatus": "draft",
+    "description": "듀얼테트라는 두 개의 헤드와 조작부가 달린 피부 관리 기기입니다. 공동구매를 준비하는 셀러는 실제 판매 모델의 구성품과 조작 방법, 사용 안내를 확인해 주세요. 본체와 헤드가 보이는 제품 사진 및 시연 자료는 S2H에 문의할 수 있습니다.",
     "descriptionStatus": "draft",
-    "descriptionSource": "existing catalog name, category and summary"
+    "descriptionSource": "public S2H package and product detail images"
   },
   {
     "id": "s2h-026",
@@ -899,15 +899,15 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123224-10-eae3639f.webp",
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123224-11-51f791ec.webp"
     ],
-    "category": "패션",
+    "category": "식품",
     "brand": null,
     "priority": true,
     "priorityRank": 5,
-    "summary": "일상에서 간편하게 즐기는 레몬 스틱",
+    "summary": "한 포씩 개별 포장한 레몬 스틱",
     "summaryStatus": "draft",
-    "description": "레모니즈백은 기존 상품 소개에서 일상적으로 즐길 수 있는 레몬 스틱으로 안내하고 있는 제품입니다. 레몬을 활용한 식생활 콘텐츠와 함께 소개할 수 있으며, 실제 제품 형태와 구성, 이용 방법을 중심으로 살펴보는 것이 좋습니다. 현재 등록된 상품 분류와 소개 정보가 서로 일치하지 않아 정확한 상품 유형과 원재료, 이용 방법은 공식 상품 자료를 통해 확인해 주세요.",
+    "description": "레모니즈백은 레몬을 한 포씩 담은 스틱형 식품입니다. 물에 넣어 음료를 준비하는 장면과 휴대하기 편한 개별 포장을 함께 소개할 수 있습니다. 공동구매 구성은 한 상자에 들어 있는 포 수와 묶음 수량을 기준으로 문의해 주세요.",
     "descriptionStatus": "draft",
-    "descriptionSource": "existing catalog name, category and summary"
+    "descriptionSource": "public S2H package and product detail images"
   },
   {
     "id": "s2h-028",
@@ -941,7 +941,7 @@
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123434-18-2c59e1fb.webp",
       "https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261204-123434-19-97eade92.webp"
     ],
-    "category": "생활·리빙",
+    "category": "뷰티",
     "brand": null,
     "priority": false,
     "priorityRank": null,

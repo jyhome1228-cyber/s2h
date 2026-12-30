@@ -18,6 +18,8 @@ const hidden=rows.filter(p=>!ids.includes(p.id)).map(p=>p.id);
 const offlineLayout={hidden,order:ids,home:[],brandOrder:[],newProducts:{},productEdits:{},purgedProducts:{},trashedProducts:{},showroomProducts:{}};
 assert.ok(ids.length && brands.length);
 pages.push("brand-partnership.html","product-s2h-013.html","product-detail.html?id=s2h-013","showroom-NGT.html","brand-showroom.html?brand=NGT");
+const vendorPages=["vendor-guide.html","vendor-guide-en.html","vendor-guide-zh.html"];
+pages.push(...vendorPages,"category-guide.html","seller-guide.html","faq.html");
 const sizes = [320,390,768,1024,1440];
 const report = [];
 await mkdir("qa-results",{recursive:true});
@@ -56,7 +58,7 @@ try {
    try {
     const response=await page.goto(base+path,{waitUntil:"domcontentloaded"});
     assert.equal(response?.status(),200,"page response");
-    if(path!=="admin/index.html"){
+    if(path!=="admin/index.html"&&!vendorPages.includes(path)&&!["category-guide.html","seller-guide.html","faq.html"].includes(path)){
      await page.locator("#entryScreen").waitFor({state:"hidden",timeout:5000});
      await page.locator(".s2h-mobile-toggle").waitFor({state:"attached"});
      if(width<=760){
@@ -66,7 +68,24 @@ try {
       assert.equal(await page.locator(".s2h-mobile-toggle").getAttribute("aria-expanded"),"false");
      }
     }
+    if(vendorPages.includes(path)){
+     assert.equal(await page.locator(".topline [aria-current]").getAttribute("href"),path);
+     assert.equal(await page.locator("tbody tr").count(),5);
+     for(const [id,href] of [["seller","seller.html"],["brand","brand-partnership.html"]]){
+      assert.equal(await page.locator("#"+id+" .actions a").getAttribute("href"),href);
+      await page.locator("#"+id+" button").click();
+      await page.waitForFunction(id=>document.querySelector("#"+id+" [role=status]").textContent.length>0,id);
+     }
+    }
+    if(path==="category-guide.html"){
+     await page.locator(".catalog-options").first().waitFor({state:"visible"});
+     const linked=await page.locator("a[data-guide-product]").evaluateAll(links=>links.map(a=>a.dataset.guideProduct));
+     assert.deepEqual(linked.sort(),[...ids].sort());
+     await page.locator("#food summary").click();
+     await page.locator("#food a[data-guide-product]").first().waitFor({state:"visible"});
+    }
     if(path==="index.html"){
+     assert.equal(await page.locator(".s2h-partner-list a").first().getAttribute("href"),"brand-partnership.html");
      assert.equal(await page.locator("#heroTitle").count(),0);
      const dots=page.locator(".s2h-banner-dot");
      assert.equal(await dots.count(),4);
@@ -95,6 +114,9 @@ try {
      assert.equal(cols,width<=760?2:width<=1050?3:4);
      await page.locator(".product-filters button[data-filter=식품]").click();
      assert.ok(await page.locator(".catalog-card").count()>0 && await page.locator(".catalog-card").count()<ids.length);
+     assert.equal(await page.locator('.catalog-card-button[href="product-s2h-027.html"]:visible').count(),1);
+     await page.locator(".product-filters button[data-filter=뷰티]").click();
+     for(const id of ["025","028"])assert.equal(await page.locator('.catalog-card-button[href="product-s2h-'+id+'.html"]:visible').count(),1);
      await page.locator(".product-filters button[data-filter=전체]").click();
      await page.locator("#productSearch").fill("아빠가만든");
      assert.equal(await page.locator(".catalog-card").count(),1);
