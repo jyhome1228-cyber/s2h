@@ -2,9 +2,20 @@
 // No real inquiries are sent. External images/fonts are isolated from layout checks.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 const base = process.env.S2H_TEST_BASE || "http://127.0.0.1:8000/";
 const pages = ["index.html","company.html","product.html","seller.html","brand.html","contact.html","privacy.html","terms.html","admin/index.html"];
+// Local-only catalog fixture. Tests never access a production account, write to
+// Firestore or submit a form. Derive expected links from the checked-in sitemap.
+const siteMap=await readFile("sitemap.xml","utf8");
+const routeList=Array.from(siteMap.matchAll(/<loc>https:\/\/s2hcorp\.com\/([^<]+)<\/loc>/g),m=>m[1]);
+const ids=routeList.filter(p=>p.startsWith("product-s2h-")).map(p=>p.slice(8,-5));
+const brands=routeList.filter(p=>p.startsWith("showroom-"));
+const rows=JSON.parse(await readFile("data/products.json","utf8"));
+const hidden=rows.filter(p=>!ids.includes(p.id)).map(p=>p.id);
+const offlineLayout={hidden,order:ids,home:[],brandOrder:[],newProducts:{},productEdits:{},purgedProducts:{},trashedProducts:{},showroomProducts:{}};
+assert.ok(ids.length && brands.length);
+pages.push("brand-partnership.html","product-s2h-013.html","product-detail.html?id=s2h-013","showroom-NGT.html","brand-showroom.html?brand=NGT");
 const sizes = [320,390,768,1024,1440];
 const report = [];
 await mkdir("qa-results",{recursive:true});
@@ -12,9 +23,21 @@ const browser = await chromium.launch({headless:true});
 try {
  for (const width of sizes) {
   const context = await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",isMobile:width<600,hasTouch:width<600,deviceScaleFactor:1});
+  context.setDefaultTimeout(6000);
+  // Provide the same read-only fixture for all pages. No external SDK is loaded.
+  await context.addInitScript(layout=>{
+   const readLayout=async()=>({data:()=>layout});
+   const store={getDocFromServer:readLayout,getDoc:readLayout,doc:()=>({}),
+    query:()=>({}),collection:()=>({}),where:()=>({}),Timestamp:{fromMillis:t=>t},
+    orderBy:()=>({}),limit:()=>({}),getDocsFromServer:async()=>({docs:[]})};
+   window.S2HFirebaseReady=Promise.resolve({store,db:{},session:{currentUser:{uid:"local-fixture"}}});
+   window.S2HInquiryAPI={isConfigured:()=>true,restore:async()=>"fixture",adminList:async()=>({configured:true,items:[],total:0})};
+  },offlineLayout);
   await context.route("**/*", async route => {
    const u = new URL(route.request().url());
+   if(u.origin===new URL(base).origin && u.pathname.endsWith("/assets/inquiry-api.js"))return route.fulfill({status:200,contentType:"application/javascript",body:"/* Offline fixture installed by test */"});
    if(u.origin===new URL(base).origin) return route.continue();
+   if(u.pathname.endsWith("/jszip.min.js"))return route.fulfill({status:200,contentType:"application/javascript",body:"/* No download in smoke checks */"});
    if(route.request().resourceType()==="image")return route.fulfill({status:200,contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480"><rect width="480" height="480" fill="#edf6f8"/></svg>'});
    return route.abort();
   });
@@ -37,42 +60,72 @@ try {
     }
     if(path==="index.html"){
      assert.equal(await page.locator("#heroTitle").count(),0);
-     assert.equal(await page.locator("main .route > section").first().getAttribute("class"),"home-products");
-     const items=page.locator("#homeProductsTrack .home-product-card");
-     assert.equal(await items.count(),width<=760?2:4);
+     const dots=page.locator(".s2h-banner-dot");
+     assert.equal(await dots.count(),4);
+     await dots.nth(1).click();
+     assert.equal(await dots.nth(1).getAttribute("aria-pressed"),"true");
+     const items=page.locator("#s05Catalog .s05-card");
+     await items.first().waitFor();
      const old=await items.first().getAttribute("href");
-     await page.locator("#homeProductsNext").click();
-     assert.notEqual(await items.first().getAttribute("href"),old);
-     assert.equal(await items.count(),width<=760?2:4);
+     assert.ok(routeList.includes(old));
+     await page.locator("button[data-category=건강식품]").click();
+     await page.waitForFunction(previous=>document.querySelector("#s05Catalog .s05-card")?.getAttribute("href")!==previous,old);
+     await items.first().waitFor();
+     assert.ok(routeList.includes(await items.first().getAttribute("href")));
     }
     if(path==="company.html"){
-     assert.equal(await page.locator(".metric-card").count(),5);
-     await page.locator(".metric-card button").nth(1).click();
-     assert.equal(await page.locator(".metric-card button").nth(1).getAttribute("aria-pressed"),"true");
+     assert.equal(await page.locator(".s08-metric").count(),5);
+     assert.equal(await page.locator(".s08-metric [data-s08-count]").count(),5);
+     await page.locator('a[href^="product-s2h-"]').first().waitFor();
     }
     if(path==="product.html"){
      await page.locator(".catalog-card").first().waitFor();
-     assert.equal(await page.locator(".catalog-card").count(),62);
-     assert.equal(await page.locator(".catalog-tag").first().innerText(),"식품");
+     const hrefs=await page.locator(".catalog-card-button").evaluateAll(links=>links.map(a=>a.getAttribute("href")));
+     assert.deepEqual(hrefs,ids.map(id=>"product-"+id+".html"));
+     assert.equal(await page.locator(".catalog-tag").first().innerText(),rows.find(p=>p.id===ids[0]).category);
      const cols=await page.locator("#productGrid").evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length);
      assert.equal(cols,width<=760?2:width<=1050?3:4);
      await page.locator(".product-filters button[data-filter=식품]").click();
-     assert.ok(await page.locator(".catalog-card").count()>0 && await page.locator(".catalog-card").count()<62);
+     assert.ok(await page.locator(".catalog-card").count()>0 && await page.locator(".catalog-card").count()<ids.length);
      await page.locator(".product-filters button[data-filter=전체]").click();
      await page.locator("#productSearch").fill("아빠가만든");
      assert.equal(await page.locator(".catalog-card").count(),1);
-     await page.locator(".catalog-card button").first().click();
+     assert.equal(await page.locator(".catalog-card-button").getAttribute("href"),"product-s2h-063.html");
+     await page.locator("#clearProductSearch").click();
+     assert.equal(await page.locator(".catalog-card").count(),ids.length);
+     await page.goto(base+"product.html?request=13");
      await page.locator("#productModal").waitFor({state:"visible"});
      assert.equal(await page.locator("#productRequestForm").evaluate(f=>f.checkValidity()),false);
      await page.locator("#productModalClose").click();
      await page.locator("#productModal").waitFor({state:"hidden"});
-     await page.locator("#clearProductSearch").click();
-     assert.equal(await page.locator(".catalog-card").count(),62);
     }
-    if(["seller.html","brand.html"].includes(path)){
-     assert.equal(await page.locator(".s2h-gallery-item").count(),4);
-     const href=await page.locator(".s2h-gallery-item").first().getAttribute("href");
-     assert.match(href,/^product\.html\?product=\d+$/);
+    if(path.startsWith("product-")){
+     await page.locator("#detailBody").waitFor({state:"visible"});
+     assert.equal(await page.locator("main h1").innerText(),"김미떡 5종");
+     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://s2hcorp.com/product-s2h-013.html");
+     assert.equal(await page.locator("#detailRequest").getAttribute("href"),"product.html?request=13");
+    }
+    if(path==="brand.html"){
+     await page.locator("#s09Brands:not([data-catalog-pending]) a").first().waitFor();
+     const hrefs=await page.locator("#s09Brands a").evaluateAll(links=>links.map(a=>a.getAttribute("href")));
+     assert.deepEqual(hrefs.sort(),[...brands].sort());
+     await page.locator("#s09BrandSearch").fill("김미떡");
+     assert.equal(await page.locator("#s09Brands a:visible").count(),1);
+    }
+    if(path.startsWith("showroom-")||path.startsWith("brand-showroom")){
+     await page.locator("#showroomBody").waitFor({state:"visible"});
+     assert.equal(await page.locator("main h1").innerText(),"NGT");
+     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://s2hcorp.com/showroom-NGT.html");
+     const items=await page.locator("#showroomGrid a").evaluateAll(links=>links.map(a=>a.getAttribute("href")));
+     assert.ok(items.length>0&&items.every(href=>routeList.includes(href)));
+    }
+    if(path==="seller.html"){
+     const items=page.locator("a.s10-card:not([data-catalog-pending])");
+     await items.first().waitFor();
+     assert.ok(await items.count()>0);
+     assert.ok(routeList.includes(await items.first().getAttribute("href")));
+    }
+    if(["seller.html","brand-partnership.html"].includes(path)){
      await page.locator(".partner-apply-trigger").first().click();
      await page.locator("#partnerModal").waitFor({state:"visible"});
      assert.equal(await page.locator("#partnerRequestForm").evaluate(f=>f.checkValidity()),false);
@@ -85,13 +138,20 @@ try {
      assert.equal(await page.locator("#contactForm").evaluate(f=>f.checkValidity()),false);
     }
     if(path==="admin/index.html"){
-     await page.locator('#adminNav button[data-page="products"]').click();
+     const tabs=page.locator("#adminNav");
+     await page.waitForFunction(n=>document.querySelector('[data-page="products"] .small-count')?.textContent===String(n),ids.length);
+     await tabs.locator('[data-page="products"]').click();
      await page.locator("#productsBody tr").first().waitFor();
-     assert.equal(await page.locator("#productsBody tr").count(),62);
-     await page.locator(".table-action").first().click();
-     await page.locator("#productDetail").waitFor({state:"visible"});
-     await page.locator("#closeDetail").click();
-     await page.locator("#productDetail").waitFor({state:"hidden"});
+     assert.equal(await page.locator("#productsBody tr").count(),ids.length);
+     await page.locator("#productsBody .table-action").first().click();
+     await page.locator("#productEditDialog").waitFor({state:"visible"});
+     await page.locator("#productEditDialog [data-edit-close]").first().click();
+     await page.locator("#productEditDialog").waitFor({state:"hidden"});
+     if(hidden.length){
+      await tabs.locator('[data-page="hidden-products"]').click();
+      await page.locator("#productsBody .is-hidden").first().waitFor();
+      assert.equal(await page.locator("#productsBody tr").count(),hidden.length);
+     }
     }
     const layout=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth}));
     assert.ok(layout.document<=layout.viewport+2,"horizontal overflow "+JSON.stringify(layout));
