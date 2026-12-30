@@ -19,7 +19,7 @@ const offlineLayout={hidden,order:ids,home:[],brandOrder:[],newProducts:{},produ
 assert.ok(ids.length && brands.length);
 pages.push("brand-partnership.html","product-s2h-013.html","product-detail.html?id=s2h-013","showroom-NGT.html","brand-showroom.html?brand=NGT");
 const vendorPages=["vendor-guide.html","vendor-guide-en.html","vendor-guide-zh.html"];
-pages.push(...vendorPages,"category-guide.html","seller-guide.html","faq.html");
+pages.push(...vendorPages,"instagram-sourcing.html","quote-calculator.html","category-guide.html","seller-guide.html","faq.html");
 const sizes = [320,390,768,1024,1440];
 const report = [];
 await mkdir("qa-results",{recursive:true});
@@ -58,7 +58,7 @@ try {
    try {
     const response=await page.goto(base+path,{waitUntil:"domcontentloaded"});
     assert.equal(response?.status(),200,"page response");
-    if(path!=="admin/index.html"&&!vendorPages.includes(path)&&!["category-guide.html","seller-guide.html","faq.html"].includes(path)){
+    if(path!=="admin/index.html"&&!vendorPages.includes(path)&&!["instagram-sourcing.html","quote-calculator.html","category-guide.html","seller-guide.html","faq.html"].includes(path)){
      await page.locator("#entryScreen").waitFor({state:"hidden",timeout:5000});
      await page.locator(".s2h-mobile-toggle").waitFor({state:"attached"});
      if(width<=760){
@@ -76,6 +76,23 @@ try {
       await page.locator("#"+id+" button").click();
       await page.waitForFunction(id=>document.querySelector("#"+id+" [role=status]").textContent.length>0,id);
      }
+    }
+    if(path==="instagram-sourcing.html"){
+     await page.locator("#category").selectOption("1");
+     await page.locator("#audience").fill("주말의 뷰티");
+     await page.locator("#item").fill("마스크팩 <b>예시</b>");
+     await page.locator("#when").fill("3월");
+     const preview=await page.locator("#preview").innerText();
+     for(const phrase of ["주말의 뷰티","마스크팩 <b>예시</b>","3월","이미지 사용 범위"])assert.ok(preview.includes(phrase));
+     await page.locator("#copy").click();await page.waitForFunction(()=>document.querySelector("#compose [role=status]").textContent);
+    }
+    if(path==="quote-calculator.html"){
+     const verdict=page.locator("#verdict"),inputs=page.locator("#quotes input");
+     assert.match(await verdict.innerText(),/B.*83원.*1,000원/);
+     await inputs.nth(2).fill("0");assert.match(await verdict.innerText(),/A.*2,000원/);
+     await inputs.nth(1).fill("26000");assert.match(await verdict.innerText(),/같습니다/);
+     await inputs.nth(0).fill("0");assert.match(await verdict.innerText(),/정수/);
+     await page.locator("#reset").click();assert.match(await verdict.innerText(),/B.*83원/);
     }
     if(path==="category-guide.html"){
      await page.locator(".catalog-options").first().waitFor({state:"visible"});
@@ -175,6 +192,15 @@ try {
      const panel=page.locator("#page-traffic");
      await panel.locator(".traffic-audit summary").waitFor({state:"visible"});
      assert.match(await panel.locator(".traffic-audit summary").innerText(),/방문 3회 · 복구 포함 2회/);
+     assert.match(await panel.locator("[data-goal-today]").innerText(),/오늘 3회 · 달성까지 6회/);
+     await panel.locator("#share-channel").selectOption("blog");
+     await panel.locator("#share-post").selectOption("compare");
+     const link=new URL(await panel.locator("#share-url").inputValue());
+     assert.equal(link.origin+link.pathname,"https://s2hcorp.com/quote-calculator.html");
+     assert.equal(link.searchParams.get("utm_source"),"naver_blog");
+     assert.ok((await panel.locator("#share-text").inputValue()).includes(link.href));
+     await panel.locator('[data-share="text"]').click();
+     await page.waitForFunction(()=>document.querySelector("#share-state").textContent);
      await panel.locator(".traffic-audit summary").click();
      assert.equal(await panel.locator("[data-audit-days] tr").count(),1);
      await panel.locator("[data-traffic-period=month]").click();

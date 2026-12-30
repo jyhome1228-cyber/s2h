@@ -167,6 +167,7 @@ function sourceIndex(items,groups){
   '- 경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호',
   '', '## 공동구매 가이드',
   link('공동구매 벤더사 비교와 셀러·브랜드 제휴 예시',guides[0]),
+  link('인스타 공구 상품 소싱과 제휴 문의서 작성','instagram-sourcing.html'),link('공동구매 공급 견적과 배송비 포함 단가 비교','quote-calculator.html'),
   link('Choosing a group buying partner in Korea',guides[1]),link('如何选择韩国达人团购合作商',guides[2]),
   link('셀러 파트너 신청','seller.html'),link('인스타그램 공동구매 시작 방법과 준비 목록','seller-guide.html'),
   link('브랜드 입점과 제조사 상품 공급 제안','brand-partnership.html'),

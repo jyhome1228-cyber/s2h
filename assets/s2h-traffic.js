@@ -1,7 +1,7 @@
 /* One anonymous visit per tab and KST day. No user, device or page identifier is sent. */
 (()=>{
   "use strict";
-  if (window.S2HTrafficStarted || location.pathname.split("/").includes("admin") ||
+  if (window.S2HRedirecting || window.S2HTrafficStarted || location.pathname.split("/").includes("admin") ||
       !["s2hcorp.com","www.s2hcorp.com"].includes(location.hostname)) return;
   window.S2HTrafficStarted=true;
   const optOut=()=>navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1";
@@ -21,8 +21,15 @@
   const matches=d=>ref===d||ref.endsWith("."+d);
   const internal=matches("s2hcorp.com");
   function identify(){
-    const tag=new URLSearchParams(location.search).get("utm_source")?.toLowerCase();
+    const tag=new URLSearchParams(location.search).get("utm_source")?.trim().toLowerCase().replace(/-/g,"_");
+    const aliases={ig:"instagram",insta:"instagram",instagram_stories:"instagram",instagram_reels:"instagram",
+      naver_blog:"naver",naver_cafe:"naver",naver_search:"naver",youtube_shorts:"youtube",yt:"youtube",
+      openai:"chatgpt",chatgpt_search:"chatgpt",fb:"facebook",kakaotalk:"other",kakao:"other",linktree:"other"};
     if(tag&&allowed.has(tag))return tag;
+    if(tag&&Object.hasOwn(aliases,tag))return aliases[tag];
+    if(tag)for(const [name,domains] of Object.entries(sources)){
+      if(domains.some(d=>tag===d||tag.endsWith("."+d)))return name;
+    }
     if(internal)return "unknown";
     for(const [name,domains] of Object.entries(sources))if(domains.some(matches))return name;
     return ref?"other":"direct";

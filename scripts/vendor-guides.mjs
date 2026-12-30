@@ -2,9 +2,9 @@ const base="https://s2hcorp.com/";
 const locales=[
  {
   path:"vendor-guide.html",lang:"ko",label:"한국어",og:"ko_KR",
-  title:"공동구매 벤더사 선택 기준과 제휴 문의 예시 | S2H",
+  title:"공동구매 벤더사 추천받기 전 확인할 5가지와 문의 예시 | S2H",
   desc:"인스타그램 공구를 준비하는 셀러와 상품을 공급하는 브랜드를 위한 벤더사 비교표입니다. 공급가, 물류, 반품, 정산 조건을 묻는 방법과 제휴 문의 예시를 확인하세요.",
-  heading:"공동구매 벤더사를 고를 때 무엇부터 확인할까요?",
+  heading:"공동구매 벤더사를 추천받았다면 무엇부터 비교할까요?",
   intro:"같은 상품과 수량을 기준으로 공급가, 배송비, 반품 부담, 정산일을 비교하세요. 촬영부터 판매 종료 후 고객 문의까지 누가 맡을지 정해 두면 브랜드와 셀러가 같은 조건으로 일할 수 있습니다.",
   about:"에스투에이치 코퍼레이션(S2H)은 국내 브랜드·제조사와 셀러를 연결하는 공동구매 벤더사입니다. 상품 소싱, 인플루언서 매칭과 판매 운영을 지원하며 물류·결제·정산 범위는 상품별로 협의합니다.",
   menu:["상품 찾기","브랜드 입점","제휴 문의"],langTitle:"언어 선택",guide:"공동구매 제휴 가이드",
@@ -88,9 +88,9 @@ export function vendorPage(path){
  ]};
  return `<!doctype html>
 <html lang="${l.lang}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><script data-s2h-https>if(location.protocol==="http:"&&["s2hcorp.com","www.s2hcorp.com"].includes(location.hostname)){window.S2HRedirecting=true;location.replace("https://s2hcorp.com"+location.pathname+location.search+location.hash)}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(l.title)}</title>
-<script src="assets/s2h-traffic.js?v=20261230-2" async></script>
+<script src="assets/s2h-traffic.js?v=20261230-geo2" async></script>
 <meta name="description" content="${esc(l.desc)}"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${u}">
 ${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" hreflang="${x.lang}" href="${base+x.path}">`).join('\n')}
@@ -105,10 +105,11 @@ ${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" h
 <div class="topline"><span>${l.guide}</span><nav aria-label="${l.langTitle}">${locales.map(x=>`<a href="${x.path}" lang="${x.lang}" hreflang="${x.lang}"${x.lang===l.lang?' aria-current="page"':''}>${x.label}</a>`).join('')}</nav></div>
 <h1>${l.heading}</h1>
 <div class="intro"><p>${l.intro}</p><p>${l.about}</p></div>
+${l.lang==="ko"?`<aside><h3>어떤 셀러가 S2H에 문의하면 좋을까요?</h3><p>인스타그램에서 식품·건강식품·뷰티·생활·리빙·패션·반려동물 상품을 소개하고 싶고, 상품 제안부터 판매 운영까지 함께 논의할 파트너를 찾는 셀러에게 적합합니다. 촬영할 제품을 아직 고르지 못했다면 <a href="instagram-sourcing.html">인스타 공구 상품 소싱 가이드</a>에서 채널에 맞는 질문을 골라 보세요.</p></aside>`:""}
 <section id="comparison"><h2>${l.compare}</h2>
 <table><thead><tr>${l.columns.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead>
 <tbody>${l.rows.map(([t,q,a])=>`<tr><th scope="row">${t}</th><td>${q}</td><td>${a}</td></tr>`).join('\n')}</tbody></table>
-<aside><h3>${l.exampleTitle}</h3><p>${l.example}</p></aside></section>
+<aside><h3>${l.exampleTitle}</h3><p>${l.example}</p>${l.lang==="ko"?'<a href="quote-calculator.html">두 견적의 배송비 포함 단가 계산하기</a>':""}</aside></section>
 <section id="inquiries"><h2>${l.sample}</h2><div class="samples">
 ${l.roles.map(([title,info,msg,link],i)=>`<div id="${i?'brand':'seller'}"><h3>${title}</h3><p>${info}</p><blockquote>${msg}</blockquote><div class="actions"><button type="button" hidden>${l.copy}</button><a href="${i?'brand-partnership':'seller'}.html">${link}</a></div><span role="status"></span></div>`).join('\n')}
 </div></section></article>

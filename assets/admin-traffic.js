@@ -78,7 +78,15 @@
     const step=Math.max(1,Math.ceil([1,2,2.5,3,4,5,6,8,10].map(n=>n*magnitude).find(n=>n>=rough)||10*magnitude));
     return {max:step*4,ticks:[4,3,2,1,0].map(n=>n*step)};
   }
-  if(typeof module!=="undefined"&&module.exports){module.exports={DAY,midnight,monday,monthStart,buckets,aggregate,sum,axis,reconcile,timestamp};return;}
+  const target=9;
+  // Count complete KST dates separately from the current partial day. No write to event totals.
+  function goal(today,daily){
+    const visits=daily.get(today)?.[0]||0;
+    const prior=Array.from({length:7},(_,i)=>daily.get(today-(i+1)*DAY)?.[0]||0);
+    return {visits,remaining:Math.max(0,target-visits),hits:prior.filter(n=>n>=target).length,
+      average:(prior.reduce((a,b)=>a+b,0)/7).toFixed(1)};
+  }
+  if(typeof module!=="undefined"&&module.exports){module.exports={goal,DAY,midnight,monday,monthStart,buckets,aggregate,sum,axis,reconcile,timestamp};return;}
   const targets=[...document.querySelectorAll("[data-traffic]")];
   if(!targets.length)return;
   let period="day",generation=0,cache=null;
@@ -93,6 +101,7 @@
       t.querySelector("[data-status]").textContent=message;
       t.setAttribute("aria-busy",String(busy));
       t.querySelector("[data-traffic-refresh]").disabled=busy;
+      if(reset){t.querySelector("[data-goal]").hidden=true;for(const part of t.querySelectorAll("[data-goal] span"))part.textContent=""}
       if(reset)t.querySelectorAll("[data-count]").forEach(e=>e.textContent="—");
       t.querySelector("[data-bars]").replaceChildren();
       t.querySelector("[data-traffic-summary]").textContent="";
@@ -103,6 +112,10 @@
     const values=rows.map(b=>sum(daily,b.start,b.stop)),scale=axis(values),selectedTotal=sum(daily,rows[0].start,end);
     for(const t of targets){
       t.querySelectorAll("[data-count]").forEach(e=>{const [i,j]=e.dataset.count.split(":").map(Number);e.textContent=fmt(totals[i][j])});
+      const {visits,remaining,hits,average}=goal(today,daily);
+      t.querySelector("[data-goal]").hidden=false;
+      t.querySelector("[data-goal-today]").textContent=`오늘 ${fmt(visits)}회 · `+(remaining?`달성까지 ${remaining}회`:"목표 달성");
+      t.querySelector("[data-goal-week]").textContent=`어제까지 7일 중 ${hits}일 달성 · 일평균 ${average}회`;
       t.querySelector("[data-status]").textContent=`${periodNames[period]} · ${fullDate(rows[0].start)} ~ ${fullDate(today)} (한국 시간)`;
       t.querySelector("[data-traffic-summary]").textContent=`총 ${fmt(selectedTotal[0])} 방문 · ${fmt(selectedTotal[1])} 조회`;
       t.setAttribute("aria-busy","false");t.querySelector("[data-traffic-refresh]").disabled=false;

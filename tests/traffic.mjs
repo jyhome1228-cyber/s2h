@@ -83,3 +83,23 @@ assert.equal(test.converted,2);assert.equal(test.restored,1);assert.equal(test.i
 assert.deepEqual(sum(test.daily,time-DAY,time+DAY),[5,1]);
 assert.equal(reconcile([doc('pv','pageview')],[doc('unknown')]).daily.get(time)[0],0);
 console.log('KST history, dated evidence, matching IDs and no double counts verified.');
+
+const {goal}=createRequire(import.meta.url)('../assets/admin-traffic.js');
+const reference=midnight(Date.now());
+const sample=new Map([5,2,3,1,0,0,1,2,15].map((n,i)=>[reference-i*DAY,[n,110]]));
+assert.deepEqual(goal(reference,sample),{visits:5,remaining:4,hits:0,average:"1.3"});
+sample.set(reference,[9,11]);sample.set(reference-DAY,[8,14]);sample.set(reference-2*DAY,[10,15]);
+assert.deepEqual(goal(reference,sample),{visits:9,remaining:0,hits:1,average:"3.1"});
+for(const [tag,expected] of [["IG","instagram"],["l.instagram.com","instagram"],["naver-blog","naver"],["naver_cafe","naver"],["chatgpt.com","chatgpt"],["www.bing.com","bing"],["openai.com","chatgpt"],["notnaver.com","direct"],["constructor","direct"]]){
+ const landing=open({storage:tab(),search:"?utm_source="+tag});
+ assert.equal(landing.window.S2HEntrySource(),expected);
+ assert.equal(landing.calls[0][2].update.fields.channel.stringValue,expected);
+}
+const redirect=fs.readFileSync("index.html","utf8").match(/<script data-s2h-https>(.*?)<\/script>/)[1];
+for(const [protocol,hostname,expected] of [["http:","s2hcorp.com",1],["http:","www.s2hcorp.com",1],["https:","s2hcorp.com",0],["http:","localhost",0]]){
+ const urls=[],window={};
+ vm.runInNewContext(redirect,{window,location:{protocol,hostname,pathname:"/seller.html",search:"?utm_source=instagram",hash:"#seller-faq",replace:v=>urls.push(v)}});
+ assert.equal(urls.length,expected);
+ if(expected){assert.equal(urls[0],"https://s2hcorp.com/seller.html?utm_source=instagram#seller-faq");vm.runInNewContext(source,{window})}
+}
+console.log("Verified independent daily goal, source aliases and HTTPS upgrades without live visits.");

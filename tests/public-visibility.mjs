@@ -28,6 +28,7 @@ for(const u of urls){
   assert.equal(head.split('"'+tag+'"').length,2,file+' '+tag);
  }
  assert.equal(head.split('assets/s2h-traffic.js?').length,2,file);
+ assert.ok(head.includes('data-s2h-https')&&head.indexOf('data-s2h-https')<head.indexOf('assets/s2h-traffic.js?'),file);
  assert.ok(head.includes('application/rss+xml'),file);
  const schema=[...head.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
  assert.ok(schema.length>0,file);
