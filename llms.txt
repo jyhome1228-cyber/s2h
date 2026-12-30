@@ -45,75 +45,75 @@ S2H Corporation 在韩国提供团购选品、达人匹配和销售运营支持�
 - [NGT](https://s2hcorp.com/showroom-NGT.html)
 
 ## 식품 공동구매 상품
-- [김미떡 5종](https://s2hcorp.com/product-s2h-013.html)
-- [레모니즈백](https://s2hcorp.com/product-s2h-027.html)
-- [잇데이 진저샷](https://s2hcorp.com/product-s2h-081.html)
-- [수제먹태](https://s2hcorp.com/product-s2h-058.html)
-- [바사삭먹태](https://s2hcorp.com/product-s2h-046.html)
-- [우리쌀 어포튀각](https://s2hcorp.com/product-s2h-074.html)
-- [맥스메이드 100만 파로효소](https://s2hcorp.com/product-s2h-034.html)
-- [똑순이 아구찜](https://s2hcorp.com/product-s2h-026.html)
-- [마음먹은김](https://s2hcorp.com/product-s2h-033.html)
-- [바른호떡 7종](https://s2hcorp.com/product-s2h-044.html)
-- [사노셀 애사비 구미](https://s2hcorp.com/product-s2h-053.html)
-- [사노셀 애사비 콤부차 2종](https://s2hcorp.com/product-s2h-054.html)
-- [새싹보리굴비](https://s2hcorp.com/product-s2h-055.html)
-- [싱싱쭈꾸미](https://s2hcorp.com/product-s2h-059.html)
-- [아빠가만든 꿀고구마](https://s2hcorp.com/product-s2h-063.html)
-- [잇데이 올리브오일](https://s2hcorp.com/product-s2h-080.html)
-- [치밀 유기농 검은콩 콩물두유](https://s2hcorp.com/product-s2h-085.html)
-- [피타니 그래니스미스 애사비 플로라](https://s2hcorp.com/product-s2h-087.html)
-- [피타니 리얼비네 애사비 핏](https://s2hcorp.com/product-s2h-088.html)
-- [피타니 유기농 리얼 애플 애사비](https://s2hcorp.com/product-s2h-090.html)
-- [한돈 양념갈비](https://s2hcorp.com/product-s2h-095.html)
-- [홍익낙지](https://s2hcorp.com/product-s2h-097.html)
-- [홍익동태탕](https://s2hcorp.com/product-s2h-098.html)
-- [홍익시래기코다리조림](https://s2hcorp.com/product-s2h-099.html)
+- [김미떡 5종](https://s2hcorp.com/product-s2h-013.html) — 한 접시에 담는 다섯 가지 떡
+- [레모니즈백](https://s2hcorp.com/product-s2h-027.html) — 레몬을 짜지 않고 한 포로
+- [잇데이 진저샷](https://s2hcorp.com/product-s2h-081.html) — 생강 한 잔을 준비하는 진저샷
+- [수제먹태](https://s2hcorp.com/product-s2h-058.html) — 청양마요에 찍어 먹는 수제먹태
+- [바사삭먹태](https://s2hcorp.com/product-s2h-046.html) — 가볍게 꺼내는 먹태 안주
+- [우리쌀 어포튀각](https://s2hcorp.com/product-s2h-074.html) — 우리 쌀로 만든 바삭한 어포 간식
+- [맥스메이드 100만 파로효소](https://s2hcorp.com/product-s2h-034.html) — 곡물 파로를 한 포씩 담은 효소
+- [똑순이 아구찜](https://s2hcorp.com/product-s2h-026.html) — 집에서 차리는 매콤한 아구찜
+- [마음먹은김](https://s2hcorp.com/product-s2h-033.html) — 두 번 구운 도시락 김
+- [바른호떡 7종](https://s2hcorp.com/product-s2h-044.html) — 꿀부터 잡채까지 골라 먹는 호떡
+- [사노셀 애사비 구미](https://s2hcorp.com/product-s2h-053.html) — 음료 대신 씹어 먹는 애사비
+- [사노셀 애사비 콤부차 2종](https://s2hcorp.com/product-s2h-054.html) — 레몬베리와 피치, 두 가지 콤부차
+- [새싹보리굴비](https://s2hcorp.com/product-s2h-055.html) — 한 상자에 담은 굴비 선물
+- [싱싱쭈꾸미](https://s2hcorp.com/product-s2h-059.html) — 쌈부터 덮밥까지 매콤한 주꾸미
+- [아빠가만든 꿀고구마](https://s2hcorp.com/product-s2h-063.html) — 반으로 갈라 보는 숙성 꿀고구마
+- [잇데이 올리브오일](https://s2hcorp.com/product-s2h-080.html) — 병 없이 챙기는 올리브오일 스틱
+- [치밀 유기농 검은콩 콩물두유](https://s2hcorp.com/product-s2h-085.html) — 호남 평야 검은콩으로 만든 두유
+- [피타니 그래니스미스 애사비 플로라](https://s2hcorp.com/product-s2h-087.html) — 그래니스미스 사과로 만든 애사비
+- [피타니 리얼비네 애사비 핏](https://s2hcorp.com/product-s2h-088.html) — 탄산수에도 샐러드에도 쓰는 애사비
+- [피타니 유기농 리얼 애플 애사비](https://s2hcorp.com/product-s2h-090.html) — 유기농 사과 애사비를 스틱으로
+- [한돈 양념갈비](https://s2hcorp.com/product-s2h-095.html) — 국내산 돼지갈비로 차리는 한 끼
+- [홍익낙지](https://s2hcorp.com/product-s2h-097.html) — 손질하고 먹기 좋게 자른 낙지
+- [홍익동태탕](https://s2hcorp.com/product-s2h-098.html) — 명태와 곤이, 백합을 담은 650g
+- [홍익시래기코다리조림](https://s2hcorp.com/product-s2h-099.html) — 시래기와 손질 코다리를 담은 900g
 
 ## 건강식품 공동구매 상품
-- [피타니 리포멜팅 화이톤C](https://s2hcorp.com/product-s2h-089.html)
-- [피타니 제니스칼 팻킬 슬림 샷\(분말\)](https://s2hcorp.com/product-s2h-093.html)
-- [피타니 제니스칼 팻킬 슬림 \(정제\)](https://s2hcorp.com/product-s2h-092.html)
-- [NGT 오늘은 애플페논](https://s2hcorp.com/product-s2h-002.html)
-- [NGT 잇츠 라인](https://s2hcorp.com/product-s2h-003.html)
-- [NGT 잇츠 버닝 CLA](https://s2hcorp.com/product-s2h-004.html)
-- [NGT 잇츠 차전자피](https://s2hcorp.com/product-s2h-005.html)
-- [NGT 잇츠 크랜베리](https://s2hcorp.com/product-s2h-006.html)
-- [맥스메이드 스노우칼마디K2](https://s2hcorp.com/product-s2h-035.html)
-- [맥스메이드 아이언츄](https://s2hcorp.com/product-s2h-036.html)
-- [비타민하우스 데일리낙산균](https://s2hcorp.com/product-s2h-050.html)
-- [이투비 샐러드캔디](https://s2hcorp.com/product-s2h-076.html)
-- [이투비 슈퍼오일3](https://s2hcorp.com/product-s2h-077.html)
-- [이투비 헤링오일 오메가11](https://s2hcorp.com/product-s2h-078.html)
-- [피타니 제니스칼 팻아웃 브루](https://s2hcorp.com/product-s2h-091.html)
-- [피타니 화이톤 로젠지](https://s2hcorp.com/product-s2h-094.html)
+- [피타니 리포멜팅 화이톤C](https://s2hcorp.com/product-s2h-089.html) — 한 포씩 챙기는 화이톤C
+- [피타니 제니스칼 팻킬 슬림 샷\(분말\)](https://s2hcorp.com/product-s2h-093.html) — 파란 스틱에 담은 제니스칼 분말
+- [피타니 제니스칼 팻킬 슬림 \(정제\)](https://s2hcorp.com/product-s2h-092.html) — 한 칸씩 꺼내는 제니스칼 정제
+- [NGT 오늘은 애플페논](https://s2hcorp.com/product-s2h-002.html) — 풋사과 원료를 담은 한 포
+- [NGT 잇츠 라인](https://s2hcorp.com/product-s2h-003.html) — 파파야와 파인애플을 담은 스틱
+- [NGT 잇츠 버닝 CLA](https://s2hcorp.com/product-s2h-004.html) — CLA를 개별 칸에 담은 포장
+- [NGT 잇츠 차전자피](https://s2hcorp.com/product-s2h-005.html) — 한 포 6g, 한 상자 30포
+- [NGT 잇츠 크랜베리](https://s2hcorp.com/product-s2h-006.html) — 빨간 병에 담긴 크랜베리
+- [맥스메이드 스노우칼마디K2](https://s2hcorp.com/product-s2h-035.html) — 블루베리 요거트맛 분말 칼마디
+- [맥스메이드 아이언츄](https://s2hcorp.com/product-s2h-036.html) — 씹어 먹는 철·엽산 츄어블
+- [비타민하우스 데일리낙산균](https://s2hcorp.com/product-s2h-050.html) — 낙산균을 찾을 때 살펴볼 제품
+- [이투비 샐러드캔디](https://s2hcorp.com/product-s2h-076.html) — 101가지 원료를 담은 샐러드캔디
+- [이투비 슈퍼오일3](https://s2hcorp.com/product-s2h-077.html) — 세 가지 오일을 한 판에
+- [이투비 헤링오일 오메가11](https://s2hcorp.com/product-s2h-078.html) — 헤링오일을 담은 개별 포장
+- [피타니 제니스칼 팻아웃 브루](https://s2hcorp.com/product-s2h-091.html) — 잔에 타서 마시는 제니스칼 브루
+- [피타니 화이톤 로젠지](https://s2hcorp.com/product-s2h-094.html) — 입안에서 녹이는 화이톤 로젠지
 
 ## 뷰티 공동구매 상품
-- [작영 셀룰라이트 스틱](https://s2hcorp.com/product-s2h-082.html)
-- [EMS 저주파 자극 오마이턱](https://s2hcorp.com/product-s2h-001.html)
-- [가쉬 에어버블 마스크팩](https://s2hcorp.com/product-s2h-007.html)
-- [듀얼테트라](https://s2hcorp.com/product-s2h-025.html)
-- [르프로우 탄탄스틱](https://s2hcorp.com/product-s2h-028.html)
-- [리메스카 흉터스틱](https://s2hcorp.com/product-s2h-029.html)
-- [아바노바 드뉴 마스크 패치](https://s2hcorp.com/product-s2h-062.html)
-- [앱솔루트 불가리안 로즈 오일](https://s2hcorp.com/product-s2h-064.html)
+- [작영 셀룰라이트 스틱](https://s2hcorp.com/product-s2h-082.html) — 손에 쥐고 바르는 바디 스틱
+- [EMS 저주파 자극 오마이턱](https://s2hcorp.com/product-s2h-001.html) — 턱에 착용하는 EMS 밴드
+- [가쉬 에어버블 마스크팩](https://s2hcorp.com/product-s2h-007.html) — 튜브에서 짜 쓰는 버블 팩
+- [듀얼테트라](https://s2hcorp.com/product-s2h-025.html) — 두 헤드가 달린 피부 관리 기기
+- [르프로우 탄탄스틱](https://s2hcorp.com/product-s2h-028.html) — 20g 스틱에 담은 아로마 오일밤
+- [리메스카 흉터스틱](https://s2hcorp.com/product-s2h-029.html) — 원하는 부위에 대는 스틱형 제품
+- [아바노바 드뉴 마스크 패치](https://s2hcorp.com/product-s2h-062.html) — 얼굴 부위별로 붙이는 패치
+- [앱솔루트 불가리안 로즈 오일](https://s2hcorp.com/product-s2h-064.html) — 불가리안 로즈를 담은 오일
 
 ## 생활·리빙 공동구매 상품
-- [더하이라인 드라이시트](https://s2hcorp.com/product-s2h-022.html)
-- [도파밍 모기기피제](https://s2hcorp.com/product-s2h-024.html)
-- [릴렉_PVC 투명 주방매트](https://s2hcorp.com/product-s2h-032.html)
-- [몽벨레 탄소매트](https://s2hcorp.com/product-s2h-038.html)
-- [미니멀룸 허리베개](https://s2hcorp.com/product-s2h-042.html)
-- [바나코 타월](https://s2hcorp.com/product-s2h-043.html)
-- [비타민하우스 키글키글 덴탈케어치약액](https://s2hcorp.com/product-s2h-051.html)
-- [빌랭킷 담요](https://s2hcorp.com/product-s2h-052.html)
-- [쎄담 프로 더마 클리너 항균패드](https://s2hcorp.com/product-s2h-060.html)
-- [쎄담 프로더마 포켓패드](https://s2hcorp.com/product-s2h-061.html)
-- [윈드스토리 휴대용 선풍기](https://s2hcorp.com/product-s2h-075.html)
+- [더하이라인 드라이시트](https://s2hcorp.com/product-s2h-022.html) — 건조기에서 쓰는 향기 시트
+- [도파밍 모기기피제](https://s2hcorp.com/product-s2h-024.html) — 야외 활동에 챙기는 컬러 기피제
+- [릴렉_PVC 투명 주방매트](https://s2hcorp.com/product-s2h-032.html) — 바닥 무늬를 살리는 투명 매트
+- [몽벨레 탄소매트](https://s2hcorp.com/product-s2h-038.html) — 침대 위에 펼쳐 보는 탄소매트
+- [미니멀룸 허리베개](https://s2hcorp.com/product-s2h-042.html) — 허리 아래에 두는 받침 베개
+- [바나코 타월](https://s2hcorp.com/product-s2h-043.html) — 욕실에 색을 더하는 컬러 타월
+- [비타민하우스 키글키글 덴탈케어치약액](https://s2hcorp.com/product-s2h-051.html) — 한 포씩 휴대하는 액상 치약
+- [빌랭킷 담요](https://s2hcorp.com/product-s2h-052.html) — 무릎부터 소파까지 세 가지 크기
+- [쎄담 프로 더마 클리너 항균패드](https://s2hcorp.com/product-s2h-060.html) — 원형 용기에 든 클리너 패드
+- [쎄담 프로더마 포켓패드](https://s2hcorp.com/product-s2h-061.html) — 외출할 때 챙기는 납작한 포켓패드
+- [윈드스토리 휴대용 선풍기](https://s2hcorp.com/product-s2h-075.html) — 냉각 패드가 달린 손선풍기
 
 ## 패션 공동구매 상품
-- [리투 에어 데일리 크루 삭스](https://s2hcorp.com/product-s2h-030.html)
-- [리투 에어 데일리 키즈 크루 삭스](https://s2hcorp.com/product-s2h-031.html)
+- [리투 에어 데일리 크루 삭스](https://s2hcorp.com/product-s2h-030.html) — 운동화 위로 보이는 컬러 양말
+- [리투 에어 데일리 키즈 크루 삭스](https://s2hcorp.com/product-s2h-031.html) — 등원룩에 맞추는 키즈 양말
 
 ## 반려동물 공동구매 상품
-- [바사삭 애견 먹태](https://s2hcorp.com/product-s2h-045.html)
+- [바사삭 애견 먹태](https://s2hcorp.com/product-s2h-045.html) — 반려견을 위한 황태 간식

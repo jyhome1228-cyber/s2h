@@ -29,12 +29,15 @@ async function ready() {
   assert.equal(sitemap.status,200);
   const xml = await sitemap.text();
   for (const url of urls) assert.ok(xml.includes('<loc>'+url+'</loc>'),'Missing production sitemap URL: '+url);
-  const samples=[...paths.filter(p=>p.startsWith('vendor-guide')||['instagram-sourcing.html','quote-calculator.html'].includes(p)).map(p=>origin+p),entities.find(u=>u.startsWith(origin+'product-')),entities.find(u=>u.startsWith(origin+'showroom-'))];
+  const samples=[origin+'product.html',...paths.filter(p=>p.startsWith('vendor-guide')||['instagram-sourcing.html','quote-calculator.html'].includes(p)).map(p=>origin+p),entities.find(u=>u.startsWith(origin+'product-')),entities.find(u=>u.startsWith(origin+'showroom-'))];
   for(const u of samples.filter(Boolean)){
     const page=await request(u);
     assert.equal(page.status,200);
     const html=await page.text();
-    if(entities.includes(u))assert.ok(html.includes('entity-seo.js?v=20261230-geo'),'Waiting for entity update');
+    if(u.includes('/product')){
+      assert.ok(html.includes('product-answers.js?v=20261230-aeo1'),'Waiting for product answers');
+      if(entities.includes(u))assert.ok(html.includes('entity-seo.js?v=20261230-aeo1'),'Waiting for product markup');
+    }
     assert.ok(html.includes(marker)&&html.includes('<link rel="canonical" href="'+u+'">'),'Waiting for the public catalog');
   }
 }

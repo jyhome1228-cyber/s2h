@@ -13,6 +13,7 @@ const win={};
 const layoutCode=read('assets/catalog-layout.js'), mark='window.S2HCatalogLayout=(async()=>';
 assert.ok(layoutCode.includes(mark));
 vm.runInNewContext(layoutCode.slice(0,layoutCode.indexOf(mark))+'})();',{window:win,document:{currentScript:{src:origin+'assets/catalog-layout.js'}},URL});
+vm.runInNewContext(read('assets/product-answers.js'),{window:win});
 const seoCode=read('assets/entity-seo.js');
 vm.runInNewContext(seoCode,{window:win});
 const seo=win.S2HSeo;
@@ -66,14 +67,18 @@ function shareMeta(title,desc,image){
 function page(p,showroom){
  const brandLink=showroom?'<p><a href="'+esc(showroom)+'">'+esc(p.brand)+' 브랜드관</a></p>':'';
  const {title,desc}=seo.productMeta(p), sale=seo.retailInfo(p), body=p.descriptionStatus!=='needs-review'&&p.description||p.summaryStatus!=='needs-review'&&p.summary||'';
- const image=img(p.thumbnail), faq=seo.purchaseFaq(p);
- const item={'@type':'Product','@id':url(p)+'#product',name:p.name,sku:p.id,category:p.category,url:url(p),description:body||p.name};
+ const image=img(p.thumbnail), faq=seo.purchaseFaq(p), lead=seo.answerFor(p);
+ const intro=lead?'<h2 class="answer-heading">'+esc(lead.question)+'</h2><p class="answer-text">'+esc(lead.answer)+'</p>'+
+   (body?'<details><summary>제품 설명 더보기</summary><p>'+esc(body)+'</p></details>':'')+
+   '<a class="answer-seller" href="#initial-product-story">이 상품의 공구 촬영 아이디어</a>':
+   '<h2>제품 소개</h2><p>'+esc(body||p.name+' 제품 정보')+'</p>';
+ const item={'@type':'Product','@id':url(p)+'#product',name:p.name,sku:p.id,category:p.category,url:url(p),description:lead?.answer||body||p.name};
  if(image)item.image=image;if(p.brand)item.brand={'@type':'Brand',name:p.brand};
- const graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url(p)+'#webpage',name:title,url:url(p),description:desc,inLanguage:'ko-KR',isPartOf:{'@id':origin+'#website'},mainEntity:{'@id':item['@id']}},item,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'S2H',item:origin},{'@type':'ListItem',position:2,name:'공동구매 제품',item:origin+'product.html'},{'@type':'ListItem',position:3,name:p.name,item:url(p)}]},{'@type':'FAQPage','@id':url(p)+'#purchase-faq',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+ const graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url(p)+'#webpage',name:title,url:url(p),description:desc,inLanguage:'ko-KR',isPartOf:{'@id':origin+'#website'},mainEntity:{'@id':item['@id']}},item,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'S2H',item:origin},{'@type':'ListItem',position:2,name:'공동구매 제품',item:origin+'product.html'},{'@type':'ListItem',position:3,name:p.name,item:url(p)}]},{'@type':'FAQPage','@id':url(p)+'#purchase-faq',url:url(p)+'#purchase-faq',inLanguage:'ko-KR',about:{'@id':item['@id']},mainEntity:seo.allQuestions(p).map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  let html=template.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>').replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(desc)+'">');
  html=replace(html,'<link rel="icon" href="favicon.svg">','<link rel="canonical" href="'+esc(url(p))+'"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(url(p))+'"><meta property="og:image" content="'+esc(image||origin+'assets/social-preview-blue.png?v=20261217')+'"><script type="application/ld+json" id="s2h-entity-schema">'+json(graph)+'</script><link rel="icon" href="favicon.svg">');
  html=replace(html,'</head>',shareMeta(title,desc,image||origin+'assets/social-preview-blue.png?v=20261217')+'</head>');
- const initial='<section id="seoInitialProduct" class="r-editorial" aria-label="제품 소개">'+(image?'<div><img src="'+esc(image)+'" alt="'+esc(p.name)+'" width="480" height="600" style="width:100%;height:auto;object-fit:contain"></div>':'')+'<div class="r-editorial-info"><header class="r-title"><div><p>'+esc(p.category)+'</p><h1>'+esc(p.name)+'</h1>'+brandLink+'</div></header><section class="r-overview"><div class="r-overview-copy"><h2>제품 소개</h2><p>'+esc(body||p.name+' 제품 정보')+'</p></div><p><a href="product.html?request='+Number(p.id.split('-').pop())+'">공동구매 진행 문의</a></p>'+(sale?'<p><a href="'+esc(sale.url)+'" rel="noopener noreferrer">제품 판매 링크</a></p>':'')+'</section><section aria-label="공동구매 자주 묻는 질문"><h2>공동구매 FAQ</h2>'+faq.map(([q,a])=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'</section></div></section>';
+ const initial='<section id="seoInitialProduct" class="r-editorial" aria-label="제품 소개">'+(image?'<div><img src="'+esc(image)+'" alt="'+esc(p.name)+'" width="480" height="600" style="width:100%;height:auto;object-fit:contain"></div>':'')+'<div class="r-editorial-info"><header class="r-title"><div><p>'+esc(p.category)+'</p><h1>'+esc(p.name)+'</h1>'+brandLink+'</div></header><section class="r-overview"><div class="r-overview-copy">'+intro+'</div><p><a href="product.html?request='+Number(p.id.split('-').pop())+'">공동구매 진행 문의</a></p>'+(sale?'<p><a href="'+esc(sale.url)+'" rel="noopener noreferrer">제품 판매 링크</a></p>':'')+'</section><section aria-label="공동구매 자주 묻는 질문"><h2>공동구매 FAQ</h2>'+faq.map(([q,a])=>(lead?.storyQuestion===q?'<span id="initial-product-story"></span>':'')+'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'</section></div></section>';
  html=replace(html,'<p id="detailStatus" role="status">',initial+'<p id="detailStatus" role="status">');
  html=replace(html,'const id=new URLSearchParams(location.search).get("id")||"";','const id='+json(p.id)+';');
  html=replace(html,'status.hidden=true;$("detailBody").hidden=false','document.getElementById("seoInitialProduct")?.remove();status.hidden=true;$("detailBody").hidden=false');
@@ -147,7 +152,7 @@ function categoryGuide(template,items){
   const selected=items.filter(p=>p.category===name);
   const section=result.match(new RegExp('<section id="'+id+'">[\\s\\S]*?</section>'))?.[0];
   assert.ok(section,'Missing category '+id);
-  const links=selected.map(p=>'<li><a data-guide-product="'+p.id+'" data-guide-category="'+esc(name)+'" href="'+filename(p)+'">'+esc(p.name)+'</a></li>').join('');
+  const links=selected.map(p=>'<li><a data-guide-product="'+p.id+'" data-guide-category="'+esc(name)+'" href="'+filename(p)+'">'+esc(p.name)+'</a>'+(seo.answerFor(p)?'<small>'+esc(seo.answerFor(p).hook)+'</small>':'')+'</li>').join('');
   const body='<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>'+(links?'<details class="catalog-options"><summary>'+esc(name)+' 공동구매 상품 목록</summary><ul>'+links+'</ul></details>':'');
   result=replace(result,section,section.replace('</section>',()=>'<!--catalog:start-->'+body+'<!--catalog:end--></section>'));
  }
@@ -180,7 +185,7 @@ function sourceIndex(items,groups){
  const cats=new Set([...categories.map(c=>c[1]),...items.map(p=>p.category)]);
  for(const category of cats){
   const products=items.filter(p=>p.category===category);if(!products.length)continue;
-  lines.push('','## '+label(category||'기타')+' 공동구매 상품',...products.map(p=>link(p.name,filename(p))));
+  lines.push('','## '+label(category||'기타')+' 공동구매 상품',...products.map(p=>{const lead=seo.answerFor(p);return link(p.name,filename(p))+(lead?' — '+label(lead.hook):'')}));
  }
  return lines.join('\n')+'\n';
 }
@@ -235,7 +240,7 @@ const snapshot=json({products:ids,brands});
 fs.writeFileSync(path.join(out,'assets/catalog-layout.js'),replace(layoutCode,before,snapshot));
 let catalog=read('product.html');
 
-catalog=catalog.replace(/<noscript>[\s\S]*?<\/noscript>/,()=>'<noscript><p>공동구매 상품 목록</p><ul>'+products.map(p=>'<li><a href="'+filename(p)+'">'+esc(p.name)+'</a> · '+esc(p.category)+'</li>').join('')+'</ul></noscript>');
+catalog=catalog.replace(/<noscript>[\s\S]*?<\/noscript>/,()=>'<noscript><p>공동구매 상품 목록</p><ul>'+products.map(p=>'<li><a href="'+filename(p)+'">'+esc(p.name)+'</a> · '+esc(seo.answerFor(p)?.hook||p.category)+'</li>').join('')+'</ul></noscript>');
 catalog=catalog.replace(/(<script[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,a,b,c)=>{const j=JSON.parse(b),list=j['@graph']?.find(x=>x['@type']==='ItemList');if(!list)return all;list.numberOfItems=products.length;list.itemListElement=products.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:url(p)}));return a+json(j)+c});
 fs.writeFileSync(path.join(out,'product.html'),catalog);
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(href=>{

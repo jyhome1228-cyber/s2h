@@ -61,16 +61,33 @@ for(const page of localized){
   assert.ok(s.includes('rel="alternate" hreflang="'+lang+'" href="'+origin+localized[i%3]+'"'));
  }
 }
-const questions=new Set();
+const questions=new Set(),leads=new Set();
+const data=JSON.parse(read('data/products.json'));
+const psyllium=data.find(p=>p.id==='s2h-005');
+const duplicatePrefix='/cdn/uncategorized/20261204-0820';
+assert.ok(psyllium.gallery.length&&!psyllium.detailImages.some(src=>src.includes(duplicatePrefix)),'CLA sheets in psyllium');
+
 for(const e of entities){
  const s=read(decodeURIComponent(e));
  const schema=JSON.parse(s.match(/<script type="application\/ld\+json" id="s2h-entity-schema">([\s\S]+?)<\/script>/)[1]);
  const faq=schema['@graph'].find(x=>x['@type']==='FAQPage');
  const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
- for(const q of faq.mainEntity){
-  assert.ok(s.includes('<h3>'+esc(q.name)+'</h3><p>'+esc(q.acceptedAnswer.text)+'</p>'),e);
+ const lead=s.match(/<h2 class="answer-heading">([^<]+)<\/h2><p class="answer-text">([^<]+)<\/p>/);
+ if(lead){
+  const [first]=faq.mainEntity,product=schema['@graph'].find(o=>o['@type']==='Product');
+  assert.equal(lead[1],esc(first.name));assert.equal(lead[2],esc(first.acceptedAnswer.text));
+  assert.equal(product.description,first.acceptedAnswer.text);
+  assert.ok(!leads.has(product.description)&&s.includes('id="initial-product-story"')&&s.includes('product-answers.js?v=20261230-aeo1'));
+  assert.ok(s.includes('<meta name="description" content="'+esc(product.description)));
+  leads.add(product.description);
+ }
+ for(const [i,q] of faq.mainEntity.entries()){
+  if(!lead||i!==0)assert.ok(s.includes('<h3>'+esc(q.name)+'</h3><p>'+esc(q.acceptedAnswer.text)+'</p>'),e);
   assert.ok(!questions.has(q.name),e+' repeated question '+q.name);
   questions.add(q.name);
  }
 }
+const annotated=Array.from(guide.matchAll(/data-guide-product="([^"]+)"[^>]*>[^<]*<\/a><small>([^<]+)<\/small>/g));
+assert.equal(annotated.length,leads.size);assert.equal(new Set(annotated.map(m=>m[2])).size,leads.size);
+console.log('Verified '+leads.size+' original product answers in HTML and JSON-LD.');
 console.log('Verified '+questions.size+' FAQ entries against rendered text, canonical product and showroom sources and reciprocal language tags.');

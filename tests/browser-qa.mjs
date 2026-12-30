@@ -135,6 +135,12 @@ try {
      await page.locator(".product-filters button[data-filter=뷰티]").click();
      for(const id of ["025","028"])assert.equal(await page.locator('.catalog-card-button[href="product-s2h-'+id+'.html"]:visible').count(),1);
      await page.locator(".product-filters button[data-filter=전체]").click();
+     for(const [query,expected] of [["도시락 샐러드용 올리브오일","080"],["인스타 공구 잡채호떡","044"],["반려견 간식","045"],["아귀찜","026"],["동태탕 650g","098"]]){
+      await page.locator("#productSearch").fill(query);
+      const link=page.locator('.catalog-card-button[href="product-s2h-'+expected+'.html"]');
+      assert.equal(await link.count(),1,query);
+      assert.ok((await link.locator(".r44-description").textContent()).length>3);
+     }
      await page.locator("#productSearch").fill("아빠가만든");
      assert.equal(await page.locator(".catalog-card").count(),1);
      assert.equal(await page.locator(".catalog-card-button").getAttribute("href"),"product-s2h-063.html");
@@ -149,6 +155,16 @@ try {
     if(path.startsWith("product-")){
      await page.locator("#detailBody").waitFor({state:"visible"});
      assert.equal(await page.locator("main h1").innerText(),"김미떡 5종");
+     const graph=JSON.parse(await page.locator("#s2h-entity-schema").textContent())["@graph"];
+     const questions=graph.find(g=>g["@type"]==="FAQPage").mainEntity;
+     assert.deepEqual(await page.locator("#detailHeading,#purchaseFaqList summary").allTextContents(),questions.map(q=>q.name));
+     assert.deepEqual(await page.locator("#detailIntro .answer-text,#purchaseFaqList details p").allTextContents(),questions.map(q=>q.acceptedAnswer.text));
+     assert.match(await page.locator("#detailIntro .answer-text").innerText(),/신호등 꿀떡/);
+     await page.locator("#detailIntro summary").click();
+     assert.equal(await page.locator("#productDescription").isVisible(),true);
+     await page.locator("#detailIntro .answer-seller").click();
+     assert.equal(await page.locator("#product-story").getAttribute("open"),"");
+
      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://s2hcorp.com/product-s2h-013.html");
      assert.ok(brands.includes(await page.locator("#specBrand a").getAttribute("href")));
      assert.equal(await page.locator("#detailRequest").getAttribute("href"),"product.html?request=13");
