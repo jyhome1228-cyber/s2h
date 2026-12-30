@@ -59,15 +59,20 @@ function liveFirst(html){
  return replace(html,'</head>','<style>@media (scripting:enabled){#seoInitialProduct,#seoInitialBrand{display:none!important}}</style></head>');
 }
 const template=read('product-detail.html');
-function page(p){
+function shareMeta(title,desc,image){
+ return '<meta property="og:site_name" content="S2H CORPORATION"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:image:alt" content="'+esc(title)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(desc)+'"><meta name="twitter:image" content="'+esc(image)+'">';
+}
+function page(p,showroom){
+ const brandLink=showroom?'<p><a href="'+esc(showroom)+'">'+esc(p.brand)+' 브랜드관</a></p>':'';
  const {title,desc}=seo.productMeta(p), sale=seo.retailInfo(p), body=p.descriptionStatus!=='needs-review'&&p.description||p.summaryStatus!=='needs-review'&&p.summary||'';
  const image=img(p.thumbnail), faq=seo.purchaseFaq(p);
  const item={'@type':'Product','@id':url(p)+'#product',name:p.name,sku:p.id,category:p.category,url:url(p),description:body||p.name};
  if(image)item.image=image;if(p.brand)item.brand={'@type':'Brand',name:p.brand};
- const graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url(p)+'#webpage',name:title,url:url(p),description:desc,inLanguage:'ko-KR',mainEntity:{'@id':item['@id']}},item,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'S2H',item:origin},{'@type':'ListItem',position:2,name:'공동구매 제품',item:origin+'product.html'},{'@type':'ListItem',position:3,name:p.name,item:url(p)}]},{'@type':'FAQPage','@id':url(p)+'#purchase-faq',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
+ const graph={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':url(p)+'#webpage',name:title,url:url(p),description:desc,inLanguage:'ko-KR',isPartOf:{'@id':origin+'#website'},mainEntity:{'@id':item['@id']}},item,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'S2H',item:origin},{'@type':'ListItem',position:2,name:'공동구매 제품',item:origin+'product.html'},{'@type':'ListItem',position:3,name:p.name,item:url(p)}]},{'@type':'FAQPage','@id':url(p)+'#purchase-faq',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]};
  let html=template.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>').replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(desc)+'">');
  html=replace(html,'<link rel="icon" href="favicon.svg">','<link rel="canonical" href="'+esc(url(p))+'"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(url(p))+'"><meta property="og:image" content="'+esc(image||origin+'assets/social-preview-blue.png?v=20261217')+'"><script type="application/ld+json" id="s2h-entity-schema">'+json(graph)+'</script><link rel="icon" href="favicon.svg">');
- const initial='<section id="seoInitialProduct" class="r-editorial" aria-label="제품 소개">'+(image?'<div><img src="'+esc(image)+'" alt="'+esc(p.name)+'" width="480" height="600" style="width:100%;height:auto;object-fit:contain"></div>':'')+'<div class="r-editorial-info"><header class="r-title"><div><p>'+esc(p.category)+'</p><h1>'+esc(p.name)+'</h1></div></header><section class="r-overview"><div class="r-overview-copy"><h2>제품 소개</h2><p>'+esc(body||p.name+' 제품 정보')+'</p></div><p><a href="product.html?request='+Number(p.id.split('-').pop())+'">공동구매 진행 문의</a></p>'+(sale?'<p><a href="'+esc(sale.url)+'" rel="noopener noreferrer">제품 판매 링크</a></p>':'')+'</section><section aria-label="공동구매 자주 묻는 질문"><h2>공동구매 FAQ</h2>'+faq.map(([q,a])=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'</section></div></section>';
+ html=replace(html,'</head>',shareMeta(title,desc,image||origin+'assets/social-preview-blue.png?v=20261217')+'</head>');
+ const initial='<section id="seoInitialProduct" class="r-editorial" aria-label="제품 소개">'+(image?'<div><img src="'+esc(image)+'" alt="'+esc(p.name)+'" width="480" height="600" style="width:100%;height:auto;object-fit:contain"></div>':'')+'<div class="r-editorial-info"><header class="r-title"><div><p>'+esc(p.category)+'</p><h1>'+esc(p.name)+'</h1>'+brandLink+'</div></header><section class="r-overview"><div class="r-overview-copy"><h2>제품 소개</h2><p>'+esc(body||p.name+' 제품 정보')+'</p></div><p><a href="product.html?request='+Number(p.id.split('-').pop())+'">공동구매 진행 문의</a></p>'+(sale?'<p><a href="'+esc(sale.url)+'" rel="noopener noreferrer">제품 판매 링크</a></p>':'')+'</section><section aria-label="공동구매 자주 묻는 질문"><h2>공동구매 FAQ</h2>'+faq.map(([q,a])=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'</section></div></section>';
  html=replace(html,'<p id="detailStatus" role="status">',initial+'<p id="detailStatus" role="status">');
  html=replace(html,'const id=new URLSearchParams(location.search).get("id")||"";','const id='+json(p.id)+';');
  html=replace(html,'status.hidden=true;$("detailBody").hidden=false','document.getElementById("seoInitialProduct")?.remove();status.hidden=true;$("detailBody").hidden=false');
@@ -106,13 +111,14 @@ function brandPage(name,items){
  const desc=description+' S2H에서 브랜드 상품 소싱과 공동구매 진행을 문의할 수 있습니다.';
  const faq=seo.brandFaq(name,items),preview=img(items[0].thumbnail)||origin+'assets/social-preview-blue.png';
  const graph={'@context':'https://schema.org','@graph':[
-  {'@type':'CollectionPage','@id':href+'#webpage',url:href,name:title,description:desc,inLanguage:'ko-KR',about:{'@type':'Brand',name}},
+  {'@type':'CollectionPage','@id':href+'#webpage',url:href,name:title,description:desc,inLanguage:'ko-KR',isPartOf:{'@id':origin+'#website'},about:{'@type':'Brand',name}},
   {'@type':'ItemList',name:name+' 공동구매 제품',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:url(p)}))},
+  {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'S2H',item:origin},{'@type':'ListItem',position:2,name:'브랜드',item:origin+'brand.html'},{'@type':'ListItem',position:3,name,item:href}]},
   {'@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}
  ]};
  let html=brandTemplate.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(title)+'</title>').replace(/<meta name="description" content="[^"]*">/,()=>'<meta name="description" content="'+esc(desc)+'">');
  const meta='<link rel="canonical" href="'+href+'"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+href+'"><meta property="og:image" content="'+esc(preview)+'"><script type="application/ld+json" id="s2h-entity-schema">'+json(graph)+'</script>';
- html=replace(html,'</head>',meta+'</head>');
+ html=replace(html,'</head>',meta+shareMeta(title,desc,preview)+'</head>');
  const initial='<section id="seoInitialBrand"><h1>'+esc(name)+'</h1><p>'+esc(description)+'</p><ul>'+items.map(p=>'<li><a href="'+filename(p)+'">'+esc(p.name)+'</a></li>').join('')+'</ul><h2>공동구매 제휴 FAQ</h2>'+faq.map(([q,a])=>'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>').join('')+'</section>';
  html=replace(html,'<p id="showroomStatus" class="showroom-status" role="status">브랜드 정보를 불러오는 중입니다.</p>',initial+'<p id="showroomStatus" class="showroom-status" role="status">브랜드 정보를 불러오는 중입니다.</p>');
  html=replace(html,'const name=new URLSearchParams(location.search).get("brand")||"";','const name='+json(name)+';');
@@ -138,18 +144,31 @@ for(const entry of fs.readdirSync(root,{withFileTypes:true})){
  if(/^(product-s2h-[0-9]+|showroom-.+)\.html$/.test(entry.name))continue;
  if((entry.isFile()&&(/\.html$/.test(entry.name)||['CNAME','favicon.svg','robots.txt','sitemap.xml','rss.xml','llms.txt','5b1ed49791c49684fd67122808c98214.txt'].includes(entry.name)))||(entry.isDirectory()&&['assets','data','admin'].includes(entry.name)))fs.cpSync(path.join(root,entry.name),path.join(out,entry.name),{recursive:true});
 }
-for(const p of products)fs.writeFileSync(path.join(out,filename(p)),page(p));
+
 const ids=products.map(p=>p.id);
 const groups=groupBrands(products,layout);
 assert.ok(groups.length>0,'Cannot publish an empty brand directory');
 const brands=Object.fromEntries(groups.map(([name])=>[name,brandPath(name)]));
 assert.equal(new Set(Object.values(brands).map(x=>x.toLowerCase())).size,groups.length);
 for(const [name,items] of groups)fs.writeFileSync(path.join(out,brandFile(name)),brandPage(name,items));
+const brandLinks=new Map(groups.flatMap(([name,items])=>items.map(p=>[p.id,brandPath(name)])));
+for(const p of products)fs.writeFileSync(path.join(out,filename(p)),page(p,brandLinks.get(p.id)));
 const cards=groups.map(brandCard).join('');
 let directory=read('brand.html');
 const existing=directory.match(/id="s09Brands" data-catalog-pending aria-busy="true">([\s\S]*?)<\/div><p id="s09Empty"/);
 assert.ok(existing?.[1]);
 directory=replace(directory,existing[1],cards);
+directory=directory.replace(/(<script[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,a,b,c)=>{
+ const obj=JSON.parse(b),graph=obj['@graph'];
+ if(!graph?.some(n=>n.url===origin+'brand.html'))return all;
+ const main=graph.find(n=>n.url===origin+'brand.html');
+ main['@type']='CollectionPage';
+ main.mainEntity={'@id':origin+'brand.html#brands'};
+ obj['@graph']=graph.filter(n=>n['@id']!==origin+'brand.html#brands');
+ obj['@graph'].push({'@type':'ItemList','@id':origin+'brand.html#brands',numberOfItems:groups.length,
+  itemListElement:groups.map(([name],i)=>({'@type':'ListItem',position:i+1,name,url:origin+brandPath(name)}))});
+ return a+json(obj)+c;
+});
 fs.writeFileSync(path.join(out,'brand.html'),directory);
 const before=layoutCode.split('/* public-pages */')[1].split('/* end-pages */')[0];
 const prior=JSON.parse(before);

@@ -37,3 +37,12 @@
 @media(max-width:700px){.traffic-metrics {gap:7px}.traffic-metrics>div {padding:12px 10px}.traffic-metrics>div>span {font-size:12px}.traffic-metrics strong {font-size:23px}.traffic-metrics small {font-size:11px}.traffic-controls {margin-top:18px}.traffic-segments button {padding:6px 13px}.traffic-chart-grid {--traffic-height:154px}.traffic-chart-daily {--traffic-min-col:44px}.traffic-chart-heading {margin-bottom:8px}}
 @media(max-width:360px){.traffic-metrics>div {padding:10px 7px}.traffic-metrics strong {font-size:20px}.traffic-metrics small {font-size:10px}}
 @media(prefers-reduced-motion:reduce){.traffic-bar,.traffic-segments button{transition:none}}
+
+.traffic-audit{font-size:13px;border-top:1px solid #e2e8f0;margin-top:14px;padding-top:12px;color:#334155}
+.traffic-audit summary{cursor:pointer;line-height:1.6;font-weight:600;overflow-wrap:anywhere}
+.traffic-audit p{line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;margin:8px 0 12px}
+.traffic-audit-scroll{max-height:285px;overflow:auto;max-width:100%}
+.traffic-audit table{border-collapse:collapse;width:100%;min-width:410px;font-variant-numeric:tabular-nums}
+.traffic-audit td,.traffic-audit th{padding:8px;border-bottom:1px solid #edf0f4;text-align:right;white-space:nowrap;font-size:12px}
+.traffic-audit td:first-child,.traffic-audit th:first-child{text-align:left}
+.traffic-audit th{position:sticky;top:0;background:#f5f8fc}

@@ -3,6 +3,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
+import {pathToFileURL} from "node:url";
+for(const script of ["public-visibility.mjs","traffic.mjs"])await import(pathToFileURL(process.cwd()+"/tests/"+script).href);
 const base = process.env.S2H_TEST_BASE || "http://127.0.0.1:8000/";
 const pages = ["index.html","company.html","product.html","seller.html","brand.html","contact.html","privacy.html","terms.html","admin/index.html"];
 // Local-only catalog fixture. Tests never access a production account, write to
@@ -28,8 +30,14 @@ try {
   await context.addInitScript(layout=>{
    const readLayout=async()=>({data:()=>layout});
    const store={getDocFromServer:readLayout,getDoc:readLayout,doc:()=>({}),
-    query:()=>({}),collection:()=>({}),where:()=>({}),Timestamp:{fromMillis:t=>t},
-    orderBy:()=>({}),limit:()=>({}),getDocsFromServer:async()=>({docs:[]})};
+    query:ref=>ref,collection:(_,name)=>({name}),where:()=>({}),Timestamp:{fromMillis:t=>t},
+    orderBy:()=>({}),limit:()=>({}),getDocsFromServer:async ref=>{
+      const now=Date.now(),ts={toMillis:()=>now};
+      const event=(id,kind,createdAt=ts)=>({id,data:()=>({kind,createdAt})});
+      if(ref?.name==="visitEvents")return {docs:[event("older","visit",new Date(now).toISOString()),event("v2_"+"a".repeat(32),"visit"),event("p","pageview")]};
+      if(ref?.name==="acquisitionEvents")return {docs:["a","b"].map(c=>({id:"a2_"+c.repeat(32),data:()=>({channel:"naver",createdAt:ts})}))};
+      return {docs:[]};
+    }};
    window.S2HFirebaseReady=Promise.resolve({store,db:{},session:{currentUser:{uid:"local-fixture"}}});
    window.S2HInquiryAPI={isConfigured:()=>true,restore:async()=>"fixture",adminList:async()=>({configured:true,items:[],total:0})};
   },offlineLayout);
@@ -103,6 +111,7 @@ try {
      await page.locator("#detailBody").waitFor({state:"visible"});
      assert.equal(await page.locator("main h1").innerText(),"김미떡 5종");
      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://s2hcorp.com/product-s2h-013.html");
+     assert.ok(brands.includes(await page.locator("#specBrand a").getAttribute("href")));
      assert.equal(await page.locator("#detailRequest").getAttribute("href"),"product.html?request=13");
     }
     if(path==="brand.html"){
@@ -140,6 +149,17 @@ try {
     if(path==="admin/index.html"){
      const tabs=page.locator("#adminNav");
      await page.waitForFunction(n=>document.querySelector('[data-page="products"] .small-count')?.textContent===String(n),ids.length);
+     await tabs.locator('[data-page="traffic"]').click();
+     const panel=page.locator("#page-traffic");
+     await panel.locator(".traffic-audit summary").waitFor({state:"visible"});
+     assert.match(await panel.locator(".traffic-audit summary").innerText(),/방문 3회 · 복구 포함 2회/);
+     await panel.locator(".traffic-audit summary").click();
+     assert.equal(await panel.locator("[data-audit-days] tr").count(),1);
+     await panel.locator("[data-traffic-period=month]").click();
+     assert.equal(await panel.locator('[data-count="0:0"]').innerText(),"3");
+     await panel.locator("[data-traffic-refresh]").click();
+     await page.waitForFunction(()=>document.querySelector("#acquisition-status")?.textContent.includes("유입 기록 2건"));
+     assert.equal(await panel.locator('[data-count="0:0"]').innerText(),"3");
      await tabs.locator('[data-page="products"]').click();
      await page.locator("#productsBody tr").first().waitFor();
      assert.equal(await page.locator("#productsBody tr").count(),ids.length);

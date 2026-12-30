@@ -1,19 +1,125 @@
-/* Anonymous traffic counts: one visit per tab per Korean calendar day; pageviews per load. */
-(async()=>{
- if(location.pathname.split('/').includes('admin')||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==="1")return;
- try{
- const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- let fresh=false;try{fresh=sessionStorage.getItem("s2h-visit-day")!==day}catch{}
- const root=new URL(".",document.currentScript?.src||new URL("assets/s2h-traffic.js",location.href));
- if(!window.S2HFirebaseReady){
- if(!window.S2HFirebaseConfig)await new Promise((ok,no)=>{const el=document.createElement("script");el.src=new URL("firebase-settings.js",root);el.onload=ok;el.onerror=no;document.head.append(el)});
- }
- const fb=window.S2HFirebaseReady?await window.S2HFirebaseReady:await (async()=>{const [a,s]=await Promise.all(["app","firestore"].map(n=>import("https://www.gstatic.com/firebasejs/13.5.0/firebase-"+n+".js")));return {store:s,db:s.getFirestore(a.getApps().length?a.getApp():a.initializeApp(window.S2HFirebaseConfig))}})();
- const {store:s,db}=fb;const channel=window.S2HEntrySource?.()||"unknown";
- const batch=s.writeBatch(db);const col=s.collection(db,"visitEvents");
- batch.set(s.doc(col),{kind:"pageview",createdAt:s.serverTimestamp()});
- if(fresh)batch.set(s.doc(col),{kind:"visit",createdAt:s.serverTimestamp()});
- await batch.commit();if(fresh){try{await s.addDoc(s.collection(db,"acquisitionEvents"),{channel,createdAt:s.serverTimestamp()})}catch(e){console.debug("Acquisition metrics unavailable",e.code||"")}}
- if(fresh)try{sessionStorage.setItem("s2h-visit-day",day)}catch{}
- }catch(e){console.debug("S2H traffic unavailable",e.code||"");}
+/* One anonymous visit per tab and KST day. No user, device or page identifier is sent. */
+(()=>{
+  "use strict";
+  if (window.S2HTrafficStarted || location.pathname.split("/").includes("admin") ||
+      !["s2hcorp.com","www.s2hcorp.com"].includes(location.hostname)) return;
+  window.S2HTrafficStarted=true;
+  const optOut=()=>navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1";
+  const day=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
+  const key="s2h-visit-day", sourceKey="s2h-entry-v1", pendingKey="s2h-pending-2";
+  const sources={
+    gemini:["gemini.google.com"],google:["google.com","google.co.kr"],naver:["naver.com","naver.me"],
+    daum:["daum.net"],bing:["bing.com"],chatgpt:["chatgpt.com","openai.com"],
+    perplexity:["perplexity.ai"],claude:["claude.ai"],instagram:["instagram.com"],
+    youtube:["youtube.com","youtu.be"],facebook:["facebook.com"]
+  };
+  const allowed=new Set([...Object.keys(sources),"direct","other","unknown"]);
+  const origin="projects/s2h-corporation/databases/(default)/documents";
+  const endpoint="https://firestore.googleapis.com/v1/"+origin+":commit";
+  let ref="";
+  try {ref=new URL(document.referrer).hostname.toLowerCase()} catch {}
+  const matches=d=>ref===d||ref.endsWith("."+d);
+  const internal=matches("s2hcorp.com");
+  function identify(){
+    const tag=new URLSearchParams(location.search).get("utm_source")?.toLowerCase();
+    if(tag&&allowed.has(tag))return tag;
+    if(internal)return "unknown";
+    for(const [name,domains] of Object.entries(sources))if(domains.some(matches))return name;
+    return ref?"other":"direct";
+  }
+  const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+  function write(collection,id,key,value){
+    return {
+      update:{name:origin+"/"+collection+"/"+id,fields:{[key]:{stringValue:value}}},
+      currentDocument:{exists:false},
+      updateTransforms:[{fieldPath:"createdAt",setToServerValue:"REQUEST_TIME"}]
+    };
+  }
+  // The same IDs are used after an interrupted request. No retries can overwrite or duplicate events.
+  async function commit(event,withSource=true){
+    const {id,first,channel}=event;
+    const writes=[write("visitEvents","p2_"+id,"kind","pageview")];
+    if(first){
+      writes.push(write("visitEvents","v2_"+id,"kind","visit"));
+      if(withSource)writes.push(write("acquisitionEvents","a2_"+id,"channel",channel));
+    }
+    const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({writes}),credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,
+      ...(typeof AbortSignal!=="undefined"&&AbortSignal.timeout?{signal:AbortSignal.timeout(15000)}:{})});
+    if(response.ok)return true;
+    const problem=await response.json().catch(()=>({}));
+    if(problem.error?.status==="ALREADY_EXISTS")return true;
+    // A legacy deployment may permit visits but not acquisition writes.
+    if(response.status===403&&first&&withSource)return commit(event,false);
+    throw Error(problem.error?.status||String(response.status));
+  }
+  function start(){
+    if(optOut()){window.S2HEntrySource=()=>"unknown";return}
+    let storage=null;
+    try{
+      const s=window.sessionStorage;
+      s.setItem("s2h-storage-check","1");s.removeItem("s2h-storage-check");storage=s;
+    }catch{}
+    const get=k=>{try{return storage?.getItem(k)}catch{return null}};
+    const set=(k,v)=>{try{if(storage){storage.setItem(k,v);return true}}catch{}return false};
+    const today=day(),last=get(key),saved=get(sourceKey);
+    let historyType;
+    try{historyType=performance.getEntriesByType("navigation")[0]?.type}catch{}
+    // When session storage is unavailable only an external/direct landing starts a visit.
+    const first=storage?last!==today:!internal&&historyType!=="reload"&&historyType!=="back_forward";
+    const channel=last===today&&allowed.has(saved)?saved:identify();
+    window.S2HEntrySource=()=>optOut()?"unknown":channel;
+    function readPending(){
+     try{
+      const prior=JSON.parse(get(pendingKey)||"[]");
+      if(Array.isArray(prior)) return prior.filter(e=>e && e.day===today&&/^[a-f0-9]{32}$/.test(e.id)&&
+        typeof e.first==="boolean"&&allowed.has(e.channel));
+     }catch{}
+     return [];
+    }
+    let queue=readPending();
+    // Under prolonged outages keep the visit even when expiring older pending views.
+    if(queue.length>=32)queue=[...queue.filter(x=>x.first).slice(0,1),...queue.filter(x=>!x.first).slice(-30)];
+    const current={day:today,id:randomId(),first:first&&!queue.some(e=>e.first),channel};
+    queue.push(current);
+    const save=()=>set(pendingKey,JSON.stringify(queue));
+    const persisted=save();
+    if(persisted){set(key,today);set(sourceKey,channel)}
+    const active=new Set();
+    let timer,step=0;
+    function retry(){
+      if(timer||!queue.length||optOut()||day()!==today)return;
+      timer=setTimeout(()=>{timer=null;flush()},[2000,8000,30000,120000,600000][Math.min(step++,4)]);
+    }
+    async function send(e){
+      if(active.has(e.id)||optOut()||e.day!==day())return;
+      active.add(e.id);
+      try{
+        await commit(e);
+        queue=queue.filter(item=>item.id!==e.id);
+        // Another document in the tab may have enqueued newer requests meanwhile.
+        if(persisted&&day()===today)set(pendingKey,JSON.stringify(readPending().filter(x=>x.id!==e.id)));
+        if(!persisted&&e.first&&day()===today){set(key,today);set(sourceKey,channel)}
+      }catch(err){
+        console.debug("S2H anonymous count pending",err.name);
+        retry();
+      }finally{active.delete(e.id)}
+    }
+    function flush(){
+      if(optOut()||day()!==today)return;
+      for(const e of queue.slice(0,4))void send(e);
+      if(queue.length>4)retry();
+    }
+    // Count before layout, catalog, motion or authentication work completes.
+    void send(current);
+    if(queue.length>1)flush();
+    window.addEventListener("online",flush);
+    window.addEventListener("pageshow",e=>{
+      if(!e.persisted||day()!==today||!storage)return;
+      // Restoring from the back-forward cache must not resurrect a previous page's pending queue.
+      if(persisted)queue=readPending();flush();
+    });
+  }
+  if(document.prerendering)document.addEventListener("prerenderingchange",start,{once:true});
+  else start();
 })();

@@ -13,6 +13,8 @@ for (const url of entities) {
   assert.ok(source.includes('<link rel="canonical" href="'+url+'">')&&source.includes('id="seoInitial'));
 }
 const urls = [...paths.map(p=>origin+p),...entities];
+const marker=fs.readFileSync('index.html','utf8').match(/assets\/s2h-traffic\.js\?v=[\w-]+/)?.[0];
+assert.ok(marker);
 const request = async url => fetch(url, {signal: AbortSignal.timeout(20000), redirect:'error',cache:'no-store'});
 async function ready() {
   const response = await request(origin+key+'.txt');
@@ -20,7 +22,9 @@ async function ready() {
   assert.equal((await response.text()).trim(),key);
   const faq = await request(origin+'faq.html');
   assert.equal(faq.status,200);
-  assert.ok((await faq.text()).includes('id="vendor-selection"'),'Updated FAQ not deployed');
+  const faqHTML=await faq.text();
+  assert.ok(faqHTML.includes(marker),'Waiting for this deployment');
+  assert.ok(faqHTML.includes('id="vendor-selection"'),'Updated FAQ not deployed');
   const sitemap = await request(origin+'sitemap.xml');
   assert.equal(sitemap.status,200);
   const xml = await sitemap.text();
@@ -29,7 +33,8 @@ async function ready() {
   for(const u of samples.filter(Boolean)){
     const page=await request(u);
     assert.equal(page.status,200);
-    assert.ok((await page.text()).includes('<link rel="canonical" href="'+u+'">'),'Waiting for the public catalog');
+    const html=await page.text();
+    assert.ok(html.includes(marker)&&html.includes('<link rel="canonical" href="'+u+'">'),'Waiting for the public catalog');
   }
 }
 if(process.argv.includes('--test')){

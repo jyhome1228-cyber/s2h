@@ -37,8 +37,8 @@ S2H connects brands and manufacturers with sellers and creators preparing group-
 - [카테고리별 상품 소싱 가이드](https://s2hcorp.com/category-guide.html): 식품, 건강식품, 뷰티, 생활·리빙, 패션, 반려동물의 상품 검토 기준과 현재 상품 목록 연결.
 
 ## 소비자 구매 안내 및 공식 제품 출처
-- [김미떡 5종](https://s2hcorp.com/product-detail.html?id=s2h-013): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
-- [수제먹태](https://s2hcorp.com/product-detail.html?id=s2h-058): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
+- [김미떡 5종](https://s2hcorp.com/product-s2h-013.html): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
+- [수제먹태](https://s2hcorp.com/product-s2h-058.html): 제품 소개, 외부 판매 링크, 구매 및 공동구매 FAQ.
 - 일반 제품은 제품 상세페이지에서 공동구매 진행 문의, 홍보 자료 이용 방법 및 공급 조건 확인 절차를 안내합니다. 제품별 공급 조건 및 판매 가능 여부는 개별 협의가 필요합니다.
 
 ## 브랜드별 상품 안내

@@ -24,16 +24,49 @@
       return {start,stop:start+DAY,label:shortDate(start),secondary:"일월화수목금토"[dateAt(start).getUTCDay()]};
     });
   }
-  function aggregate(docs){
-    const daily=new Map();
-    for(const doc of docs){
-      const v=doc.data(),time=v.createdAt?.toMillis?.();
-      if(!Number.isFinite(time)||!["visit","pageview"].includes(v.kind))continue;
-      const t=midnight(time),pair=daily.get(t)||[0,0];
-      pair[v.kind==="visit"?0:1]++;daily.set(t,pair);
-    }
-    return daily;
+  function timestamp(value){
+    let ms=NaN;
+    if(typeof value?.toMillis==="function")ms=value.toMillis();
+    else if(Number.isFinite(value?.seconds))ms=value.seconds*1000+Math.floor((value.nanoseconds||0)/1e6);
+    else if(value instanceof Date)ms=value.valueOf();
+    else if(typeof value==="string"&&/^\d{4}-\d\d-\d\dT.+(?:Z|[+-]\d\d:\d\d)$/.test(value))ms=Date.parse(value);
+    else if(typeof value==="number")ms=value>=1e12?value:value*1000;
+    return Number.isFinite(ms)&&ms>0&&ms<8640000000000000-OFFSET?ms:NaN;
   }
+  function reconcile(visits,sources=[]){
+    const daily=new Map(),audit=new Map(),matched=new Set(),seen=new Set(),acqSeen=new Set();
+    let restored=0,converted=0,invalid=0,legacyVisits=0,legacySources=0;
+    function row(time){
+      const k=midnight(time);
+      if(!daily.has(k)){daily.set(k,[0,0]);audit.set(k,{channels:0,restored:0})}
+      return [daily.get(k),audit.get(k)];
+    }
+    for(const doc of visits){
+      if(doc.id&&seen.has(doc.id))continue;
+      if(doc.id)seen.add(doc.id);
+      const v=doc.data(),time=timestamp(v.createdAt);
+      if(!Number.isFinite(time)||!["visit","pageview"].includes(v.kind)){invalid++;continue}
+      const [counts,detail]=row(time);
+      counts[v.kind==="visit"?0:1]++;
+      if(v.kind!=="visit")continue;
+      if(/^v2_[a-f0-9]{32}$/.test(doc.id))matched.add(doc.id.slice(3));
+      else legacyVisits++;
+      if(typeof v.createdAt?.toMillis!=="function"){detail.restored++;converted++}
+    }
+    for(const doc of sources){
+      if(doc.id&&acqSeen.has(doc.id))continue;
+      if(doc.id)acqSeen.add(doc.id);
+      const v=doc.data(),time=timestamp(v.createdAt);
+      if(!Number.isFinite(time)||typeof v.channel!=="string"){invalid++;continue}
+      const [counts,detail]=row(time);detail.channels++;
+      // Old, independent IDs cannot be joined by day or timestamp. Never add them to visits.
+      if(!/^a2_[a-f0-9]{32}$/.test(doc.id)){legacySources++;continue}
+      const id=doc.id.slice(3);
+      if(!matched.has(id)){matched.add(id);counts[0]++;detail.restored++;restored++}
+    }
+    return {daily,audit,restored,converted,invalid,legacyExcess:Math.max(0,legacySources-legacyVisits)};
+  }
+  function aggregate(docs){return reconcile(docs).daily}
   function sum(daily,start,stop){
     const total=[0,0];
     for(const [t,pair] of daily)if(t>=start&&t<stop){total[0]+=pair[0];total[1]+=pair[1]}
@@ -45,7 +78,7 @@
     const step=Math.max(1,Math.ceil([1,2,2.5,3,4,5,6,8,10].map(n=>n*magnitude).find(n=>n>=rough)||10*magnitude));
     return {max:step*4,ticks:[4,3,2,1,0].map(n=>n*step)};
   }
-  if(typeof module!=="undefined"&&module.exports){module.exports={DAY,midnight,monday,monthStart,buckets,aggregate,sum,axis};return;}
+  if(typeof module!=="undefined"&&module.exports){module.exports={DAY,midnight,monday,monthStart,buckets,aggregate,sum,axis,reconcile,timestamp};return;}
   const targets=[...document.querySelectorAll("[data-traffic]")];
   if(!targets.length)return;
   let period="day",generation=0,cache=null;
@@ -95,36 +128,100 @@
       if(host.clientWidth>0)host.scrollLeft=Math.max(0,host.scrollWidth-host.clientWidth);
     }
   }
+  let active=false,busy=false,lastSync=0;
+  function showHistory(result,hasSources){
+    const {daily,audit,restored,converted,invalid,legacyExcess}=result;
+    const all=sum(daily,-Infinity,Infinity);
+    const dates=[...daily.keys()].sort((a,b)=>b-a);
+    const clock=new Date(lastSync).toLocaleTimeString("ko-KR",{timeZone:"Asia/Seoul",hour12:false});
+    for(const t of targets){
+      t.querySelector(".traffic-audit").hidden=false;
+      t.querySelector("[data-audit-summary]").textContent="전체 기록 대조 · 방문 "+fmt(all[0])+"회 · 복구 포함 "+fmt(restored+converted)+"회 · "+clock+" 갱신"+(hasSources?"":" · 유입 조회 실패");
+      t.querySelector("[data-audit-info]").textContent="기록이 있는 날짜만 표시합니다. 이전 날짜 형식에서 "+fmt(converted)+"회, 연결된 유입 기록에서 "+fmt(restored)+"회를 복구했습니다. 조회만 있는 기록은 방문에 더하지 않습니다."+
+        (hasSources?" 이전 유입 기록은 방문과 별도로 집계합니다.":" 유입 내역을 불러오지 못해 방문 원본만 표시합니다.")+
+        (legacyExcess?" 번호가 없는 과거 유입이 과거 방문보다 "+fmt(legacyExcess)+"건 많아 별도 확인이 필요합니다.":"")+
+        (invalid?" 날짜나 종류 확인이 필요한 기록 "+fmt(invalid)+"건은 제외했습니다.":"");
+      const body=t.querySelector("[data-audit-days]");
+      body.replaceChildren(...dates.map(date=>{
+        const tr=el("tr"),detail=audit.get(date);
+        for(const v of [fullDate(date),...daily.get(date).map(fmt),hasSources?fmt(detail.channels):"—",fmt(detail.restored)])tr.append(el("td","",v));
+        return tr;
+      }));
+    }
+  }
   function clear(){
     window.S2HAcquisitionAdmin?.clear();generation++;cache=null;period="day";syncPeriod();
+    active=false;busy=false;lastSync=0;
+    for(const t of targets){
+      t.querySelector(".traffic-audit").hidden=true;
+      for(const sel of ["[data-audit-summary]","[data-audit-info]","[data-audit-days]"])t.querySelector(sel).replaceChildren();
+    }
     setState("관리자 로그인 후 확인할 수 있습니다.",{reset:true});
   }
-  async function load(force=false){
+  // Both event collections are append-only. Fetch history once, then use an inclusive
+  // timestamp cursor for each collection and merge by ID to retain simultaneous writes.
+  async function readEvents(s,db,name,previous){
+    const ref=s.collection(db,name);
+    const snapshot=await s.getDocsFromServer(previous?.cursor?s.query(ref,s.where("createdAt",">=",previous.cursor)):ref);
+    const docs=previous?.docs||new Map();
+    let cursor=previous?.cursor,latest=cursor?.toMillis?.()||0;
+    for(const doc of snapshot.docs){
+      const value=doc.data(),ts=value.createdAt;
+      docs.set(doc.id,{id:doc.id,data:()=>value});
+      if(ts?.toMillis?.()>latest){cursor=ts;latest=ts.toMillis()}
+    }
+    return {docs,cursor};
+  }
+  async function load(full=false){
+    if(!active||busy)return;
     const run=++generation;
-    syncPeriod();
+    busy=true;syncPeriod();
     try{
       const {store:s,db,session}=await window.S2HFirebaseReady;
       if(run!==generation)return;
-      const uid=session.currentUser?.uid;if(!uid)throw Error("로그인 필요");
-      const today=midnight(Date.now()),end=today+DAY,rows=buckets(today,period);
-      const earliest=Math.min(monthStart(today),monday(today),rows[0].start);
-      if(!force&&cache?.uid===uid&&cache.today===today&&cache.earliest<=earliest){render(today,cache.daily);return;}
-      setState("통계 조회 중…",{busy:true,reset:true});
-      // Load wider history only when requested. Never write or modify existing records.
-      const snapshot=await s.getDocsFromServer(s.query(s.collection(db,"visitEvents"),s.where("createdAt",">=",s.Timestamp.fromMillis(earliest)),s.where("createdAt","<",s.Timestamp.fromMillis(end))));
-      if(run!==generation||session.currentUser?.uid!==uid)return;
-      const daily=aggregate(snapshot.docs);cache={uid,today,earliest,daily};render(today,daily);
+      const uid=session.currentUser?.uid;
+      if(!uid){clear();return}
+      if(cache&&cache.uid!==uid){clear();return}
+      const today=midnight(Date.now());
+      const prev=full?null:cache;
+      if(!cache)setState("방문·유입 원본 대조 중…",{busy:true,reset:true});
+      const [events,sources]=await Promise.allSettled([
+        readEvents(s,db,"visitEvents",prev?.visits),readEvents(s,db,"acquisitionEvents",prev?.sources)
+      ]);
+      if(run!==generation)return;
+      if(session.currentUser?.uid!==uid){clear();return}
+      if(events.status==="rejected")throw events.reason;
+      const visits=events.value,acq=sources.value;
+      const result=reconcile(visits.docs.values(),acq?.docs.values());
+      lastSync=Date.now();
+      cache={uid,visits,sources:acq,today,result};
+      render(today,result.daily);showHistory(result,!!acq);
+      window.S2HAcquisitionAdmin?.update(acq?.docs,today,full);
     }catch(e){
-      if(run!==generation)return;cache=null;
-      const code=e.code||"",message=code==="permission-denied"?"조회 권한 없음 · Firestore visitEvents 읽기 규칙 확인":code==="failed-precondition"?"Firestore 색인 또는 데이터베이스 설정 확인":code==="unavailable"?"네트워크 연결 실패 · 다시 시도해 주세요":e.message==="로그인 필요"?"관리자 로그인 필요":"통계 조회 실패"+(code?` (${code})`:" · 연결 확인");
-      setState(message,{reset:true});console.warn("S2H traffic query",code,e.message);
-    }
+      if(run!==generation)return;
+      const message=e.code==="permission-denied"?"방문 기록 조회 권한이 없습니다.":"방문 기록 조회 실패 · 연결 상태를 확인해 주세요.";
+      if(cache)for(const t of targets)t.querySelector("[data-status]").textContent=message+" 이전 집계 표시 중";
+      else setState(message,{reset:true});
+      console.warn("S2H traffic query",e.code||"unavailable");
+    }finally{if(run===generation)busy=false}
   }
-  function refresh(){cache=null;window.S2HAcquisitionAdmin?.refresh();return load(true);}
-  window.S2HTrafficAdmin={refresh,clear};
+  function refresh(){active=true;return load(true)}
+  function resume(){
+    if(active&&!document.hidden&&targets.some(t=>t.getClientRects().length)&&
+      (Date.now()-lastSync>15000||cache?.today!==midnight(Date.now())))void load();
+  }
+  window.S2HTrafficAdmin={refresh,clear,timestamp};
   for(const t of targets){
     t.querySelector("[data-traffic-refresh]").addEventListener("click",refresh);
-    for(const b of t.querySelectorAll("[data-traffic-period]"))b.addEventListener("click",()=>{if(period!==b.dataset.trafficPeriod){period=b.dataset.trafficPeriod;load()}});
+    for(const b of t.querySelectorAll("[data-traffic-period]"))b.addEventListener("click",()=>{
+      period=b.dataset.trafficPeriod;syncPeriod();
+      if(cache)render(cache.today,cache.result.daily);
+      resume();
+    });
   }
+  document.addEventListener("visibilitychange",resume);
+  window.addEventListener("hashchange",resume);
+  window.addEventListener("online",resume);
+  setInterval(resume,60000);
   clear();
 })();

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>공동구매 진행 문의·셀러 제휴 상담 | S2H</title>
+<script src="assets/s2h-traffic.js?v=20261230-2" async></script>
+<link rel="alternate" type="application/rss+xml" title="S2H 공동구매 가이드" href="https://s2hcorp.com/rss.xml">
 <meta name="description" content="공구 진행을 희망하는 셀러 및 인플루언서, 상품 공급을 원하는 브랜드·제조사의 S2H 제휴 문의. 관심 상품과 희망 일정을 전달해 주세요. 대표전화 1800-5112.">
 <meta name="theme-color" content="#0089b3">
 <link rel="canonical" href="https://s2hcorp.com/contact.html">
@@ -183,5 +185,5 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(busy||!form.repor
 if(!api?.isConfigured()){showStatus("접수 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");return}
 busy=true;sync();try{const receipt=await api.submit("contact",fields);if(!receipt?.success)throw new Error("Missing acknowledgement");form.reset();showStatus("문의가 접수되었습니다. 접수번호: "+receipt.id)}catch(error){showStatus("접수 여부를 확인하지 못했습니다. 중복 접수를 방지하려면 담당자에게 확인해 주세요.");fallback.hidden=true}finally{busy=false;sync()}});
 </script>
-<script src="assets/s2h-motion.js?v=20261211-traffic" defer></script>
+<script src="assets/s2h-motion.js?v=20261230-2" defer></script>
 </body></html>
