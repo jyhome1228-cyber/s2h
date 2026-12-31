@@ -86,7 +86,44 @@
     return {visits,remaining:Math.max(0,target-visits),hits:prior.filter(n=>n>=target).length,
       average:(prior.reduce((a,b)=>a+b,0)/7).toFixed(1)};
   }
-  if(typeof module!=="undefined"&&module.exports){module.exports={goal,DAY,midnight,monday,monthStart,buckets,aggregate,sum,axis,reconcile,timestamp};return;}
+  function diagnosis(today,daily,visits,acquisition){
+    let last=0;
+    const start=today-7*DAY;
+    const [recent,views]=sum(daily,start,today),[prior,priorViews]=sum(daily,start-7*DAY,start);
+    const sources={search:0,ai:0,social:0,direct:0,other:0};
+    for(const doc of visits){
+      const d=doc.data(),ms=timestamp(d.createdAt);
+      if(d.kind==="visit"&&Number.isFinite(ms)&&ms<today+DAY)last=Math.max(last,ms);
+    }
+    if(acquisition)for(const doc of acquisition){
+      const d=doc.data(),ms=timestamp(d.createdAt);
+      if(Number.isFinite(ms)&&ms<today+DAY&&/^a2_[a-f0-9]{32}$/.test(doc.id))last=Math.max(last,ms);
+      if(!Number.isFinite(ms)||ms<start||ms>=today||typeof d.channel!=="string")continue;
+      const group=["google","naver","daum","bing"].includes(d.channel)?"search":
+        ["chatgpt","gemini","perplexity","claude"].includes(d.channel)?"ai":
+        ["instagram","youtube","facebook"].includes(d.channel)?"social":
+        ["direct","unknown"].includes(d.channel)?"direct":"other";
+      sources[group]++;
+    }
+    return {recent,prior,views,priorViews,last,sources:acquisition?sources:null};
+  }
+  function showDiagnosis(today,daily,visits,acq){
+    const {recent,prior,views,priorViews,last,sources}=diagnosis(today,daily,visits.docs.values(),acq?.docs.values());
+    const pad=n=>String(n).padStart(2,"0");
+    const cutoff=last?fullDate(last)+" "+pad(dateAt(last).getUTCHours())+":"+pad(dateAt(last).getUTCMinutes()):"기록 없음";
+    const [v,p]=daily.get(today)||[0,0];
+    const intro="마지막 방문 기록 "+cutoff+" (한국 시간)";
+    const todayNote=v?"":p?" · 오늘 페이지 조회만 기록됨":" · 오늘 집계된 방문과 조회가 없습니다. 관리자 페이지는 제외됩니다.";
+    const trend="어제까지 7일　방문 "+fmt(recent)+"회 · 조회 "+fmt(views)+"회　　직전 7일　방문 "+fmt(prior)+"회 · 조회 "+fmt(priorViews)+"회";
+    const pieces=[["검색",sources?.search],["AI",sources?.ai],["SNS",sources?.social],["직접·출처 미확인",sources?.direct],["기타",sources?.other]];
+    const channels=sources?"어제까지 7일 출처별 기록　"+pieces.map(([name,n])=>name+" "+fmt(n)+"건").join(" · "):"유입 경로 기록을 조회할 수 없습니다.";
+    for(const t of targets){
+      const box=t.querySelector("[data-channel-diagnosis]");
+      if(!box)continue;
+      box.hidden=false;box.replaceChildren(el("div","",intro+todayNote),el("div","",trend),el("div","",channels));
+    }
+  }
+  if(typeof module!=="undefined"&&module.exports){module.exports={diagnosis,goal,DAY,midnight,monday,monthStart,buckets,aggregate,sum,axis,reconcile,timestamp};return;}
   const targets=[...document.querySelectorAll("[data-traffic]")];
   if(!targets.length)return;
   let period="day",generation=0,cache=null;
@@ -101,7 +138,7 @@
       t.querySelector("[data-status]").textContent=message;
       t.setAttribute("aria-busy",String(busy));
       t.querySelector("[data-traffic-refresh]").disabled=busy;
-      if(reset){t.querySelector("[data-goal]").hidden=true;for(const part of t.querySelectorAll("[data-goal] span"))part.textContent=""}
+      if(reset){const diagnostic=t.querySelector("[data-channel-diagnosis]");if(diagnostic){diagnostic.hidden=true;diagnostic.replaceChildren()}t.querySelector("[data-goal]").hidden=true;for(const part of t.querySelectorAll("[data-goal] span"))part.textContent=""}
       if(reset)t.querySelectorAll("[data-count]").forEach(e=>e.textContent="—");
       t.querySelector("[data-bars]").replaceChildren();
       t.querySelector("[data-traffic-summary]").textContent="";
@@ -208,7 +245,7 @@
       const result=reconcile(visits.docs.values(),acq?.docs.values());
       lastSync=Date.now();
       cache={uid,visits,sources:acq,today,result};
-      render(today,result.daily);showHistory(result,!!acq);
+      render(today,result.daily);showHistory(result,!!acq);showDiagnosis(today,result.daily,visits,acq);
       window.S2HAcquisitionAdmin?.update(acq?.docs,today,full);
     }catch(e){
       if(run!==generation)return;

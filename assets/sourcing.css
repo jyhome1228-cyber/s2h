@@ -1,0 +1,64 @@
+body.sourcing{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;color:#132735;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:var(--tray-height,0px)}
+.sourcing :is(main,footer,.tray-inner){width:min(1440px,calc(100% - 2 * var(--site-gutter,5vw)));margin:0 auto}
+.sourcing [hidden]{display:none!important}
+.sourcing :is(button,input){background:white;color:inherit;border:1px solid #ced8db;border-radius:0;padding:9px 15px;letter-spacing:inherit}
+.sourcing :is(a,button,input):focus-visible{outline:2px solid #006988;outline-offset:3px}
+.sourcing main :is(h1,h2,h3,p,ul){margin:0;padding:0}
+.sourcing .source-intro{padding:clamp(34px,4vw,66px) 0 24px}
+.sourcing .source-intro a{font-size:14px;color:#006d8d;font-weight:600}
+.sourcing .source-intro h1{font-size:clamp(24px,2.3vw,32px);line-height:1.35;letter-spacing:-.045em;margin:10px 0 14px}
+.sourcing .source-intro p{font-size:16px;color:#374d59;max-width:700px;line-height:1.8}
+.sourcing #source-nav,.sourcing .resources,.sourcing footer{display:flex;align-items:center;flex-wrap:wrap;gap:4px 28px;font-size:15px;font-weight:550}
+.sourcing #source-nav{border-top:1px solid #b8c9d0;border-bottom:1px solid #dce4e7}
+.sourcing #source-nav a{display:block;padding:14px 0;border-bottom:2px solid transparent}
+.sourcing #source-nav [aria-current]{border-color:#00769a;color:#006b88;font-weight:700}
+.sourcing .chooser{display:flex;align-items:center;gap:14px;font-size:14px;padding:22px 0}
+.sourcing .chooser label{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.sourcing #source-filter{width:min(340px,45vw);padding:9px 12px}
+.sourcing main .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px;list-style:none}
+.sourcing .choices li{display:flex;flex-direction:column}
+.sourcing .detail{display:block;flex:1}
+.sourcing .detail img,.sourcing .blank{display:block;background:#f6f8fa;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.sourcing .choices h2{font-size:17px;letter-spacing:-.035em;font-weight:650;line-height:1.45;margin:14px 0 5px}
+.sourcing .detail p{font-size:14px;color:#465e68;line-height:1.55}
+.sourcing .choices button{margin-top:16px;font-size:14px;font-weight:550}
+.sourcing .choices button[aria-pressed=true],.sourcing #ask{background:#103b50;color:white;border-color:#103b50}
+.sourcing .detail:hover h2,.sourcing nav a:hover,.sourcing #picks a:hover{color:#006d8d;text-decoration:underline;text-underline-offset:4px}
+.sourcing .questions{margin-top:60px;border-top:1px solid #dce4e7;padding:36px 0}
+.sourcing .questions h2{font-size:21px;letter-spacing:-.035em}
+.sourcing .questions h3{font-size:17px;line-height:1.5;margin:24px 0 8px;font-weight:650}
+.sourcing .questions p{max-width:790px;line-height:1.85;font-size:16px;color:#344953}
+.sourcing .resources{color:#006788;gap:12px 23px;margin-bottom:58px}
+.sourcing footer{border-top:1px solid #dce4e7;font-size:14px;gap:14px 22px;padding:24px 0 38px}
+.sourcing #tray{position:fixed;bottom:0;left:0;width:100%;padding:14px 0 max(14px,env(safe-area-inset-bottom));z-index:40;background:white;border-top:1px solid #aebdc4;box-shadow:0 -5px 18px #08232e0b;font-size:14px}
+.sourcing .tray-inner,.sourcing #picks,.sourcing #picks>div,.sourcing .options{display:flex;align-items:center;gap:8px}
+.sourcing .tray-inner{justify-content:space-between;gap:14px}
+.sourcing #picks{flex-wrap:wrap;gap:0 15px}
+.sourcing #picks>div{gap:0}
+.sourcing #picks button{border:0;font-size:21px;padding:1px 8px;color:#43606c}
+.sourcing #ask,.sourcing #copy-picks{padding:10px 17px;white-space:nowrap;font-weight:600;text-align:center}
+.sourcing #pick-state:not(:empty),.sourcing #manual-link{display:block;text-align:center;width:92%;margin:6px auto 0}
+.sourcing #loading{padding:20px 0}
+@media (scripting:enabled){html:not(.verified) .sourcing .choices{display:none}}
+@media (scripting:none){.sourcing #loading,.sourcing .choices button{display:none}}
+@media(max-width:1060px){.sourcing main .choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+.sourcing main .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+.sourcing .source-intro p,.sourcing .questions p{font-size:15px}
+.sourcing #source-nav{gap:0 19px;padding:5px 0;font-size:14px}
+.sourcing #source-nav a{padding:8px 0}
+.sourcing .chooser{flex-wrap:wrap;gap:10px;padding:18px 0}
+.sourcing .chooser label{gap:9px}
+.sourcing #source-filter{width:43vw;font-size:16px;padding:7px}
+.sourcing .choices h2{font-size:15px;margin-top:10px}
+.sourcing .detail p{font-size:13px}
+.sourcing .tray-inner{display:block}
+.sourcing .options{margin-top:7px}
+.sourcing .options>*{flex:1;padding-inline:6px!important}
+.sourcing #picks{font-size:13px;column-gap:6px}
+.sourcing #picks a{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:65vw}
+.sourcing #tray{padding-top:7px;max-height:48vh;overflow:auto}
+.sourcing .questions{margin-top:36px;padding-top:24px}
+}
+@media(max-width:375px){.sourcing #source-filter{width:54vw}.sourcing .chooser{display:block}.sourcing #source-count{display:block;margin-top:4px}}
+

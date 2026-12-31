@@ -91,3 +91,23 @@ const annotated=Array.from(guide.matchAll(/data-guide-product="([^"]+)"[^>]*>[^<
 assert.equal(annotated.length,leads.size);assert.equal(new Set(annotated.map(m=>m[2])).size,leads.size);
 console.log('Verified '+leads.size+' original product answers in HTML and JSON-LD.');
 console.log('Verified '+questions.size+' FAQ entries against rendered text, canonical product and showroom sources and reciprocal language tags.');
+const choices=JSON.parse(read('data/sourcing.json'));
+assert.deepEqual(choices.map(p=>p.id),dir.products);
+const choiceIds=new Set(dir.products);
+const choicePages=urls.filter(url=>url.startsWith(origin+'sourcing'));
+assert.equal(choicePages.length,7);
+let sourcingAnswers=0;
+for(const url of choicePages){
+ const file=url.slice(origin.length),body=read(file);
+ assert.ok(read('rss.xml').includes('<link>'+url+'</link>')&&sourceUrls.includes(url));
+ const pageIDs=Array.from(body.matchAll(/data-choice="([^"]+)"/g),m=>m[1]);
+ assert.ok(pageIDs.length&&pageIDs.every(id=>choiceIds.has(id)));
+ if(file==='sourcing.html')assert.deepEqual(pageIDs,dir.products);
+ const graph=JSON.parse(body.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+ assert.deepEqual(graph[0].mainEntity.itemListElement.map(e=>e.url),pageIDs.map(id=>origin+'product-'+id+'.html'));
+ for(const q of graph.find(o=>o['@type']==='FAQPage').mainEntity){
+  assert.ok(body.includes('<h3>'+q.name+'</h3><p>'+q.acceptedAnswer.text+'</p>'));
+  sourcingAnswers++;
+ }
+}
+console.log('Verified all sourcing collections and '+sourcingAnswers+' visible sourcing answers.');

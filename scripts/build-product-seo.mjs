@@ -1,3 +1,4 @@
+import {collectionPages,sourceFiles,groups as ranges,pathFor,sourceFeed} from './sourcing.mjs';
 import {magazineFiles,renderMagazine,magazineRss} from './magazine.mjs';
 import {guides,vendorPage} from './vendor-guides.mjs';
 import fs from 'node:fs';
@@ -154,7 +155,8 @@ function categoryGuide(template,items){
   const section=result.match(new RegExp('<section id="'+id+'">[\\s\\S]*?</section>'))?.[0];
   assert.ok(section,'Missing category '+id);
   const links=selected.map(p=>'<li><a data-guide-product="'+p.id+'" data-guide-category="'+esc(name)+'" href="'+filename(p)+'">'+esc(p.name)+'</a>'+(seo.answerFor(p)?'<small>'+esc(seo.answerFor(p).hook)+'</small>':'')+'</li>').join('');
-  const body='<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>'+(links?'<details class="catalog-options"><summary>'+esc(name)+' 공동구매 상품 목록</summary><ul>'+links+'</ul></details>':'');
+  const pickLinks=ranges.filter(g=>g.category===name).map(g=>'<a href="'+pathFor(g)+'">'+esc(g.label)+' 상품 비교</a>').join(' · ');
+  const body=(pickLinks?'<p>'+pickLinks+'</p>':'')+'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>'+(links?'<details class="catalog-options"><summary>'+esc(name)+' 공동구매 상품 목록</summary><ul>'+links+'</ul></details>':'');
   result=replace(result,section,section.replace('</section>',()=>'<!--catalog:start-->'+body+'<!--catalog:end--></section>'));
  }
  return result;
@@ -183,6 +185,7 @@ function sourceIndex(items,groups){
   '', '## 상품 제휴와 소비자 구매',
   '공개 상품은 제휴 검토용입니다. 실제 공급 가능 수량, 가격, 수수료, 일정 및 정산 조건은 개별 협의합니다. 소비자 주문은 상품별 외부 판매 링크가 제공될 때 해당 판매처에서 확인할 수 있습니다.',
   link('전체 상품','product.html'),link('전체 브랜드','brand.html'),
+  ...ranges.map(g=>link(g.title,pathFor(g))),
   '', '## 공개 브랜드관',...groups.map(([name])=>link(name,brandPath(name)))
  ];
  const cats=new Set([...categories.map(c=>c[1]),...items.map(p=>p.category)]);
@@ -253,12 +256,19 @@ const header=home.match(/<header class="top">[\s\S]*?<\/header>/)[0].replace(' a
 const guard=home.match(/<script data-s2h-https>[\s\S]*?<\/script>/)[0];
 const magazine=renderMagazine(products,header,guard);
 for(const file of magazineFiles)fs.writeFileSync(path.join(out,file),magazine[file]);
-fs.writeFileSync(path.join(out,'rss.xml'),magazineRss(read('rss.xml')));
+const collection=collectionPages({products,guard,header:header.replace('href="magazine.html" aria-current="page"','href="magazine.html"').replace('href="product.html"','href="product.html" aria-current="page"'),answerFor:seo.answerFor});
+for(const name of sourceFiles)fs.writeFileSync(path.join(out,name),collection[name]);
+const publicChoices=products.map(p=>{
+ const a=seo.answerFor(p);
+ return {id:p.id,name:p.name,category:p.category,thumbnail:img(p.thumbnail),hook:a?.hook||p.category,words:[p.brand,a?.question,...(a?.search||[])].filter(Boolean).join(' ')};
+});
+fs.writeFileSync(path.join(out,'data/sourcing.json'),json(publicChoices)+'\n');
+fs.writeFileSync(path.join(out,'rss.xml'),sourceFeed(magazineRss(read('rss.xml'))));
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(href=>{
  const path=new URL(href).pathname;
  return !/^\/(product-detail|brand-showroom|product-s2h-\d+|showroom-.+)\.html$/.test(path);
 });
-for(const file of [...guides,...magazineFiles])if(!urls.includes(origin+file))urls.push(origin+file);
+for(const file of [...guides,...magazineFiles,...sourceFiles])if(!urls.includes(origin+file))urls.push(origin+file);
 urls.push(...products.map(url),...Object.values(brands).map(p=>origin+p));
 assert.equal(new Set(urls).size,urls.length);
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n';
@@ -272,7 +282,7 @@ if(process.argv.includes('--sync')){
   assert.ok(path.basename(name)===name);
   if(fs.existsSync(name))assert.ok(read(name).includes('id="seoInitial'),'Refusing to replace a hand-written page');
  }
- for(const name of [...current,...guides,...magazineFiles,'rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
+ for(const name of [...current,...guides,...magazineFiles,...sourceFiles,'data/sourcing.json','rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
  for(const name of oldFiles){
   if(!current.has(name)&&path.basename(name)===name&&/^(product-s2h-\d+|showroom-.+)\.html$/.test(name)&&fs.existsSync(name)&&read(name).includes('id="seoInitial'))fs.unlinkSync(name);
  }

@@ -103,3 +103,9 @@ for(const [protocol,hostname,expected] of [["http:","s2hcorp.com",1],["http:","w
  if(expected){assert.equal(urls[0],"https://s2hcorp.com/seller.html?utm_source=instagram#seller-faq");vm.runInNewContext(source,{window})}
 }
 console.log("Verified independent daily goal, source aliases and HTTPS upgrades without live visits.");
+const preview=tab();
+assert.equal(open({storage:preview,search:"?s2h_preview=1"}).calls.length,0);
+assert.equal(open({storage:preview,ref:"https://s2hcorp.com/index.html",path:"/seller.html"}).calls.length,0);
+assert.equal(open({storage:tab(),ref:"https://www.google.com",path:"/sourcing.html"}).calls[0].length,3);
+assert.equal(open({blocked:true,search:"?s2h_preview=1"}).calls.length,0);
+console.log("Admin preview tabs excluded, normal public tabs still counted.");

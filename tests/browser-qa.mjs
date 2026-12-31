@@ -19,7 +19,7 @@ const offlineLayout={hidden,order:ids,home:[],brandOrder:[],newProducts:{},produ
 assert.ok(ids.length && brands.length);
 pages.push("brand-partnership.html","product-s2h-013.html","product-detail.html?id=s2h-013","showroom-NGT.html","brand-showroom.html?brand=NGT");
 const vendorPages=["vendor-guide.html","vendor-guide-en.html","vendor-guide-zh.html"];
-pages.push("magazine.html","magazine-food.html","magazine-beauty.html","magazine-living.html",...vendorPages,"instagram-sourcing.html","quote-calculator.html","category-guide.html","seller-guide.html","faq.html");
+pages.push(...routeList.filter(path=>path.startsWith("sourcing")),"magazine.html","magazine-food.html","magazine-beauty.html","magazine-living.html",...vendorPages,"instagram-sourcing.html","quote-calculator.html","category-guide.html","seller-guide.html","faq.html");
 const sizes = [320,390,768,1024,1440];
 const report = [];
 await mkdir("qa-results",{recursive:true});
@@ -36,6 +36,7 @@ try {
     orderBy:()=>({}),limit:()=>({}),getDocsFromServer:async ref=>{
       const now=Date.now(),ts={toMillis:()=>now};
       const event=(id,kind,createdAt=ts)=>({id,data:()=>({kind,createdAt})});
+      if(ref?.name==="inquiries")return {docs:["셀러 협업","상품 문의","브랜드 제휴","기타 문의"].map(type=>({data:()=>({kind:"contact",fields:{entryChannel:"naver",type}})}))};
       if(ref?.name==="visitEvents")return {docs:[event("older","visit",new Date(now).toISOString()),event("v2_"+"a".repeat(32),"visit"),event("p","pageview")]};
       if(ref?.name==="acquisitionEvents")return {docs:["a","b"].map(c=>({id:"a2_"+c.repeat(32),data:()=>({channel:"naver",createdAt:ts})}))};
       return {docs:[]};
@@ -66,6 +67,34 @@ try {
       assert.equal(await page.locator(".s2h-mobile-toggle").getAttribute("aria-expanded"),"true");
       await page.keyboard.press("Escape");
       assert.equal(await page.locator(".s2h-mobile-toggle").getAttribute("aria-expanded"),"false");
+     }
+    }
+    if(path.startsWith("sourcing")){
+     await page.locator(".choices li").first().waitFor({state:"visible"});
+     const cards=page.locator(".choices li:visible");
+     if(path==="sourcing.html"){
+      assert.equal(await cards.count(),ids.length);
+      await page.locator("#source-filter").fill("동태탕");
+      assert.equal(await cards.count(),1);
+      await cards.first().locator("button").click();
+      await page.locator("#source-filter").fill("");
+      for(let i=0;i<3;i++)await cards.nth(i).locator("button").click();
+      assert.equal(await page.locator("#picks a").count(),3);
+      assert.ok((await page.locator("#pick-state").innerText()).includes("3개"));
+      await page.locator("#picks button").last().click();
+      assert.equal(await page.locator("#picks a").count(),2);
+      await page.locator("#copy-picks").click();
+      await page.waitForFunction(()=>document.getElementById("pick-state").textContent);
+      const href=await page.locator("#ask").getAttribute("href");
+      assert.match(href,/items=098,013#contactForm/);
+      await page.locator("#ask").click();
+      await page.waitForFunction(()=>document.getElementById("message")?.value.includes("홍익동태탕"));
+      assert.ok((await page.locator("#message").inputValue()).includes("김미떡"));
+      assert.ok(await page.locator('[name=type][value="상품 문의"]').isChecked());
+      assert.equal(await page.locator("#contactForm").evaluate(f=>f.checkValidity()),false);
+     }else{
+      assert.ok(await cards.count()>=2);await cards.first().locator("button").click();
+      assert.equal(await page.locator("#picks a").count(),1);
      }
     }
     if(path==="magazine.html"){
@@ -212,6 +241,7 @@ try {
      assert.equal(await page.locator("#contactForm").evaluate(f=>f.checkValidity()),false);
     }
     if(path==="admin/index.html"){
+     assert.match(await page.locator(".sidebar-bottom a").getAttribute("href"),/s2h_preview=1/);
      const tabs=page.locator("#adminNav");
      await page.waitForFunction(n=>document.querySelector('[data-page="products"] .small-count')?.textContent===String(n),ids.length);
      await tabs.locator('[data-page="traffic"]').click();
@@ -219,7 +249,14 @@ try {
      await panel.locator(".traffic-audit summary").waitFor({state:"visible"});
      assert.match(await panel.locator(".traffic-audit summary").innerText(),/방문 3회 · 복구 포함 2회/);
      assert.match(await panel.locator("[data-goal-today]").innerText(),/오늘 3회 · 달성까지 6회/);
+     assert.equal(await page.locator("[data-channel-diagnosis]").count(),2);
+     await page.waitForFunction(()=>Array.from(document.querySelectorAll("[data-channel-diagnosis]")).every(d=>d.innerText.includes("마지막 방문 기록")||d.textContent.includes("마지막 방문 기록")));
+     const sourceRow=panel.locator("#acquisition-rows tr").filter({hasText:"네이버"});
+     await sourceRow.waitFor();
+     assert.deepEqual((await sourceRow.locator("td").allInnerTexts()).slice(-2),["2","1"]);
      await panel.locator("#share-channel").selectOption("blog");
+     await panel.locator("#share-post").selectOption("meals");
+     assert.match(await panel.locator("#share-url").inputValue(),/sourcing-meals\.html\?utm_source=naver_blog/);
      await panel.locator("#share-post").selectOption("compare");
      const link=new URL(await panel.locator("#share-url").inputValue());
      assert.equal(link.origin+link.pathname,"https://s2hcorp.com/quote-calculator.html");
@@ -234,6 +271,22 @@ try {
      await panel.locator("[data-traffic-refresh]").click();
      await page.waitForFunction(()=>document.querySelector("#acquisition-status")?.textContent.includes("유입 기록 2건"));
      assert.equal(await panel.locator('[data-count="0:0"]').innerText(),"3");
+     assert.equal(await page.locator('[data-traffic] [data-count="0:0"]').count(),2);
+     for(const e of await page.locator('[data-traffic] [data-count="0:0"]').all())assert.equal(await e.textContent(),"3");
+     const originalQuery=await page.evaluate(async()=>{
+      const {store}=await window.S2HFirebaseReady;
+      const get=store.getDocsFromServer;
+      store.getDocsFromServer=async()=>{throw Object.assign(new Error("denied"),{code:"permission-denied"})};
+      await window.S2HTrafficAdmin.refresh();
+      store.getDocsFromServer=get;
+      return document.querySelector('[data-traffic] [data-status]').textContent;
+     });
+     assert.match(originalQuery,/이전 집계 표시 중/);
+     assert.equal(await panel.locator('[data-count="0:0"]').innerText(),"3");
+     await page.evaluate(()=>window.S2HTrafficAdmin.clear());
+     assert.ok(await panel.locator("[data-channel-diagnosis]").isHidden());
+     assert.equal(await panel.locator('[data-count="0:0"]').innerText(),"—");
+     await page.evaluate(()=>window.S2HTrafficAdmin.refresh());
      await tabs.locator('[data-page="products"]').click();
      await page.locator("#productsBody tr").first().waitFor();
      assert.equal(await page.locator("#productsBody tr").count(),ids.length);

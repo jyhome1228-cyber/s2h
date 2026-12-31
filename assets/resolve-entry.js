@@ -26,6 +26,7 @@
  if(!dest && path!=='/index.php')return;
  const target=new URL(dest,'https://s2hcorp.com/');
  for(const [k,v] of params)if(/^utm_(source|medium|campaign|content|term)$/.test(k))target.searchParams.append(k,v);
+ if(params.get('s2h_preview')==='1')target.searchParams.set('s2h_preview','1');
  target.hash=location.hash;
  window.S2HRedirecting=true;
  location.replace(target.href);

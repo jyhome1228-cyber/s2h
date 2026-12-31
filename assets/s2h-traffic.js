@@ -4,6 +4,20 @@
   if (window.S2HRedirecting || window.S2HTrafficStarted || location.pathname.split("/").includes("admin") ||
       !["s2hcorp.com","www.s2hcorp.com"].includes(location.hostname)) return;
   window.S2HTrafficStarted=true;
+  // An admin preview opts this tab out before any event is prepared. Strip the flag
+  // from the address so sharing the visible URL never opts out a customer.
+  const previewKey="s2h-preview-tab";
+  const previewEntry=new URLSearchParams(location.search).get("s2h_preview")==="1";
+  let preview=previewEntry;
+  try{
+    if(previewEntry)window.sessionStorage.setItem(previewKey,"1");
+    preview=preview||window.sessionStorage.getItem(previewKey)==="1";
+    if(previewEntry){
+      const clean=new URL(location.href);clean.searchParams.delete("s2h_preview");
+      history.replaceState(history.state,"",clean.pathname+clean.search+clean.hash);
+    }
+  }catch{}
+  if(preview){window.S2HEntrySource=()=>"unknown";return}
   const optOut=()=>navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1";
   const day=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
   const key="s2h-visit-day", sourceKey="s2h-entry-v1", pendingKey="s2h-pending-2";
