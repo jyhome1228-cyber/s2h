@@ -113,7 +113,7 @@ ${l.lang==="ko"?`<aside><h3>어떤 셀러가 S2H에 문의하면 좋을까요?</
 <section id="inquiries"><h2>${l.sample}</h2><div class="samples">
 ${l.roles.map(([title,info,msg,link],i)=>`<div id="${i?'brand':'seller'}"><h3>${title}</h3><p>${info}</p><blockquote>${msg}</blockquote><div class="actions"><button type="button" hidden>${l.copy}</button><a href="${i?'brand-partnership':'seller'}.html">${link}</a></div><span role="status"></span></div>`).join('\n')}
 </div></section></article>
-<section class="contact"><h2>${l.contact}</h2><p>${l.note}</p><nav><a href="mailto:s2hcorp@naver.com">s2hcorp@naver.com</a><a href="category-guide.html">${l.more}</a><a href="company.html">${l.company}</a></nav></section>
+<section class="contact"><h2>${l.contact}</h2><p>${l.note}</p><nav><a href="magazine.html" hreflang="ko">${l.more.match(/[가-힣]/)?'매거진':l.more.match(/[一-龥]/)?'韩文杂志':'Magazine (KO)'}</a><a href="mailto:s2hcorp@naver.com">s2hcorp@naver.com</a><a href="category-guide.html">${l.more}</a><a href="company.html">${l.company}</a></nav></section>
 </main><footer>S2H CORPORATION</footer>
 <script>
 for(const btn of document.querySelectorAll('.actions button')){

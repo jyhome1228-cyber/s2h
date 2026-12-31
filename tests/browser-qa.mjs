@@ -19,7 +19,7 @@ const offlineLayout={hidden,order:ids,home:[],brandOrder:[],newProducts:{},produ
 assert.ok(ids.length && brands.length);
 pages.push("brand-partnership.html","product-s2h-013.html","product-detail.html?id=s2h-013","showroom-NGT.html","brand-showroom.html?brand=NGT");
 const vendorPages=["vendor-guide.html","vendor-guide-en.html","vendor-guide-zh.html"];
-pages.push(...vendorPages,"instagram-sourcing.html","quote-calculator.html","category-guide.html","seller-guide.html","faq.html");
+pages.push("magazine.html","magazine-food.html","magazine-beauty.html","magazine-living.html",...vendorPages,"instagram-sourcing.html","quote-calculator.html","category-guide.html","seller-guide.html","faq.html");
 const sizes = [320,390,768,1024,1440];
 const report = [];
 await mkdir("qa-results",{recursive:true});
@@ -67,6 +67,16 @@ try {
       await page.keyboard.press("Escape");
       assert.equal(await page.locator(".s2h-mobile-toggle").getAttribute("aria-expanded"),"false");
      }
+    }
+    if(path==="magazine.html"){
+     assert.equal(await page.locator(".issue").count(),3);
+     assert.equal(await page.locator(".desktop-nav [aria-current]").textContent(),"MAGAZINE");
+    }
+    if(path.startsWith("magazine-")){
+     assert.equal(await page.locator(".scene a").count(),2);
+     assert.equal(await page.locator(".actions a").first().getAttribute("href"),"contact.html");
+     await page.locator("#copy").click();
+     await page.waitForFunction(()=>document.getElementById("result").textContent.length>0);
     }
     if(vendorPages.includes(path)){
      assert.equal(await page.locator(".topline [aria-current]").getAttribute("href"),path);
@@ -135,7 +145,7 @@ try {
      await page.locator(".product-filters button[data-filter=뷰티]").click();
      for(const id of ["025","028"])assert.equal(await page.locator('.catalog-card-button[href="product-s2h-'+id+'.html"]:visible').count(),1);
      await page.locator(".product-filters button[data-filter=전체]").click();
-     for(const [query,expected] of [["도시락 샐러드용 올리브오일","080"],["인스타 공구 잡채호떡","044"],["반려견 간식","045"],["아귀찜","026"],["동태탕 650g","098"]]){
+     for(const [query,expected] of [["튜브형 거품팩","007"],["곡물 발효 효소","034"],["여행용 일회용 액상 치약","051"],["스틱 생강차","081"],["물에 타 먹는 제니스칼","091"],["동태탕 밀키트 650g 구성","098"],["도시락 샐러드용 올리브오일","080"],["인스타 공구 잡채호떡","044"],["반려견 간식","045"],["아귀찜","026"],["동태탕 650g","098"]]){
       await page.locator("#productSearch").fill(query);
       const link=page.locator('.catalog-card-button[href="product-s2h-'+expected+'.html"]');
       assert.equal(await link.count(),1,query);

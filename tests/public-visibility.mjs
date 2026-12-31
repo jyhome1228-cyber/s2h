@@ -77,7 +77,7 @@ for(const e of entities){
   const [first]=faq.mainEntity,product=schema['@graph'].find(o=>o['@type']==='Product');
   assert.equal(lead[1],esc(first.name));assert.equal(lead[2],esc(first.acceptedAnswer.text));
   assert.equal(product.description,first.acceptedAnswer.text);
-  assert.ok(!leads.has(product.description)&&s.includes('id="initial-product-story"')&&s.includes('product-answers.js?v=20261230-aeo1'));
+  assert.ok(!leads.has(product.description)&&s.includes('id="initial-product-story"')&&s.includes('product-answers.js?v=20261231-mag1'));
   assert.ok(s.includes('<meta name="description" content="'+esc(product.description)));
   leads.add(product.description);
  }

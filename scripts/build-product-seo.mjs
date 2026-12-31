@@ -1,3 +1,4 @@
+import {magazineFiles,renderMagazine,magazineRss} from './magazine.mjs';
 import {guides,vendorPage} from './vendor-guides.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -60,7 +61,7 @@ const replace=(s,needle,value)=>{assert.ok(s.includes(needle),'Template marker m
 function liveFirst(html){
  return replace(html,'</head>','<style>@media (scripting:enabled){#seoInitialProduct,#seoInitialBrand{display:none!important}}</style></head>');
 }
-const template=read('product-detail.html');
+const template=read('product-detail.html').replace(/<!--entry:start-->[\s\S]*?<!--entry:end-->/,'');
 function shareMeta(title,desc,image){
  return '<meta property="og:site_name" content="S2H CORPORATION"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:image:alt" content="'+esc(title)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(desc)+'"><meta name="twitter:image" content="'+esc(image)+'">';
 }
@@ -89,7 +90,7 @@ function page(p,showroom){
  assert.ok(html.includes('<h1>'+esc(p.name)+'</h1>')&&html.includes('href="'+url(p)+'"'));
  return liveFirst(html);
 }
-const brandTemplate=read('brand-showroom.html');
+const brandTemplate=read('brand-showroom.html').replace(/<!--entry:start-->[\s\S]*?<!--entry:end-->/,'');
 const profiles=JSON.parse(brandTemplate.split('const profiles=')[1].split(';const english=')[0]);
 function groupBrands(products,layout){
  const catalogOrder=new Map([...rows,...Object.values(layout.newProducts||{})].map((p,i)=>[p.id,i]));
@@ -172,6 +173,8 @@ function sourceIndex(items,groups){
   '- 경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호',
   '', '## 공동구매 가이드',
   link('공동구매 벤더사 비교와 셀러·브랜드 제휴 예시',guides[0]),
+  link('S2H 매거진','magazine.html'),link('식품 공구에서 간식과 밀키트 비교','magazine-food.html'),
+  link('뷰티 공구의 샘플 및 촬영 조건','magazine-beauty.html'),link('생활용품 공구와 실측','magazine-living.html'),
   link('인스타 공구 상품 소싱과 제휴 문의서 작성','instagram-sourcing.html'),link('공동구매 공급 견적과 배송비 포함 단가 비교','quote-calculator.html'),
   link('Choosing a group buying partner in Korea',guides[1]),link('如何选择韩国达人团购合作商',guides[2]),
   link('셀러 파트너 신청','seller.html'),link('인스타그램 공동구매 시작 방법과 준비 목록','seller-guide.html'),
@@ -238,16 +241,24 @@ const before=layoutCode.split('/* public-pages */')[1].split('/* end-pages */')[
 const prior=JSON.parse(before);
 const snapshot=json({products:ids,brands});
 fs.writeFileSync(path.join(out,'assets/catalog-layout.js'),replace(layoutCode,before,snapshot));
+const resolver=read('assets/resolve-entry.js').replace(/\/\* public-routes \*\/.*?\/\* end-routes \*\//,()=> '/* public-routes */'+snapshot+'/* end-routes */');
+fs.writeFileSync(path.join(out,'assets/resolve-entry.js'),resolver);
 let catalog=read('product.html');
 
 catalog=catalog.replace(/<noscript>[\s\S]*?<\/noscript>/,()=>'<noscript><p>공동구매 상품 목록</p><ul>'+products.map(p=>'<li><a href="'+filename(p)+'">'+esc(p.name)+'</a> · '+esc(seo.answerFor(p)?.hook||p.category)+'</li>').join('')+'</ul></noscript>');
 catalog=catalog.replace(/(<script[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,a,b,c)=>{const j=JSON.parse(b),list=j['@graph']?.find(x=>x['@type']==='ItemList');if(!list)return all;list.numberOfItems=products.length;list.itemListElement=products.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:url(p)}));return a+json(j)+c});
 fs.writeFileSync(path.join(out,'product.html'),catalog);
+const home=read('index.html');
+const header=home.match(/<header class="top">[\s\S]*?<\/header>/)[0].replace(' aria-current="page"','').replace('href="magazine.html"', 'href="magazine.html" aria-current="page"');
+const guard=home.match(/<script data-s2h-https>[\s\S]*?<\/script>/)[0];
+const magazine=renderMagazine(products,header,guard);
+for(const file of magazineFiles)fs.writeFileSync(path.join(out,file),magazine[file]);
+fs.writeFileSync(path.join(out,'rss.xml'),magazineRss(read('rss.xml')));
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(href=>{
  const path=new URL(href).pathname;
  return !/^\/(product-detail|brand-showroom|product-s2h-\d+|showroom-.+)\.html$/.test(path);
 });
-for(const file of guides)if(!urls.includes(origin+file))urls.push(origin+file);
+for(const file of [...guides,...magazineFiles])if(!urls.includes(origin+file))urls.push(origin+file);
 urls.push(...products.map(url),...Object.values(brands).map(p=>origin+p));
 assert.equal(new Set(urls).size,urls.length);
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n';
@@ -261,7 +272,7 @@ if(process.argv.includes('--sync')){
   assert.ok(path.basename(name)===name);
   if(fs.existsSync(name))assert.ok(read(name).includes('id="seoInitial'),'Refusing to replace a hand-written page');
  }
- for(const name of [...current,...guides,'llms.txt','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
+ for(const name of [...current,...guides,...magazineFiles,'rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
  for(const name of oldFiles){
   if(!current.has(name)&&path.basename(name)===name&&/^(product-s2h-\d+|showroom-.+)\.html$/.test(name)&&fs.existsSync(name)&&read(name).includes('id="seoInitial'))fs.unlinkSync(name);
  }
