@@ -81,7 +81,7 @@ export function renderMagazine(products,header,https){
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(preview)}">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="assets/s2h-base.css?v=20261126-10"><link rel="stylesheet" href="assets/s2h-responsive.css?v=20261208-r52"><link rel="stylesheet" href="assets/magazine.css?v=1">
-<script src="assets/s2h-traffic.js?v=20261230-geo2" async></script><script src="assets/s2h-motion.js?v=20261230-2" defer></script>
+<script src="assets/s2h-traffic.js?v=20261231-entry" async></script><script src="assets/s2h-motion.js?v=20261230-2" defer></script>
 </head><body class="journal"><a class="s2h-skip" href="#main-content">본문 바로가기</a>${header}
 <main id="main-content">${i?article(i):index}</main>
 <footer><strong>S2H CORPORATION</strong><nav>${href('magazine.html','매거진')}${href('seller.html','셀러 제휴')}${href('brand-partnership.html','브랜드 입점')}${href('contact.html','문의하기')}${href('privacy.html','개인정보처리방침')}</nav></footer>

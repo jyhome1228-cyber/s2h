@@ -47,5 +47,5 @@ test('both live panels include period controls, refresh and cache-busted assets'
  assert.equal((html.match(/data-traffic-period="day"/g)||[]).length,2);
  assert.equal((html.match(/data-traffic-refresh>/g)||[]).length,2);
  assert.equal((html.match(/data-channel-diagnosis/g)||[]).length,2);
- assert.match(html,/admin-traffic\.css\?v=20261230-geo2/);assert.match(html,/admin-traffic\.js\?v=20261231-compare/);
+ assert.match(html,/admin-traffic\.css\?v=20261230-geo2/);assert.match(html,/admin-traffic\.js\?v=20261231-audit/);
 });

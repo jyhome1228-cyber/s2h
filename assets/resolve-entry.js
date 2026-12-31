@@ -28,6 +28,23 @@
  for(const [k,v] of params)if(/^utm_(source|medium|campaign|content|term)$/.test(k))target.searchParams.append(k,v);
  if(params.get('s2h_preview')==='1')target.searchParams.set('s2h_preview','1');
  target.hash=location.hash;
+ // If this entry has already been upgraded from HTTP, carry only a supported category.
+ if(!navigator.globalPrivacyControl&&navigator.doNotTrack!=="1"&&window.doNotTrack!=="1"&&!params.has('utm_source')&&!params.has('s2h_preview')){
+   const sources={
+    gemini:["gemini.google.com"],google:["google.com","google.co.kr"],naver:["naver.com","naver.me"],
+    daum:["daum.net"],bing:["bing.com"],chatgpt:["chatgpt.com","openai.com"],
+    perplexity:["perplexity.ai"],claude:["claude.ai"],instagram:["instagram.com"],
+    youtube:["youtube.com","youtu.be"],facebook:["facebook.com"]
+  };
+   try{
+     const ref=new URL(document.referrer);
+     const upgraded=ref.protocol==='http:'&&['s2hcorp.com','www.s2hcorp.com'].includes(ref.hostname);
+     const relay=params.get('s2h_via');
+     const match=Object.entries(sources).find(([,domains])=>domains.some(d=>ref.hostname===d||ref.hostname.endsWith('.'+d)));
+     if(match)target.searchParams.set('s2h_via',match[0]);
+     else if(upgraded&&relay&&Object.hasOwn(sources,relay))target.searchParams.set('s2h_via',relay);
+   }catch{}
+ }
  window.S2HRedirecting=true;
  location.replace(target.href);
 })();

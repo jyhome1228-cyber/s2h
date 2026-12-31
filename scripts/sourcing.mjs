@@ -81,7 +81,7 @@ export function collectionPages({products,header,guard,answerFor}){
 <link rel="icon" href="favicon.svg"><link rel="alternate" type="application/rss+xml" title="S2H 공동구매 가이드" href="https://s2hcorp.com/rss.xml">
 <script type="application/ld+json">${safeJSON(graph)}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="assets/s2h-base.css?v=20261126-10"><link rel="stylesheet" href="assets/s2h-responsive.css?v=20261208-r52"><link rel="stylesheet" href="assets/sourcing.css?v=2">
-<script src="assets/s2h-traffic.js?v=20261230-geo2" async></script><script src="assets/s2h-motion.js?v=20261230-2" defer></script><script src="assets/catalog-layout.js?v=20261230-public" defer></script><script src="assets/catalog-search.js?v=1" defer></script><script src="assets/sourcing.js?v=2" defer></script>
+<script src="assets/s2h-traffic.js?v=20261231-entry" async></script><script src="assets/s2h-motion.js?v=20261230-2" defer></script><script src="assets/catalog-layout.js?v=20261230-public" defer></script><script src="assets/catalog-search.js?v=1" defer></script><script src="assets/sourcing.js?v=2" defer></script>
 </head><body class="sourcing"><a class="s2h-skip" href="#main-content">본문 바로가기</a>${header}
 <main id="main-content"><div class="source-intro"><a href="seller.html">S2H 셀러 파트너십</a><h1>${esc(g.heading)}</h1><p>${esc(g.summary)}</p></div>
 <nav aria-label="공구 상품 찾기" id="source-nav">${groups.map(x=>`<a href="${pathFor(x)}"${x===g?' aria-current="page"':''}>${x.label}</a>`).join('')}</nav>

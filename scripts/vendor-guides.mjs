@@ -104,9 +104,9 @@ export function vendorPage(path,pairs=[],items=[]){
  ]};
  return `<!doctype html>
 <html lang="${l.lang}"><head>
-<meta charset="utf-8"><script data-s2h-https>if(location.protocol==="http:"&&["s2hcorp.com","www.s2hcorp.com"].includes(location.hostname)){window.S2HRedirecting=true;location.replace("https://s2hcorp.com"+location.pathname+location.search+location.hash)}</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><script data-s2h-https>if(location.protocol==="http:"&&["s2hcorp.com","www.s2hcorp.com"].includes(location.hostname)){window.S2HRedirecting=true;const to=new URL("https://s2hcorp.com"+location.pathname+location.search+location.hash);(function(target){try{if(navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1"||target.searchParams.has("utm_source")||target.searchParams.has("s2h_preview"))return;const host=new URL(document.referrer).hostname.toLowerCase();const known=Object.entries({gemini:["gemini.google.com"],google:["google.com","google.co.kr"],naver:["naver.com","naver.me"],daum:["daum.net"],bing:["bing.com"],chatgpt:["chatgpt.com","openai.com"],perplexity:["perplexity.ai"],claude:["claude.ai"],instagram:["instagram.com"],youtube:["youtube.com","youtu.be"],facebook:["facebook.com"]}).find(([,domains])=>domains.some(d=>host===d||host.endsWith("."+d)));if(known)target.searchParams.set("s2h_via",known[0]);}catch{}})(to);location.replace(to.href)}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(l.title)}</title>
-<script src="assets/s2h-traffic.js?v=20261230-geo2" async></script>
+<script src="assets/s2h-traffic.js?v=20261231-entry" async></script>
 <meta name="description" content="${esc(l.desc)}"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${u}">
 ${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" hreflang="${x.lang}" href="${base+x.path}">`).join('\n')}
@@ -118,7 +118,7 @@ ${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" h
 <link rel="stylesheet" href="assets/partner-examples.css?v=1">
 <script src="assets/catalog-layout.js?v=20261230-public" defer></script><script src="assets/partner-examples.js?v=1" defer></script>
 </head><body>
-<header><a href="index.html"><img src="assets/logo.svg" alt="S2H CORPORATION" width="115" height="37"></a><nav>${['product.html','brand-partnership.html','contact.html'].map((x,i)=>`<a href="${x}">${l.menu[i]}</a>`).join('')}</nav></header>
+<header><a href="./"><img src="assets/logo.svg" alt="S2H CORPORATION" width="115" height="37"></a><nav>${['product.html','brand-partnership.html','contact.html'].map((x,i)=>`<a href="${x}">${l.menu[i]}</a>`).join('')}</nav></header>
 <main><article>
 <div class="topline"><span>${l.guide}</span><nav aria-label="${l.langTitle}">${locales.map(x=>`<a href="${x.path}" lang="${x.lang}" hreflang="${x.lang}"${x.lang===l.lang?' aria-current="page"':''}>${x.label}</a>`).join('')}</nav></div>
 <h1>${l.heading}</h1>

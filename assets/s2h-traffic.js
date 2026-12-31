@@ -7,15 +7,20 @@
   // An admin preview opts this tab out before any event is prepared. Strip the flag
   // from the address so sharing the visible URL never opts out a customer.
   const previewKey="s2h-preview-tab";
-  const previewEntry=new URLSearchParams(location.search).get("s2h_preview")==="1";
+  const params=new URLSearchParams(location.search);
+  const previewEntry=params.get("s2h_preview")==="1";
+  const relay=params.get("s2h_via");
+  if(params.has("s2h_via")||previewEntry){
+    try{
+      const clean=new URL(location.href);
+      clean.searchParams.delete("s2h_via");clean.searchParams.delete("s2h_preview");
+      history.replaceState(history.state,"",clean.pathname+clean.search+clean.hash);
+    }catch{}
+  }
   let preview=previewEntry;
   try{
     if(previewEntry)window.sessionStorage.setItem(previewKey,"1");
     preview=preview||window.sessionStorage.getItem(previewKey)==="1";
-    if(previewEntry){
-      const clean=new URL(location.href);clean.searchParams.delete("s2h_preview");
-      history.replaceState(history.state,"",clean.pathname+clean.search+clean.hash);
-    }
   }catch{}
   if(preview){window.S2HEntrySource=()=>"unknown";return}
   const optOut=()=>navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1";
@@ -34,6 +39,16 @@
   try {ref=new URL(document.referrer).hostname.toLowerCase()} catch {}
   const matches=d=>ref===d||ref.endsWith("."+d);
   const internal=matches("s2hcorp.com");
+  const tagged=!!params.get("utm_source")?.trim();
+  // Only entry redirects may start a visit in a storage-blocked tab on a same-site referrer.
+  let migrated=false;
+  if(internal){
+    try{
+      const prior=new URL(document.referrer);
+      migrated=prior.protocol==="http:"||["/product-detail.html","/brand-showroom.html","/index.php","/bbs/content.php","/bbs/board.php","/bbs/write.php"].includes(prior.pathname);
+    }catch{}
+  }
+  const carried=migrated&&relay&&Object.hasOwn(sources,relay)?relay:null;
   function identify(){
     const tag=new URLSearchParams(location.search).get("utm_source")?.trim().toLowerCase().replace(/-/g,"_");
     const aliases={ig:"instagram",insta:"instagram",instagram_stories:"instagram",instagram_reels:"instagram",
@@ -44,6 +59,7 @@
     if(tag)for(const [name,domains] of Object.entries(sources)){
       if(domains.some(d=>tag===d||tag.endsWith("."+d)))return name;
     }
+    if(carried)return carried;
     if(internal)return "unknown";
     for(const [name,domains] of Object.entries(sources))if(domains.some(matches))return name;
     return ref?"other":"direct";
@@ -87,8 +103,13 @@
     let historyType;
     try{historyType=performance.getEntriesByType("navigation")[0]?.type}catch{}
     // When session storage is unavailable only an external/direct landing starts a visit.
-    const first=storage?last!==today:!internal&&historyType!=="reload"&&historyType!=="back_forward";
-    const channel=last===today&&allowed.has(saved)?saved:identify();
+    const first=storage?last!==today:(!internal||(migrated&&(tagged||!!carried)))&&historyType!=="reload"&&historyType!=="back_forward";
+    // The first visit of a tab/day stays unique. A later external entry can identify an
+    // inquiry without retroactively moving or adding a visit.
+    const incoming=identify();
+    const attributed=tagged&&(Object.hasOwn(sources,incoming)||incoming==="other");
+    const reentry=historyType!=="reload"&&historyType!=="back_forward"&&(!!carried||(attributed&&migrated)||(!internal&&(attributed||!!ref)));
+    const channel=last===today&&allowed.has(saved)&&!reentry?saved:incoming;
     window.S2HEntrySource=()=>optOut()?"unknown":channel;
     function readPending(){
      try{

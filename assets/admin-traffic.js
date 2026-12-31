@@ -246,7 +246,7 @@
       lastSync=Date.now();
       cache={uid,visits,sources:acq,today,result};
       render(today,result.daily);showHistory(result,!!acq);showDiagnosis(today,result.daily,visits,acq);
-      window.S2HAcquisitionAdmin?.update(acq?.docs,today,full);
+      window.S2HAcquisitionAdmin?.update(acq?.docs,today,full,result.daily,visits.docs);
     }catch(e){
       if(run!==generation)return;
       const message=e.code==="permission-denied"?"방문 기록 조회 권한이 없습니다.":"방문 기록 조회 실패 · 연결 상태를 확인해 주세요.";

@@ -37,7 +37,7 @@ try {
       const now=Date.now(),ts={toMillis:()=>now};
       const event=(id,kind,createdAt=ts)=>({id,data:()=>({kind,createdAt})});
       if(ref?.name==="inquiries")return {docs:["셀러 협업","상품 문의","브랜드 제휴","기타 문의"].map(type=>({data:()=>({kind:"contact",fields:{entryChannel:"naver",type}})}))};
-      if(ref?.name==="visitEvents")return {docs:[event("older","visit",new Date(now).toISOString()),event("v2_"+"a".repeat(32),"visit"),event("p","pageview")]};
+      if(ref?.name==="visitEvents")return {docs:[event(window.innerWidth<600?"older":"v2_"+"f".repeat(32),"visit",new Date(now).toISOString()),event("v2_"+"a".repeat(32),"visit"),event("p","pageview")]};
       if(ref?.name==="acquisitionEvents")return {docs:["a","b"].map(c=>({id:"a2_"+c.repeat(32),data:()=>({channel:"naver",createdAt:ts})}))};
       return {docs:[]};
     }};
@@ -292,7 +292,25 @@ try {
      const sourceRow=panel.locator("#acquisition-rows tr").filter({hasText:"네이버"});
      await sourceRow.waitFor();
      assert.deepEqual((await sourceRow.locator("td").allInnerTexts()).slice(-2),["2","1"]);
+     const picker=panel.locator("#acquisition-period + .admin-select-wrap");
+     for(const [period,label] of [["last7","최근 7일"],["last28","최근 28일"],["month","이번 달"]]){
+      await picker.locator(".admin-select-trigger").click();
+      await picker.getByRole("option",{name:label,exact:true}).click();
+      assert.equal(await panel.locator("#acquisition-period").inputValue(),period);
+      await panel.locator("#acquisition-check").waitFor({state:"visible"});
+      const summary=await panel.locator("#acquisition-check").innerText();
+      assert.match(summary,/전체 방문 3회.*검색·AI·SNS 2건/);
+      // Test both an unpairable legacy ID and a current visit known to lack its source.
+      if(width<600)assert.doesNotMatch(summary,/경로 기록이 없는 방문/);
+      else assert.match(summary,/경로 기록이 없는 방문 1회/);
+     }
      await panel.locator("#share-channel").selectOption("blog");
+     for(const [post,file] of [["payout","commission-calculator.html"],["begin","seller-guide.html"],["apply","seller.html"],["categories","category-guide.html"]]){
+      await panel.locator("#share-post").selectOption(post);
+      const url=new URL(await panel.locator("#share-url").inputValue());
+      assert.equal(url.pathname,"/"+file);
+      assert.equal(url.searchParams.get("utm_source"),"naver_blog");
+     }
      await panel.locator("#share-post").selectOption("meals");
      assert.match(await panel.locator("#share-url").inputValue(),/sourcing-meals\.html\?utm_source=naver_blog/);
      await panel.locator("#share-post").selectOption("compare");

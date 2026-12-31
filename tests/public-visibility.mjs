@@ -12,6 +12,7 @@ assert.deepEqual(new Set(entities),new Set(urls.filter(u=>/^https:\/\/s2hcorp.co
 assert.ok(!listed.has(origin+'terms.html')&&read('terms.html').includes('content="noindex,follow"'));
 assert.ok(read('admin/index.html').includes('content="noindex,nofollow"'));
 assert.ok(!read('admin/index.html').includes('s2h-traffic.js?'));
+const httpsGuard=read('index.html').match(/<script data-s2h-https>.*?<\/script>/)[0];
 for(const u of urls){
  assert.ok(u.startsWith(origin)&&!u.includes('?')&&!u.includes('#')&&!u.includes('/admin/'),u);
  const file=decodeURIComponent(u.slice(origin.length))||'index.html';
@@ -28,6 +29,7 @@ for(const u of urls){
   assert.equal(head.split('"'+tag+'"').length,2,file+' '+tag);
  }
  assert.equal(head.split('assets/s2h-traffic.js?').length,2,file);
+ assert.ok(head.includes(httpsGuard)&&head.includes('assets/s2h-traffic.js?v=20261231-entry'),file);
  assert.ok(head.includes('data-s2h-https')&&head.indexOf('data-s2h-https')<head.indexOf('assets/s2h-traffic.js?'),file);
  assert.ok(head.includes('application/rss+xml'),file);
  const schema=[...head.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
@@ -37,7 +39,8 @@ for(const u of urls){
   const link=new URL(href,u);
   if(link.origin+'/'!==origin)continue;
   link.hash='';link.search='';
-  const target=link.href===origin+'index.html'?origin:link.href;
+  assert.notEqual(link.pathname,'/index.html',file+' should link to the canonical home');
+  const target=link.href;
   if(/\/(product-s2h-|showroom-)/.test(link.pathname))assert.ok(listed.has(target),file+' stale product or brand link '+target);
   if(listed.has(target))linked.add(target);
  }

@@ -7,10 +7,10 @@ import {createRequire} from 'node:module';
 const source=fs.readFileSync('assets/s2h-traffic.js','utf8');
 const tab=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
 function open(opts={}){
- const calls=[],timers=[],listeners={},navigator=opts.navigator||{};
+ const calls=[],replaced=[],timers=[],listeners={},navigator=opts.navigator||{};
  const window={addEventListener:(type,cb)=>listeners[type]=cb,get sessionStorage(){if(opts.blocked)throw Error('blocked');return opts.storage}};
- const ctx={window,document:{referrer:opts.ref||'',prerendering:opts.prerender,addEventListener:window.addEventListener},
-  location:{hostname:'s2hcorp.com',pathname:opts.path||'/',search:opts.search||''},crypto:webcrypto,
+ const ctx={window,history:{state:null,replaceState:(_,__,path)=>replaced.push(path)},document:{referrer:opts.ref||'',prerendering:opts.prerender,addEventListener:window.addEventListener},
+  location:{hostname:'s2hcorp.com',href:'https://s2hcorp.com'+(opts.path||'/')+(opts.search||'')+'#top',pathname:opts.path||'/',search:opts.search||''},crypto:webcrypto,
   navigator,URL,URLSearchParams,console:{debug(){}},performance:{getEntriesByType:()=>[{type:opts.type||'navigate'}]},
   setTimeout:f=>{timers.push(f);return timers.length},fetch:async(u,o)=>{
    assert.equal(o.keepalive,true);assert.equal(o.credentials,'omit');assert.equal(o.referrerPolicy,'no-referrer');
@@ -18,7 +18,7 @@ function open(opts={}){
    return opts.fetch?opts.fetch(u,o):{ok:true};
   }};
  const run=()=>vm.runInNewContext(source,ctx);run();
- return {calls,timers,listeners,run,window};
+ return {calls,replaced,timers,listeners,run,window};
 }
 const tick=()=>new Promise(r=>setImmediate(r));
 const first=tab(),a=open({storage:first,ref:'https://gemini.google.com/private?query=private'});
@@ -98,7 +98,7 @@ for(const [tag,expected] of [["IG","instagram"],["l.instagram.com","instagram"],
 const redirect=fs.readFileSync("index.html","utf8").match(/<script data-s2h-https>(.*?)<\/script>/)[1];
 for(const [protocol,hostname,expected] of [["http:","s2hcorp.com",1],["http:","www.s2hcorp.com",1],["https:","s2hcorp.com",0],["http:","localhost",0]]){
  const urls=[],window={};
- vm.runInNewContext(redirect,{window,location:{protocol,hostname,pathname:"/seller.html",search:"?utm_source=instagram",hash:"#seller-faq",replace:v=>urls.push(v)}});
+ vm.runInNewContext(redirect,{window,URL,document:{referrer:""},navigator:{},location:{protocol,hostname,pathname:"/seller.html",search:"?utm_source=instagram",hash:"#seller-faq",replace:v=>urls.push(v)}});
  assert.equal(urls.length,expected);
  if(expected){assert.equal(urls[0],"https://s2hcorp.com/seller.html?utm_source=instagram#seller-faq");vm.runInNewContext(source,{window})}
 }
@@ -109,3 +109,56 @@ assert.equal(open({storage:preview,ref:"https://s2hcorp.com/index.html",path:"/s
 assert.equal(open({storage:tab(),ref:"https://www.google.com",path:"/sourcing.html"}).calls[0].length,3);
 assert.equal(open({blocked:true,search:"?s2h_preview=1"}).calls.length,0);
 console.log("Admin preview tabs excluded, normal public tabs still counted.");
+
+const legacy=fs.readFileSync('assets/resolve-entry.js','utf8');
+function jump(code,href,ref='',navigator={}){
+ const window={},location=new URL(href);let dest;
+ location.replace=h=>{dest=h};
+ vm.runInNewContext(code,{window,location,document:{referrer:ref},navigator,URL,URLSearchParams});
+ return dest&&new URL(dest);
+}
+const base='https://s2hcorp.com';
+for(const [path,ref,final,channel] of [
+ ['/product-detail.html?id=98','https://chatgpt.com/','/product-s2h-098.html','chatgpt'],
+ ['/brand-showroom.html?brand=NGT','https://search.naver.com/','/showroom-NGT.html','naver'],
+ ['/bbs/content.php?co_id=company','https://www.google.co.kr/','/company.html','google'],
+ ['/index.php','https://gemini.google.com/','/','gemini'],
+ ['/bbs/board.php?bo_table=product&wr_id=222','https://www.bing.com/','/product-s2h-077.html','bing']
+]){
+ const previous=base+path;
+ const dest=jump(legacy,previous,ref+'?q=private');
+ assert.equal(dest.href,base+final+'?s2h_via='+channel);
+ for(const opts of [{storage:tab()},{blocked:true}]){
+  const entry=open({...opts,ref:previous,path:dest.pathname,search:dest.search});
+  assert.equal(entry.calls[0][2].update.fields.channel.stringValue,channel);
+  assert.equal(entry.replaced[0],final+'#top');
+  assert.ok(!JSON.stringify(entry.calls).includes('private'));
+ }
+}
+const old=base+'/product-detail.html?id=98';
+const http=old.replace('https:','http:');
+const up=jump(redirect,http,'https://www.google.co.kr/private');
+assert.equal(up.href,old+'&s2h_via=google');
+assert.equal(jump(legacy,up.href,http).search,'?s2h_via=google');
+assert.equal(jump(legacy,old+'&utm_source=naver_blog&utm_medium=referral#x','https://chatgpt.com/').href,base+'/product-s2h-098.html?utm_source=naver_blog&utm_medium=referral#x');
+for(const privacy of [{globalPrivacyControl:true},{doNotTrack:'1'}]){
+ assert.equal(jump(legacy,old,'https://chatgpt.com/',privacy).search,'');
+ assert.equal(jump(redirect,http,'https://chatgpt.com/',privacy).search,'?id=98');
+}
+assert.equal(jump(legacy,old+'&s2h_preview=1','https://chatgpt.com/').search,'?s2h_preview=1');
+assert.equal(jump(legacy,old,'https://fakechatgpt.com/').search,'');
+assert.equal(jump(legacy,base+'/product-detail.html?id=9999','https://chatgpt.com/'),undefined);
+assert.equal(open({blocked:true,ref:old}).calls[0].length,1);
+assert.equal(open({blocked:true,ref:old,search:'?s2h_via=chatgpt',type:'reload'}).calls[0].length,1);
+assert.equal(open({storage:tab(),ref:base+'/seller.html',search:'?s2h_via=chatgpt'}).window.S2HEntrySource(),'unknown');
+assert.equal(open({storage:tab(),search:'?s2h_via=chatgpt'}).window.S2HEntrySource(),'direct');
+assert.equal(open({storage:tab(),ref:old,search:'?s2h_via=chatgpt&utm_source=ig'}).window.S2HEntrySource(),'instagram');
+const returning=tab();
+open({storage:returning,ref:'https://www.google.com/'});
+await tick();
+const later=open({storage:returning,ref:old,search:'?s2h_via=chatgpt'});
+assert.equal(later.calls[0].length,1);
+assert.equal(later.window.S2HEntrySource(),'chatgpt');
+await tick();
+assert.equal(open({storage:returning,ref:base+'/product.html'}).window.S2HEntrySource(),'chatgpt');
+console.log('Legacy entries, source handoff, privacy, blocked storage and same-day re-entry passed.');
