@@ -3,16 +3,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - 'company.html'
-      - 'product.html'
-      - 'seller.html'
-      - 'brand.html'
-      - 'brand-partnership.html'
-      - 'contact.html'
-      - 'seller-guide.html'
-      - 'category-guide.html'
-      - 'faq.html'
+      # Public entry pages live at the root. The script filters by canonical sitemap URL.
+      - '*.html'
       - 'sitemap.xml'
       - '5b1ed49791c49684fd67122808c98214.txt'
       - 'scripts/indexnow.mjs'

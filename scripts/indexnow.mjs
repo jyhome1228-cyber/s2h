@@ -17,6 +17,13 @@ for (const url of entities) {
 const urls = [...paths.map(p=>origin+p),...entities];
 // Use the push diff to avoid resubmitting unchanged product and magazine URLs.
 // For a manual full refresh the verified public manifest is still available.
+function changedEntries(changed){
+ const selected=urls.filter(u=>changed.has(decodeURIComponent(new URL(u).pathname.slice(1))||'index.html'));
+ if(selected.length)return selected;
+ // A sitemap/key refresh may need the full manifest. Templates, private pages and
+ // workflow-only edits must not trigger another submission of the entire site.
+ return changed.has('sitemap.xml')||changed.has(key+'.txt')?null:[];
+}
 function publishedChanges(){
  if(process.env.GITHUB_EVENT_NAME!=='push'||!process.env.GITHUB_EVENT_PATH)return null;
  const {before,after}=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));
@@ -25,8 +32,7 @@ function publishedChanges(){
  try{
   try{git('cat-file','-e',before+'^{commit}')}catch{git('fetch','--no-tags','--depth=1','origin',before)}
   const changed=new Set(git('diff','--name-only','-z',before,after,'--').split('\0'));
-  const candidates=urls.filter(u=>changed.has(decodeURIComponent(new URL(u).pathname.slice(1))||'index.html'));
-  return candidates.length?candidates:null;
+  return changedEntries(changed);
  }catch{console.log('Push diff unavailable. Checking full manifest.');return null}
 }
 const batch=publishedChanges();
@@ -72,7 +78,17 @@ if(process.argv.includes('--test')){
   assert.equal(fs.readFileSync(key+'.txt','utf8').trim(),key);
   assert.equal(new Set(urls).size,urls.length);
   assert.ok(urls.every(url=>new URL(url).origin===new URL(origin).origin&&!url.includes('/admin/')));
-  console.log('IndexNow public URL list and key verified');process.exit(0);
+  assert.deepEqual(changedEntries(new Set(['admin/index.html','privacy.html','404.html','product-detail.html','brand-showroom.html','terms.html','scripts/indexnow.mjs','.github/workflows/indexnow.yml'])),[]);
+  assert.deepEqual(changedEntries(new Set(['sitemap.xml'])),null);
+  assert.deepEqual(changedEntries(new Set(['index.html'])),[origin]);
+  for(const url of urls){
+    const file=decodeURIComponent(new URL(url).pathname.slice(1))||'index.html';
+    assert.deepEqual(changedEntries(new Set([file,'admin/index.html'])),[url]);
+  }
+  console.log('Verified every public IndexNow entry, key and exclusions');process.exit(0);
+}
+if(!submitUrls.length){
+  console.log('No changed public entry pages. No notification sent.');process.exit(0);
 }
 for(let attempt=1;;attempt++){
   try{await ready();break;}catch(error){if(attempt===12)throw error;console.log('Waiting for verified live deployment ('+attempt+'/12)');await new Promise(resolve=>setTimeout(resolve,30000));}
