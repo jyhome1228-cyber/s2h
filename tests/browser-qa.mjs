@@ -47,6 +47,11 @@ try {
   await context.route("**/*", async route => {
    const u = new URL(route.request().url());
    if(u.origin===new URL(base).origin && u.pathname.endsWith("/assets/inquiry-api.js"))return route.fulfill({status:200,contentType:"application/javascript",body:"/* Offline fixture installed by test */"});
+   // Force the catalog data to arrive before the deferred layout script at tablet width.
+   if(width===768 && u.pathname.endsWith("/assets/catalog-layout.js") &&
+      /\/(?:showroom-NGT|product-s2h-013|brand-showroom|product-detail)\.html$/.test(new URL(route.request().frame().url()).pathname)){
+    await new Promise(resolve=>setTimeout(resolve,300));
+   }
    if(u.origin===new URL(base).origin) return route.continue();
    if(u.pathname.endsWith("/jszip.min.js"))return route.fulfill({status:200,contentType:"application/javascript",body:"/* No download in smoke checks */"});
    if(route.request().resourceType()==="image")return route.fulfill({status:200,contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480"><rect width="480" height="480" fill="#edf6f8"/></svg>'});
