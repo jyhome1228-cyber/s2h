@@ -1,12 +1,15 @@
+import {samples,referenceLinks} from './partner-examples.mjs';
 const base="https://s2hcorp.com/";
 const locales=[
  {
   path:"vendor-guide.html",lang:"ko",label:"한국어",og:"ko_KR",
-  title:"공동구매 벤더사 추천받기 전 확인할 5가지와 문의 예시 | S2H",
-  desc:"인스타그램 공구를 준비하는 셀러와 상품을 공급하는 브랜드를 위한 벤더사 비교표입니다. 공급가, 물류, 반품, 정산 조건을 묻는 방법과 제휴 문의 예시를 확인하세요.",
-  heading:"공동구매 벤더사를 추천받았다면 무엇부터 비교할까요?",
-  intro:"같은 상품과 수량을 기준으로 공급가, 배송비, 반품 부담, 정산일을 비교하세요. 촬영부터 판매 종료 후 고객 문의까지 누가 맡을지 정해 두면 브랜드와 셀러가 같은 조건으로 일할 수 있습니다.",
-  about:"에스투에이치 코퍼레이션(S2H)은 국내 브랜드·제조사와 셀러를 연결하는 공동구매 벤더사입니다. 상품 소싱, 인플루언서 매칭과 판매 운영을 지원하며 물류·결제·정산 범위는 상품별로 협의합니다.",
+  title:"공동구매 벤더사 추천 기준과 식품·리빙 제휴 방법 | S2H",
+  desc:"식품·생활용품 인스타 공구를 준비하는 셀러와 브랜드를 위해 S2H의 실제 상품, 소싱 방법, 최소 수량과 정산일 등 벤더사 비교 기준 5가지를 정리했습니다.",
+  heading:"공동구매 벤더사 추천, 내 채널에는 어디가 맞을까요?",
+  intro:"식품이나 생활용품을 인스타그램에서 소개하려면 샘플을 받아 촬영할 수 있는지, 주문이 적어도 출고할 수 있는지, 반품은 누가 맡는지부터 확인하세요.",
+  about:"S2H(에스투에이치 코퍼레이션)는 국내 브랜드와 인플루언서를 연결하는 공동구매 벤더사입니다. 셀러에게는 채널에 맞는 상품을 제안하고, 브랜드와는 셀러 매칭부터 판매 구성과 출고 일정을 협의합니다.",
+  qa:[["어떤 셀러에게 S2H가 잘 맞나요?","집밥 릴스에 어울리는 밀키트나 살림 계정에서 직접 써 볼 생활용품을 찾는 셀러가 상담할 수 있습니다. 판매할 제품을 정하지 못했다면 반응이 좋았던 게시물 한 개와 팔로워가 자주 묻는 질문을 보내 주세요. 담당자가 제안할 상품과 일정을 검토합니다."],["첫 공구라 주문이 적을 것 같은데 소량으로 진행할 수 있나요?","S2H의 최소 수량은 상품과 구성에 따라 협의합니다. 예상 주문이 20건이라면 20건 기준의 견적과 그보다 적을 때의 출고 가능 여부를 함께 물어보세요. 20건은 문의 예시이며 실제 진행 기준은 담당자에게 확인해야 합니다."],["브랜드가 인플루언서 공동구매 운영을 맡기려면 어떻게 하나요?","대표 상품 한 가지의 공급 가능 수량, 판매 구성, 출고 마감 시간과 고객층을 보내 주세요. S2H가 채널 적합성을 검토하고 촬영 자료 준비, 주문 처리, 교환·반품과 정산의 담당 범위를 협의합니다."]],
+  go:["셀러 제휴 신청","브랜드 입점 제안","인스타 공구 상품 소싱","회사 정보 확인"],
   menu:["상품 찾기","브랜드 입점","제휴 문의"],langTitle:"언어 선택",guide:"공동구매 제휴 가이드",
   compare:"벤더사 비교표",columns:["비교 항목","담당자에게 물어볼 질문","비교할 자료"],
   rows:[
@@ -27,11 +30,13 @@ const locales=[
  },
  {
   path:"vendor-guide-en.html",lang:"en",label:"English",og:"en_US",
-  title:"How to choose a group buying partner in Korea | S2H",
-  desc:"Compare Korean group buying vendors for creator campaigns. Review sourcing, pricing, shipping, returns and settlement with sample inquiries for brands and sellers.",
-  heading:"How do you choose a group buying partner in Korea?",
-  intro:"Get a quote for the same product, quantity and delivery address from each vendor. Compare shipping costs, responsibility for returns and payout dates. Agree on who will produce content and handle customer questions after the sale.",
-  about:"S2H Corporation connects brands and manufacturers with sellers and creators in Korea. S2H helps source products, match creators and coordinate group buying campaigns. The parties agree on logistics, payments and settlement for each product.",
+  title:"Korean Instagram group buying vendor for brands and creators | S2H",
+  desc:"Compare Korean group buying vendors and explore S2H’s food, home and beauty catalog. Check sample timing, minimum orders, shipping and settlement before a campaign.",
+  heading:"How can I source products for an Instagram group buy in Korea?",
+  intro:"S2H Corporation is a Korean group buying vendor. We help Instagram creators source products and match brands with sellers for campaigns in Korea. Start with a sample request or a product proposal.",
+  about:"Ask each vendor to quote the same pack size and delivery destination. Compare total shipping costs, who handles returns and when the seller receives payment. S2H agrees on those terms for each campaign.",
+  qa:[["Can a creator ask for a small first run?","Yes. Send S2H a channel link, audience profile, estimated orders and launch window. Ask for the minimum quantity per option and whether orders below that threshold can ship. Availability and pricing depend on the product."],["What should a brand send to reach Korean creators?","Share one product sheet, stock by option, a sample date, shipping restrictions and the audience you want to reach. S2H reviews the potential match, then discusses campaign responsibilities. Confirm the supported delivery area before advertising a launch."]],
+  go:["Creator application (KO)","Brand proposal (KO)","Sourcing guide (KO)","Company details (KO)"],
   menu:["Products","For brands","Contact"],langTitle:"Language",guide:"Group buying in Korea",
   compare:"Vendor comparison checklist",columns:["Topic","Ask the vendor","Request"],
   rows:[
@@ -52,11 +57,13 @@ const locales=[
  },
  {
   path:"vendor-guide-zh.html",lang:"zh-Hans",label:"简体中文",og:"zh_CN",
-  title:"如何选择韩国达人团购合作商 | S2H",
-  desc:"品牌方、制造商和卖家如何在韩国开展达人团购？了解选品、供货价、发货、退换货和结算方式，并参考两份合作咨询示例。",
-  heading:"在韩国做达人团购，怎样选择合作商？",
-  intro:"先按相同的产品、数量和收货地址询价，再比较运费、退货费用和结算日期。开团前还要确认谁负责拍摄内容，以及销售结束后由谁处理客户咨询。",
-  about:"S2H Corporation 在韩国为品牌方、制造商、卖家和内容创作者提供团购合作服务，包括选品、达人匹配和销售运营支持。物流、收款和结算的具体分工按产品协商。",
+  title:"韩国达人团购选品与品牌对接｜韩国团购服务商 S2H",
+  desc:"S2H 为韩国市场的品牌和 Instagram 达人提供团购选品、渠道匹配和运营支持。对比食品、家居与美妆商品，了解样品、起订量、发货及结算条件。",
+  heading:"在韩国做达人团购，去哪里选品、找合作商？",
+  intro:"S2H Corporation 是一家韩国团购服务商，协助 Instagram 达人挑选商品，也为希望进入韩国团购渠道的品牌寻找合适的合作达人。",
+  about:"选择合作商时，请用相同的商品规格、数量和收货地区询价。除供货价外，还要核对样品到货时间、运费、售后责任和结算日期。具体分工由双方按商品协商。",
+  qa:[["第一次做团购，可以先咨询小批量供货吗？","可以向 S2H 提供账号链接、粉丝偏好、预计订单量和计划开团时间。请按规格确认起订量、未达起订量时的处理方式和样品费用。是否可以小批量发货取决于具体商品。"],["品牌方想在韩国找团购达人，需要准备什么？","请先提供一款主打商品的规格、供货条件、可用库存、样品寄送日期及目标客群。S2H 将评估销售渠道，再与品牌方商定素材使用权限、配送范围、退换货和结算方式。"]],
+  go:["达人合作（韩文）","品牌入驻（韩文）","选品指南（韩文）","公司信息（韩文）"],
   menu:["查看商品","品牌合作","联系我们"],langTitle:"选择语言",guide:"韩国团购合作指南",
   compare:"团购合作商对比清单",columns:["项目","需要询问的问题","建议索取的资料"],
   rows:[
@@ -78,12 +85,13 @@ const locales=[
 ];
 export const guides=locales.map(l=>l.path);
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-export function vendorPage(path){
+export function vendorPage(path,pairs=[]){
  const l=locales.find(x=>x.path===path),u=base+path,img=base+'assets/social-preview-blue.png?v=20261217';
  const schema={'@context':'https://schema.org','@graph':[
   {'@type':'WebPage','@id':u+'#webpage',name:l.title,url:u,description:l.desc,inLanguage:l.lang,isPartOf:{'@id':base+'#website'},mainEntity:{'@id':u+'#guide'}},
-  {'@type':'Article','@id':u+'#guide',headline:l.heading,inLanguage:l.lang,description:l.desc,mainEntityOfPage:{'@id':u+'#webpage'},author:{'@id':base+'#organization'},publisher:{'@id':base+'#organization'},articleSection:[l.compare,l.exampleTitle,l.sample]},
-  {'@type':'Organization','@id':base+'#organization',name:'S2H CORPORATION',url:base,email:'s2hcorp@naver.com',logo:base+'assets/logo.svg'},
+  {'@type':'Article','@id':u+'#guide',headline:l.heading,inLanguage:l.lang,description:l.desc,mainEntityOfPage:{'@id':u+'#webpage'},author:{'@id':base+'#organization'},publisher:{'@id':base+'#organization'},mentions:referenceLinks(pairs),about:[{'@id':base+'seller.html#service'},{'@id':base+'brand-partnership.html#service'}],articleSection:[l.compare,l.exampleTitle,l.sample]},
+  {'@type':'FAQPage','@id':u+'#questions',inLanguage:l.lang,mainEntity:l.qa.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
+  {'@type':'Organization',legalName:'주식회사 에스투에이치 코퍼레이션',alternateName:['S2H','에스투에이치 코퍼레이션'],telephone:'+82-1800-5112','@id':base+'#organization',name:'S2H CORPORATION',url:base,email:'s2hcorp@naver.com',logo:base+'assets/logo.svg'},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'S2H',item:base},{'@type':'ListItem',position:2,name:l.guide,item:u}]}
  ]};
  return `<!doctype html>
@@ -99,14 +107,17 @@ ${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" h
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(l.title)}"><meta name="twitter:description" content="${esc(l.desc)}"><meta name="twitter:image" content="${img}">
 <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="assets/vendor-guide.css?v=1">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+<link rel="stylesheet" href="assets/partner-examples.css?v=1">
+<script src="assets/catalog-layout.js?v=20261230-public" defer></script><script src="assets/partner-examples.js?v=1" defer></script>
 </head><body>
 <header><a href="index.html"><img src="assets/logo.svg" alt="S2H CORPORATION" width="115" height="37"></a><nav>${['product.html','brand-partnership.html','contact.html'].map((x,i)=>`<a href="${x}">${l.menu[i]}</a>`).join('')}</nav></header>
 <main><article>
 <div class="topline"><span>${l.guide}</span><nav aria-label="${l.langTitle}">${locales.map(x=>`<a href="${x.path}" lang="${x.lang}" hreflang="${x.lang}"${x.lang===l.lang?' aria-current="page"':''}>${x.label}</a>`).join('')}</nav></div>
 <h1>${l.heading}</h1>
 <div class="intro"><p>${l.intro}</p><p>${l.about}</p></div>
-${l.lang==="ko"?`<aside><h3>어떤 셀러가 S2H에 문의하면 좋을까요?</h3><p>인스타그램에서 식품·건강식품·뷰티·생활·리빙·패션·반려동물 상품을 소개하고 싶고, 상품 제안부터 판매 운영까지 함께 논의할 파트너를 찾는 셀러에게 적합합니다. 촬영할 제품을 아직 고르지 못했다면 <a href="instagram-sourcing.html">인스타 공구 상품 소싱 가이드</a>에서 채널에 맞는 질문을 골라 보세요. <a href="sourcing.html">공구 상품 찾기</a>에서 후보를 세 가지까지 골라 공급 조건을 문의할 수 있습니다.</p></aside>`:""}
-${l.lang==='en'?`<aside><h3>Which products fit a Korean creator campaign?</h3><p>For a cooking channel, compare <a hreflang="ko" href="sourcing-meals.html">meal kits and side dishes</a> by portion and dispatch date. For a beauty creator, check <a hreflang="ko" href="sourcing-beauty.html">devices and cosmetics</a> for demo samples and video usage rights. Shortlist up to three items in the <a hreflang="ko" href="sourcing.html">Korean catalog</a> and ask S2H about supply terms for your audience and launch date.</p></aside>`:l.lang==='zh-Hans'?`<aside><h3>想在韩国找达人做团购，怎样选品？</h3><p>美食账号可以先比较<a hreflang="ko" href="sourcing-meals.html">半成品菜和配菜</a>的每份用量和发货时间。美妆账号可从<a hreflang="ko" href="sourcing-beauty.html">美容仪和护肤品</a>入手，先确认样品和视频使用权限。在<a hreflang="ko" href="sourcing.html">韩文选品页</a>最多可选三款商品，再向 S2H 提交销售渠道、目标客群和计划开团时间，咨询供货条件。</p></aside>`:''}
+<div class="vendor-answers" id="questions"><nav>${['seller.html','brand-partnership.html','instagram-sourcing.html','company.html#company-details'].map((href,i)=>`<a href="${href}" hreflang="ko">${l.go[i]}</a>`).join('')}</nav>
+${l.qa.map(([q,a])=>`<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}</div>
+${samples(pairs,l.lang)}
 <section id="comparison"><h2>${l.compare}</h2>
 <table><thead><tr>${l.columns.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead>
 <tbody>${l.rows.map(([t,q,a])=>`<tr><th scope="row">${t}</th><td>${q}</td><td>${a}</td></tr>`).join('\n')}</tbody></table>

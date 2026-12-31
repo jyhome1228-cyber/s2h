@@ -1,7 +1,15 @@
-User-agent: *
-Allow: /
-Disallow: /s2h/admin/
-Disallow: /s2h/backend/
+User-agent: OAI-SearchBot
 Disallow: /admin/
 Disallow: /backend/
+Disallow: /s2h/admin/
+Disallow: /s2h/backend/
+Allow: /
+
+User-agent: *
+Disallow: /admin/
+Disallow: /backend/
+Disallow: /s2h/admin/
+Disallow: /s2h/backend/
+Allow: /
+
 Sitemap: https://s2hcorp.com/sitemap.xml

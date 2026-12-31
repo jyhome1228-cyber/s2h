@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import {sourceFiles} from './sourcing.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -14,6 +15,22 @@ for (const url of entities) {
   assert.ok(source.includes('<link rel="canonical" href="'+url+'">')&&source.includes('id="seoInitial'));
 }
 const urls = [...paths.map(p=>origin+p),...entities];
+// Use the push diff to avoid resubmitting unchanged product and magazine URLs.
+// For a manual full refresh the verified public manifest is still available.
+function publishedChanges(){
+ if(process.env.GITHUB_EVENT_NAME!=='push'||!process.env.GITHUB_EVENT_PATH)return null;
+ const {before,after}=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));
+ if(![before,after].every(sha=>/^[0-9a-f]{40}$/.test(sha))||after!==process.env.GITHUB_SHA||/^0+$/.test(before))return null;
+ const git=(...args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:18000});
+ try{
+  try{git('cat-file','-e',before+'^{commit}')}catch{git('fetch','--no-tags','--depth=1','origin',before)}
+  const changed=new Set(git('diff','--name-only','-z',before,after,'--').split('\0'));
+  const candidates=urls.filter(u=>changed.has(decodeURIComponent(new URL(u).pathname.slice(1))||'index.html'));
+  return candidates.length?candidates:null;
+ }catch{console.log('Push diff unavailable. Checking full manifest.');return null}
+}
+const batch=publishedChanges();
+const submitUrls=batch||urls;
 const marker=fs.readFileSync('index.html','utf8').match(/assets\/s2h-traffic\.js\?v=[\w-]+/)?.[0];
 assert.ok(marker);
 const request = async url => fetch(url, {signal: AbortSignal.timeout(20000), redirect:'error',cache:'no-store'});
@@ -30,6 +47,14 @@ async function ready() {
   assert.equal(sitemap.status,200);
   const xml = await sitemap.text();
   for (const url of urls) assert.ok(xml.includes('<loc>'+url+'</loc>'),'Missing production sitemap URL: '+url);
+  if(batch){
+    for(let i=0;i<batch.length;i+=4)await Promise.all(batch.slice(i,i+4).map(async url=>{
+      const path=decodeURIComponent(new URL(url).pathname.slice(1))||'index.html';
+      const res=await request(url);
+      assert.equal(res.status,200);
+      assert.ok((await res.text()).trim()===fs.readFileSync(path,'utf8').trim(),'Waiting for current public copy of '+path);
+    }));
+  }
   const samples=[origin+'product.html',origin+'sourcing.html',origin+'sourcing-meals.html',...paths.filter(p=>p.startsWith('vendor-guide')||p.startsWith('magazine')||['instagram-sourcing.html','quote-calculator.html'].includes(p)).map(p=>origin+p),entities.find(u=>u.startsWith(origin+'product-')),entities.find(u=>u.startsWith(origin+'showroom-'))];
   for(const u of samples.filter(Boolean)){
     const page=await request(u);
@@ -54,9 +79,9 @@ for(let attempt=1;;attempt++){
 }
 const result = await fetch('https://api.indexnow.org/indexnow',{
   method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},
-  body:JSON.stringify({host:'s2hcorp.com',key,keyLocation:origin+key+'.txt',urlList:urls}),
+  body:JSON.stringify({host:'s2hcorp.com',key,keyLocation:origin+key+'.txt',urlList:submitUrls}),
   signal:AbortSignal.timeout(20000)
 });
-console.log('IndexNow HTTP '+result.status+' for '+urls.length+' public entry URLs');
+console.log('IndexNow HTTP '+result.status+' for '+submitUrls.length+' public entry URLs');
 if(![200,202].includes(result.status))throw Error('IndexNow rejected submission: '+result.status);
 if(result.status===202)console.log('Key validation pending; not proof of indexing.');

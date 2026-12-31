@@ -107,6 +107,16 @@ try {
      await page.locator("#copy").click();
      await page.waitForFunction(()=>document.getElementById("result").textContent.length>0);
     }
+    if(vendorPages.includes(path)||path==="instagram-sourcing.html"){
+     const examples=page.locator("#product-examples .case-grid article");
+     await examples.first().waitFor({state:"visible"});
+     assert.equal(await examples.count(),3);
+     for(const entry of await examples.all()){
+       const ids=(await entry.getAttribute("data-pair")).split(",");
+       assert.equal(await entry.locator("a[data-pid]").count(),2);
+       assert.ok((await entry.locator(".case-actions a").getAttribute("href")).endsWith("#pick="+ids.join(",")));
+     }
+    }
     if(vendorPages.includes(path)){
      assert.equal(await page.locator(".topline [aria-current]").getAttribute("href"),path);
      assert.equal(await page.locator("tbody tr").count(),5);
@@ -117,6 +127,11 @@ try {
      }
     }
     if(path==="instagram-sourcing.html"){
+     for(const [pair,product,question] of [["098,099","홍익동태탕","합배송"],["032,043","바나코 타월","교환 조건"],["025,062","듀얼테트라","영상의 재사용"]]){
+       await page.locator('[data-pair="'+pair+'"] button').click();
+       const value=await page.locator("#preview").innerText();
+       assert.ok(value.includes(product)&&value.includes(question));
+     }
      await page.locator("#category").selectOption("1");
      await page.locator("#audience").fill("주말의 뷰티");
      await page.locator("#item").fill("마스크팩 <b>예시</b>");

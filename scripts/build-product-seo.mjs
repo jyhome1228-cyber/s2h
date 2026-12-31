@@ -1,3 +1,4 @@
+import {examples,instagramPage} from './partner-examples.mjs';
 import {collectionPages,sourceFiles,groups as ranges,pathFor,sourceFeed} from './sourcing.mjs';
 import {magazineFiles,renderMagazine,magazineRss} from './magazine.mjs';
 import {guides,vendorPage} from './vendor-guides.mjs';
@@ -174,13 +175,13 @@ function sourceIndex(items,groups){
   '- 대표전화 1800-5112 · s2hcorp@naver.com',
   '- 경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호',
   '', '## 공동구매 가이드',
-  link('공동구매 벤더사 비교와 셀러·브랜드 제휴 예시',guides[0]),
+  link('공동구매 벤더사 추천 기준과 S2H의 식품·리빙 제휴 범위',guides[0]),
   link('S2H 매거진','magazine.html'),link('식품 공구에서 간식과 밀키트 비교','magazine-food.html'),
   link('뷰티 공구의 샘플 및 촬영 조건','magazine-beauty.html'),link('생활용품 공구와 실측','magazine-living.html'),
   link('인스타 공구 상품 소싱과 제휴 문의서 작성','instagram-sourcing.html'),link('공동구매 공급 견적과 배송비 포함 단가 비교','quote-calculator.html'),
-  link('Choosing a group buying partner in Korea',guides[1]),link('如何选择韩国达人团购合作商',guides[2]),
-  link('셀러 파트너 신청','seller.html'),link('인스타그램 공동구매 시작 방법과 준비 목록','seller-guide.html'),
-  link('브랜드 입점과 제조사 상품 공급 제안','brand-partnership.html'),
+  link('Korean Instagram group buying vendor for brands and creators',guides[1]),link('韩国达人团购选品与品牌对接',guides[2]),
+  link('인스타 공구 셀러 모집과 소량 진행 문의','seller.html'),link('인스타그램 공동구매 시작 방법과 준비 목록','seller-guide.html'),
+  link('인플루언서 공동구매 대행 범위와 브랜드 입점','brand-partnership.html'),
   link('카테고리별 상품 선택 기준','category-guide.html'),link('공동구매 FAQ','faq.html'),
   '', '## 상품 제휴와 소비자 구매',
   '공개 상품은 제휴 검토용입니다. 실제 공급 가능 수량, 가격, 수수료, 일정 및 정산 조건은 개별 협의합니다. 소비자 주문은 상품별 외부 판매 링크가 제공될 때 해당 판매처에서 확인할 수 있습니다.',
@@ -212,7 +213,9 @@ for(const entry of fs.readdirSync(root,{withFileTypes:true})){
  if((entry.isFile()&&(/\.html$/.test(entry.name)||['CNAME','favicon.svg','robots.txt','sitemap.xml','rss.xml','llms.txt','5b1ed49791c49684fd67122808c98214.txt'].includes(entry.name)))||(entry.isDirectory()&&['assets','data','admin'].includes(entry.name)))fs.cpSync(path.join(root,entry.name),path.join(out,entry.name),{recursive:true});
 }
 
-for(const pathName of guides)fs.writeFileSync(path.join(out,pathName),vendorPage(pathName));
+const pairs=examples(products,seo.answerFor);
+for(const pathName of guides)fs.writeFileSync(path.join(out,pathName),vendorPage(pathName,pairs));
+fs.writeFileSync(path.join(out,'instagram-sourcing.html'),instagramPage(read('instagram-sourcing.html'),pairs));
 fs.writeFileSync(path.join(out,'category-guide.html'),categoryGuide(read('category-guide.html'),products));
 const ids=products.map(p=>p.id);
 const groups=groupBrands(products,layout);
@@ -263,7 +266,16 @@ const publicChoices=products.map(p=>{
  return {id:p.id,name:p.name,category:p.category,thumbnail:img(p.thumbnail),hook:a?.hook||p.category,words:[p.brand,a?.question,...(a?.search||[])].filter(Boolean).join(' ')};
 });
 fs.writeFileSync(path.join(out,'data/sourcing.json'),json(publicChoices)+'\n');
-fs.writeFileSync(path.join(out,'rss.xml'),sourceFeed(magazineRss(read('rss.xml'))));
+// Feed titles and descriptions stay in step with the visible Korean entry pages.
+let feed=sourceFeed(magazineRss(read('rss.xml')));
+for(const name of ['vendor-guide.html','instagram-sourcing.html','seller-guide.html','seller.html','brand-partnership.html']){
+ const source=fs.readFileSync(path.join(out,name),'utf8'),href=origin+name;
+ const title=source.match(/<title>([^<]+)<\/title>/)[1],desc=source.match(/name="description" content="([^"]+)"/)[1];
+ const item=`<item><title>${title}</title><link>${href}</link><guid isPermaLink="true">${href}</guid><description>${desc}</description></item>`;
+ if(feed.includes('<link>'+href+'</link>'))feed=feed.replace(/<item>[\s\S]*?<\/item>/g,v=>v.includes('<link>'+href+'</link>')?item:v);
+ else feed=feed.replace('<!--sourcing:start-->',()=>item+'\n<!--sourcing:start-->');
+}
+fs.writeFileSync(path.join(out,'rss.xml'),feed);
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(href=>{
  const path=new URL(href).pathname;
  return !/^\/(product-detail|brand-showroom|product-s2h-\d+|showroom-.+)\.html$/.test(path);
@@ -271,7 +283,9 @@ const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]
 for(const file of [...guides,...magazineFiles,...sourceFiles])if(!urls.includes(origin+file))urls.push(origin+file);
 urls.push(...products.map(url),...Object.values(brands).map(p=>origin+p));
 assert.equal(new Set(urls).size,urls.length);
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n';
+// Retain editorial revision dates supplied by the site, never refresh dates on every rebuild.
+const revisions=new Map([...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>(\d{4}-\d\d-\d\d)<\/lastmod>/g)].map(m=>[m[1],m[2]]));
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+u+'</loc>'+(revisions.has(u)?'<lastmod>'+revisions.get(u)+'</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n';
 fs.writeFileSync(path.join(out,'sitemap.xml'),sitemap);
 fs.writeFileSync(path.join(out,'.nojekyll'),'');
 // Only synchronize generated pages, never user assets, admin settings or Firestore data.
@@ -282,7 +296,7 @@ if(process.argv.includes('--sync')){
   assert.ok(path.basename(name)===name);
   if(fs.existsSync(name))assert.ok(read(name).includes('id="seoInitial'),'Refusing to replace a hand-written page');
  }
- for(const name of [...current,...guides,...magazineFiles,...sourceFiles,'data/sourcing.json','rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
+ for(const name of [...current,...guides,'instagram-sourcing.html',...magazineFiles,...sourceFiles,'data/sourcing.json','rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
  for(const name of oldFiles){
   if(!current.has(name)&&path.basename(name)===name&&/^(product-s2h-\d+|showroom-.+)\.html$/.test(name)&&fs.existsSync(name)&&read(name).includes('id="seoInitial'))fs.unlinkSync(name);
  }

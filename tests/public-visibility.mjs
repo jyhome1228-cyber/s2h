@@ -111,3 +111,25 @@ for(const url of choicePages){
  }
 }
 console.log('Verified all sourcing collections and '+sourcingAnswers+' visible sourcing answers.');
+
+const normalize=v=>v.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
+let partnerAnswers=0;
+for(const name of [...localized,'instagram-sourcing.html','seller.html','brand-partnership.html','seller-guide.html','faq.html']){
+ const doc=read(name);
+ const visible=normalize(doc.split('<body')[1].replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,''));
+ const graph=[...doc.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>{
+  const item=JSON.parse(m[1]);return item['@graph']||[item];
+ });
+ const faq=graph.find(o=>[o['@type']].flat().includes('FAQPage'));
+ assert.ok(faq?.mainEntity?.length,name+' missing answers');
+ for(const q of faq.mainEntity){
+  assert.ok(visible.includes(normalize(q.name))&&visible.includes(normalize(q.acceptedAnswer.text)),name+' missing '+q.name);
+  partnerAnswers++;
+ }
+ if(localized.includes(name)||name==='instagram-sourcing.html'){
+  const ids=[...doc.matchAll(/data-pid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,2*(doc.match(/data-pair="/g)||[]).length,name+' incomplete pair');
+  for(const id of ids)assert.ok(choiceIds.has(id)&&doc.includes('href="product-'+id+'.html"'),name+' invalid product '+id);
+ }
+}
+console.log('Verified '+partnerAnswers+' visible partnership answers and public example links.');

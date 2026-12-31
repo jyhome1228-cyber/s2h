@@ -8,7 +8,9 @@
    const output=$("preview"),status=$("compose").querySelector("[role=status]");
    function render(){
      const [name,questions]=groups[$("category").selectedIndex];
-     output.textContent=`안녕하세요. 인스타그램에서 ${value("audience","[주제]")} 콘텐츠를 만드는 셀러입니다. 희망 일정은 ${value("when","[오픈 시기]")}입니다.\n\n${name} 공동구매를 준비하고 있습니다. ${value("item","[관심 상품이나 구성]")} 관련 상품을 제안받을 수 있을까요?\n\n샘플 일정, 세트별 공급가와 배송비, 최소 수량, 반품 접수 방법과 정산일이 궁금합니다. ${questions}에 대해서도 알려주시면 감사하겠습니다.`;
+     const d=$("compose").dataset;
+     const ask=d.exampleItem===$("item").value&&d.exampleCategory===$("category").value?d.exampleAsk:questions;
+     output.textContent=`안녕하세요. 인스타그램에서 ${value("audience","[주제]")} 콘텐츠를 만드는 셀러입니다. 희망 일정은 ${value("when","[오픈 시기]")}입니다.\n\n${name} 공동구매를 준비하고 있습니다. ${value("item","[관심 상품이나 구성]")} 관련 상품을 제안받을 수 있을까요?\n\n샘플 일정, 세트별 공급가와 배송비, 최소 수량, 반품 접수 방법과 정산일이 궁금합니다. ${ask}에 대해서도 알려주시면 감사하겠습니다.`;
      status.textContent="";
    }
    $("compose").hidden=false;
