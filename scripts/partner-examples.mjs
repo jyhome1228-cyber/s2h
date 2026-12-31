@@ -48,7 +48,7 @@ export function instagramPage(html,rows){
  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(s,raw)=>{
   const doc=JSON.parse(raw);
   const article=doc['@graph'].find(x=>x['@type']==='Article');
-  article.mentions=referenceLinks(rows);
+  article.mentions=referenceLinks(rows);article.citation=base+'category-guide.html#range';
   return '<script type="application/ld+json">'+JSON.stringify(doc).replaceAll('<','\\u003c')+'</script>';
  });
 }

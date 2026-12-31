@@ -1,0 +1,39 @@
+.fees .intro{margin-bottom:30px}
+.fees .intro a,.fees .links a{font-weight:600}
+#settlement{margin-top:26px}
+#settlement fieldset{margin:0;min-width:0;border:0;padding:0}
+#settlement legend{padding:0;margin-bottom:12px;font-size:18px;font-weight:650}
+#settlement .shared,#settlement .conditions,#settlement .offers{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+#settlement .shared{grid-template-columns:repeat(3,minmax(0,1fr))}
+#settlement .offers{gap:36px;margin-top:13px}
+#settlement .offers>div{min-width:0;border-top:2px solid #143949;padding-top:15px}
+#settlement input{font-variant-numeric:tabular-nums;padding:9px 12px}
+#settlement input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#settlement input[aria-invalid=true]{border-color:#9b311f}
+#settlement-warning{color:#9b311f;font-size:15px}
+#settlement-warning:empty{display:none}
+#settlement-results{padding:18px 25px;background:#f1f7fa;margin:10px 0 18px}
+#settlement-results h3{color:#004f6c;font-size:20px;line-height:1.5}
+#settlement-results dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin:15px 0 0}
+#settlement-results dd{margin:0;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+#settlement-results dt,.fees .caption{font-size:14px;color:#385463}
+.fees .reset-row{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
+.fees .links{margin-top:16px}
+.fees table{font-variant-numeric:tabular-nums}
+.fees section h3:not(:first-child){margin-top:20px}
+.fees section p{max-width:870px}
+@media(max-width:760px){
+ #settlement .shared{grid-template-columns:1fr 1fr;gap:0 14px}
+ #settlement .shared label:first-child{grid-column:1/-1}
+ #settlement .offers{grid-template-columns:1fr;gap:12px;margin-top:5px}
+ #settlement .conditions{gap:14px}
+ #settlement .offers>div{padding-top:9px}
+ #settlement .tool label,#settlement label{font-size:14px}
+ #settlement-results{padding:17px}
+ #settlement-results dl{grid-template-columns:1fr 1fr;gap:12px}
+ #settlement-results h3{font-size:17px}
+ #settlement-results dd{font-size:16px}
+ #settlement-results dt{font-size:13px}
+ .fees table td:before{content:attr(data-caption) " ";font-weight:600}
+ .fees .topline nav{font-size:13px;gap:6px 14px}
+}

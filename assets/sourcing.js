@@ -9,7 +9,7 @@ const write=v=>{try{sessionStorage.setItem(key,v)}catch{}};
 let saved=read();
 const linkSelection=()=>new URLSearchParams(location.hash.slice(1)).get('pick');
 const fetchJson=async()=>{
- const r=await fetch('data/sourcing.json?v=1',{cache:'no-cache'});
+ const r=await fetch('data/sourcing.json?v=2',{cache:'no-cache'});
  if(!r.ok)throw Error('catalog unavailable');
  return r.json();
 };
@@ -25,6 +25,7 @@ async function load(){
   if(live.hidden.includes(id)||live.trashedProducts?.[id]||live.purgedProducts?.[id]||e?.category&&e.category!==p.category)continue;
   if(e?.name&&e.name!==p.name){p.name=e.name;p.hook=p.category;p.words=''}
   if(e?.thumbnail)p.thumbnail=e.thumbnail;
+  if(typeof e?.summary==='string'||typeof e?.description==='string'){p.words='';p.hook=p.category;p.ignoreTopics=true}
   rows.set(id,p);
  }
  const parse=value=>Array.from(new Set((value||'').slice(0,100).split(',').filter(n=>/^\d{3,9}$/.test(n)).map(n=>'s2h-'+n).filter(id=>rows.has(id)))).slice(0,3);
@@ -34,8 +35,9 @@ async function load(){
   input.value=['안녕하세요. 아래 상품으로 공동구매를 진행하고 싶습니다.','',...selected.map(id=>'· '+rows.get(id).name),'','각 상품의 샘플 제공 여부, 최소 수량, 공급가와 배송비, 가능한 출고 일정을 알려 주세요.','','판매 채널 주소','주요 고객층','희망 일정'].join('\n');
   input.dispatchEvent(new Event('input',{bubbles:true}));return;
  }
+ const example=$('compare-products');
+ if(example&&example.dataset.examples.split(',').some(id=>!rows.has(id)||rows.get(id).ignoreTopics||!rows.get(id).words))example.remove();
  const list=document.querySelector('.choices'),cards=Array.from(list.children),tray=$('tray'),picks=$('picks'),state=$('pick-state');
- const normalize=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\s·_-]/g,'');
  let selected=parse(linkSelection()??saved),link='';
  const buttons=new Map();
  for(const card of cards){
@@ -85,11 +87,10 @@ async function load(){
  window.addEventListener('hashchange',()=>{if(linkSelection()!==null){selected=parse(linkSelection());render()}});
  window.addEventListener('pageshow',e=>{if(e.persisted&&read()!==saved){selected=parse(read());render()}});
  function filter(){
-  const tokens=$('source-filter').value.trim().split(/\s+/).map(normalize).filter(t=>!['공구','공동구매','인스타','상품','소싱','추천'].includes(t));
+  const query=$('source-filter').value;
   let n=0;
   for(const card of list.children){
-   const p=rows.get(card.dataset.choice),hay=normalize([p.name,p.category,p.hook,p.words].join(' '));
-   card.hidden=!tokens.every(t=>hay.includes(t));if(!card.hidden)n++;
+   card.hidden=!window.S2HMatchCatalog(rows.get(card.dataset.choice),query);if(!card.hidden)n++;
   }
   $('source-count').textContent=n?n+'개 상품':'검색 결과가 없습니다. 다른 단어로 찾아보세요.';
  }

@@ -1,3 +1,4 @@
+import {catalogSummary} from './selection.mjs';
 import {samples,referenceLinks} from './partner-examples.mjs';
 const base="https://s2hcorp.com/";
 const locales=[
@@ -85,12 +86,19 @@ const locales=[
 ];
 export const guides=locales.map(l=>l.path);
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-export function vendorPage(path,pairs=[]){
+export function vendorPage(path,pairs=[],items=[]){
  const l=locales.find(x=>x.path===path),u=base+path,img=base+'assets/social-preview-blue.png?v=20261217';
+ const [question,summary,details]=catalogSummary(items,l.lang);
+ const more={
+  ko:['공동구매 벤더사를 통할 때와 제조사에 직접 연락할 때 무엇이 다른가요?','관심 브랜드와 판매 구성이 정해졌다면 제조사에 바로 공급 조건을 물어볼 수 있습니다. 여러 브랜드를 비교하거나 출고·고객 응대까지 함께 조율할 파트너가 필요하면 S2H 같은 벤더사에 채널과 희망 일정을 보내세요. 두 방식 모두 업무별 담당자와 정산 기준을 문서로 확인하세요.'],
+  en:['Should I approach the manufacturer or a group buying vendor?','If you know the brand and pack size, request a direct quote. If you are comparing several brands or need help coordinating fulfillment and customer support, send S2H a channel link and campaign dates. Confirm the division of work and payout terms in writing.'],
+  'zh-Hans':['直接联系厂家还是找团购服务商？','如果已选定品牌和规格，可以直接向厂家询价。需要跨品牌选品或协调发货和售后时，可把账号链接和开团时间发给 S2H。无论选择哪种方式，都建议书面确认分工和结算依据。']
+ }[l.lang];
+ const answers=[more,...l.qa,[question,summary]];
  const schema={'@context':'https://schema.org','@graph':[
   {'@type':'WebPage','@id':u+'#webpage',name:l.title,url:u,description:l.desc,inLanguage:l.lang,isPartOf:{'@id':base+'#website'},mainEntity:{'@id':u+'#guide'}},
-  {'@type':'Article','@id':u+'#guide',headline:l.heading,inLanguage:l.lang,description:l.desc,mainEntityOfPage:{'@id':u+'#webpage'},author:{'@id':base+'#organization'},publisher:{'@id':base+'#organization'},mentions:referenceLinks(pairs),about:[{'@id':base+'seller.html#service'},{'@id':base+'brand-partnership.html#service'}],articleSection:[l.compare,l.exampleTitle,l.sample]},
-  {'@type':'FAQPage','@id':u+'#questions',inLanguage:l.lang,mainEntity:l.qa.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
+  {'@type':'Article','@id':u+'#guide',headline:l.heading,inLanguage:l.lang,description:l.desc,mainEntityOfPage:{'@id':u+'#webpage'},author:{'@id':base+'#organization'},publisher:{'@id':base+'#organization'},citation:base+'category-guide.html#range',mentions:referenceLinks(pairs),about:[{'@id':base+'seller.html#service'},{'@id':base+'brand-partnership.html#service'}],articleSection:[l.compare,l.exampleTitle,l.sample]},
+  {'@type':'FAQPage','@id':u+'#questions',inLanguage:l.lang,mainEntity:answers.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
   {'@type':'Organization',legalName:'주식회사 에스투에이치 코퍼레이션',alternateName:['S2H','에스투에이치 코퍼레이션'],telephone:'+82-1800-5112','@id':base+'#organization',name:'S2H CORPORATION',url:base,email:'s2hcorp@naver.com',logo:base+'assets/logo.svg'},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'S2H',item:base},{'@type':'ListItem',position:2,name:l.guide,item:u}]}
  ]};
@@ -116,12 +124,12 @@ ${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" h
 <h1>${l.heading}</h1>
 <div class="intro"><p>${l.intro}</p><p>${l.about}</p></div>
 <div class="vendor-answers" id="questions"><nav>${['seller.html','brand-partnership.html','instagram-sourcing.html','company.html#company-details'].map((href,i)=>`<a href="${href}" hreflang="ko">${l.go[i]}</a>`).join('')}</nav>
-${l.qa.map(([q,a])=>`<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}</div>
+${answers.map(([q,a])=>`<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}<a href="category-guide.html#range" hreflang="ko">${details}</a></div>
 ${samples(pairs,l.lang)}
 <section id="comparison"><h2>${l.compare}</h2>
 <table><thead><tr>${l.columns.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead>
 <tbody>${l.rows.map(([t,q,a])=>`<tr><th scope="row">${t}</th><td>${q}</td><td>${a}</td></tr>`).join('\n')}</tbody></table>
-<aside><h3>${l.exampleTitle}</h3><p>${l.example}</p>${l.lang==="ko"?'<a href="quote-calculator.html">두 견적의 배송비 포함 단가 계산하기</a>':""}</aside></section>
+<aside><h3>${l.exampleTitle}</h3><p>${l.example}</p>${l.lang==="ko"?'<nav><a href="quote-calculator.html">배송비 포함 단가 비교</a><a href="commission-calculator.html">인스타 공구 수수료와 정산액 비교</a></nav>':""}</aside></section>
 <section id="inquiries"><h2>${l.sample}</h2><div class="samples">
 ${l.roles.map(([title,info,msg,link],i)=>`<div id="${i?'brand':'seller'}"><h3>${title}</h3><p>${info}</p><blockquote>${msg}</blockquote><div class="actions"><button type="button" hidden>${l.copy}</button><a href="${i?'brand-partnership':'seller'}.html">${link}</a></div><span role="status"></span></div>`).join('\n')}
 </div></section></article>

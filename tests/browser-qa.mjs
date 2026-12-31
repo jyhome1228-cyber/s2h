@@ -19,7 +19,7 @@ const offlineLayout={hidden,order:ids,home:[],brandOrder:[],newProducts:{},produ
 assert.ok(ids.length && brands.length);
 pages.push("brand-partnership.html","product-s2h-013.html","product-detail.html?id=s2h-013","showroom-NGT.html","brand-showroom.html?brand=NGT");
 const vendorPages=["vendor-guide.html","vendor-guide-en.html","vendor-guide-zh.html"];
-pages.push(...routeList.filter(path=>path.startsWith("sourcing")),"magazine.html","magazine-food.html","magazine-beauty.html","magazine-living.html",...vendorPages,"instagram-sourcing.html","quote-calculator.html","category-guide.html","seller-guide.html","faq.html");
+pages.push(...routeList.filter(path=>path.startsWith("sourcing")),"magazine.html","magazine-food.html","magazine-beauty.html","magazine-living.html",...vendorPages,"instagram-sourcing.html","quote-calculator.html","commission-calculator.html","category-guide.html","seller-guide.html","faq.html");
 const sizes = [320,390,768,1024,1440];
 const report = [];
 await mkdir("qa-results",{recursive:true});
@@ -59,7 +59,7 @@ try {
    try {
     const response=await page.goto(base+path,{waitUntil:"domcontentloaded"});
     assert.equal(response?.status(),200,"page response");
-    if(path!=="admin/index.html"&&!vendorPages.includes(path)&&!["instagram-sourcing.html","quote-calculator.html","category-guide.html","seller-guide.html","faq.html"].includes(path)){
+    if(path!=="admin/index.html"&&!vendorPages.includes(path)&&!["instagram-sourcing.html","quote-calculator.html","commission-calculator.html","category-guide.html","seller-guide.html","faq.html"].includes(path)){
      await page.locator("#entryScreen").waitFor({state:"hidden",timeout:5000});
      await page.locator(".s2h-mobile-toggle").waitFor({state:"attached"});
      if(width<=760){
@@ -74,6 +74,11 @@ try {
      const cards=page.locator(".choices li:visible");
      if(path==="sourcing.html"){
       assert.equal(await cards.count(),ids.length);
+      for(const [term,number] of [["식품 밀키트 소싱","098"],["인스타 공구 생활용품","043"],["집밥 간편식","026"],["살림용품 주방매트","032"],["홈카페 음료","081"],["뷰티 기기 공구","025"]]){
+       await page.locator("#source-filter").fill(term);
+       assert.ok(await page.locator('[data-choice="s2h-'+number+'"]').isVisible(),term);
+       assert.ok(await cards.count()<ids.length);
+      }
       await page.locator("#source-filter").fill("동태탕");
       assert.equal(await cards.count(),1);
       await cards.first().locator("button").click();
@@ -93,6 +98,10 @@ try {
       assert.ok(await page.locator('[name=type][value="상품 문의"]').isChecked());
       assert.equal(await page.locator("#contactForm").evaluate(f=>f.checkValidity()),false);
      }else{
+      const compared=page.locator("#compare-products");
+      assert.equal(await compared.locator("article a").count(),2);
+      const linked=await compared.locator("article a").evaluateAll(links=>links.map(a=>a.getAttribute("href").slice(12,-5)));
+      assert.equal(await compared.locator(".compare-pick").getAttribute("href"),"sourcing.html#pick="+linked.join(","));
       assert.ok(await cards.count()>=2);await cards.first().locator("button").click();
       assert.equal(await page.locator("#picks a").count(),1);
      }
@@ -120,6 +129,7 @@ try {
     if(vendorPages.includes(path)){
      assert.equal(await page.locator(".topline [aria-current]").getAttribute("href"),path);
      assert.equal(await page.locator("tbody tr").count(),5);
+     assert.match(await page.locator("#questions").innerText(),new RegExp(String(ids.length)));
      for(const [id,href] of [["seller","seller.html"],["brand","brand-partnership.html"]]){
       assert.equal(await page.locator("#"+id+" .actions a").getAttribute("href"),href);
       await page.locator("#"+id+" button").click();
@@ -139,6 +149,19 @@ try {
      const preview=await page.locator("#preview").innerText();
      for(const phrase of ["주말의 뷰티","마스크팩 <b>예시</b>","3월","이미지 사용 범위"])assert.ok(preview.includes(phrase));
      await page.locator("#copy").click();await page.waitForFunction(()=>document.querySelector("#compose [role=status]").textContent);
+    }
+    if(path==="commission-calculator.html"){
+     const answer=page.locator("#difference"),warning=page.locator("#settlement-warning");
+     assert.match(await answer.innerText(),/A.*3,800원/);
+     await page.fill("#orders","25"); assert.match(await answer.innerText(),/B.*700원/);
+     await page.fill("#refunds","27");assert.ok((await warning.innerText()).includes("클 수 없습니다"));
+     assert.ok(await page.locator("#settlement-results").isHidden());
+     await page.fill("#refunds","25");assert.match(await answer.innerText(),/음수/);
+     await page.fill("#cost-b","0");assert.match(await answer.innerText(),/같습니다/);
+     await page.fill("#refunds","0");await page.fill("#rate-a","15.01");assert.match(await answer.innerText(),/A.*75원/);
+     await page.fill("#rate-b","150");assert.ok(await warning.isVisible());
+     await page.locator("#settlement button[type=reset]").click();assert.match(await answer.innerText(),/A.*3,800원/);
+     await page.locator("#share").click();await page.waitForFunction(()=>document.getElementById("share-note").textContent);
     }
     if(path==="quote-calculator.html"){
      const verdict=page.locator("#verdict"),inputs=page.locator("#quotes input");
@@ -189,7 +212,7 @@ try {
      await page.locator(".product-filters button[data-filter=뷰티]").click();
      for(const id of ["025","028"])assert.equal(await page.locator('.catalog-card-button[href="product-s2h-'+id+'.html"]:visible').count(),1);
      await page.locator(".product-filters button[data-filter=전체]").click();
-     for(const [query,expected] of [["튜브형 거품팩","007"],["곡물 발효 효소","034"],["여행용 일회용 액상 치약","051"],["스틱 생강차","081"],["물에 타 먹는 제니스칼","091"],["동태탕 밀키트 650g 구성","098"],["도시락 샐러드용 올리브오일","080"],["인스타 공구 잡채호떡","044"],["반려견 간식","045"],["아귀찜","026"],["동태탕 650g","098"]]){
+     for(const [query,expected] of [["인스타 공구 생활용품","043"],["집밥 간편식","026"],["홈카페 음료","081"],["튜브형 거품팩","007"],["곡물 발효 효소","034"],["여행용 일회용 액상 치약","051"],["스틱 생강차","081"],["물에 타 먹는 제니스칼","091"],["동태탕 밀키트 650g 구성","098"],["도시락 샐러드용 올리브오일","080"],["인스타 공구 잡채호떡","044"],["반려견 간식","045"],["아귀찜","026"],["동태탕 650g","098"]]){
       await page.locator("#productSearch").fill(query);
       const link=page.locator('.catalog-card-button[href="product-s2h-'+expected+'.html"]');
       assert.equal(await link.count(),1,query);

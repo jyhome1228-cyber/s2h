@@ -62,3 +62,13 @@ body.sourcing{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-
 }
 @media(max-width:375px){.sourcing #source-filter{width:54vw}.sourcing .chooser{display:block}.sourcing #source-count{display:block;margin-top:4px}}
 
+
+.sourcing .compare-products{margin:46px 0 6px;border-top:2px solid #143543;padding-top:24px}
+.sourcing .compare-products>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 6%;margin:20px 0}
+.sourcing .compare-products h2{font-size:21px;line-height:1.45}
+.sourcing .compare-products h3{font-size:16px;margin-bottom:7px}
+.sourcing .compare-products p{font-size:15px;line-height:1.8;color:#354d5a;max-width:560px}
+.sourcing .compare-products a{color:#00678a;text-decoration:underline;text-underline-offset:4px}
+.sourcing .compare-pick{font-size:15px;font-weight:600}
+@media(scripting:enabled){html:not(.verified) .sourcing .compare-products{display:none}}
+@media(max-width:700px){.sourcing .compare-products>div{grid-template-columns:1fr}.sourcing .compare-products h2{font-size:19px}}

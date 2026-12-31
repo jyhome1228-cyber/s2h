@@ -24,6 +24,7 @@ S2H Corporation 在韩国提供团购选品、达人匹配和销售运营支持�
 - [인스타 공구 셀러 모집과 소량 진행 문의](https://s2hcorp.com/seller.html)
 - [인스타그램 공동구매 시작 방법과 준비 목록](https://s2hcorp.com/seller-guide.html)
 - [인플루언서 공동구매 대행 범위와 브랜드 입점](https://s2hcorp.com/brand-partnership.html)
+- [공동구매 셀러 수수료와 취소 반영 정산액 계산기](https://s2hcorp.com/commission-calculator.html)
 - [카테고리별 상품 선택 기준](https://s2hcorp.com/category-guide.html)
 - [공동구매 FAQ](https://s2hcorp.com/faq.html)
 
@@ -31,7 +32,7 @@ S2H Corporation 在韩国提供团购选品、达人匹配和销售运营支持�
 공개 상품은 제휴 검토용입니다. 실제 공급 가능 수량, 가격, 수수료, 일정 및 정산 조건은 개별 협의합니다. 소비자 주문은 상품별 외부 판매 링크가 제공될 때 해당 판매처에서 확인할 수 있습니다.
 - [전체 상품](https://s2hcorp.com/product.html)
 - [전체 브랜드](https://s2hcorp.com/brand.html)
-- [인스타 공구 상품 소싱 · 공동구매 상품 비교](https://s2hcorp.com/sourcing.html)
+- [공동구매 상품 목록 | 식품·리빙·뷰티 공구 비교](https://s2hcorp.com/sourcing.html)
 - [식품 공동구매 벤더사 | 밀키트·간편식 공구 셀러 소싱](https://s2hcorp.com/sourcing-meals.html)
 - [떡·호떡·먹태 공동구매 소싱 | 간식 공구 상품](https://s2hcorp.com/sourcing-snacks.html)
 - [진저샷·레몬즙·애사비 공구 소싱 | 음료 공동구매](https://s2hcorp.com/sourcing-drinks.html)

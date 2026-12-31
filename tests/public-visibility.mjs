@@ -114,7 +114,7 @@ console.log('Verified all sourcing collections and '+sourcingAnswers+' visible s
 
 const normalize=v=>v.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 let partnerAnswers=0;
-for(const name of [...localized,'instagram-sourcing.html','seller.html','brand-partnership.html','seller-guide.html','faq.html']){
+for(const name of [...localized,'commission-calculator.html','instagram-sourcing.html','seller.html','brand-partnership.html','seller-guide.html','faq.html']){
  const doc=read(name);
  const visible=normalize(doc.split('<body')[1].replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,''));
  const graph=[...doc.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>{
@@ -133,3 +133,18 @@ for(const name of [...localized,'instagram-sourcing.html','seller.html','brand-p
  }
 }
 console.log('Verified '+partnerAnswers+' visible partnership answers and public example links.');
+
+const shelf=read('index.html').split('<!--home:begin-->')[1].split('<!--home:end-->')[0];
+const homeLinks=Array.from(shelf.matchAll(/class="s05-card" href="product-(s2h-\d+).html"/g),m=>m[1]);
+assert.ok(homeLinks.length>0&&homeLinks.every(id=>choiceIds.has(id)));
+for(const page of localized)assert.ok(read(page).includes('category-guide.html#range')&&read(page).includes(String(choiceIds.size)));
+assert.ok(guide.includes('<strong>'+choiceIds.size+'종</strong>'));
+for(const file of ['meals','living','snacks','drinks','beauty','health']){
+ const content=read('sourcing-'+file+'.html');
+ const comparison=content.match(/data-examples="([^"]+)"/);
+ if(!comparison)continue;
+ for(const id of comparison[1].split(','))assert.ok(choiceIds.has(id)&&content.includes('data-choice="'+id+'"')&&content.includes('href="product-'+id+'.html"'));
+}
+assert.ok(listed.has(origin+'commission-calculator.html')&&sourceUrls.includes(origin+'commission-calculator.html'));
+assert.ok(read('rss.xml').includes('<link>'+origin+'commission-calculator.html</link>'));
+console.log('Verified the home collection, sourcing comparisons and settlement calculator.');

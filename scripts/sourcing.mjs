@@ -1,9 +1,10 @@
+import {comparison} from './selection.mjs';
 // Collections are built strictly from the verified public catalog. No products or prices are created here.
 const origin='https://s2hcorp.com/';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeJSON=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 export const groups=[
- {key:'all',label:'전체',title:'인스타 공구 상품 소싱 · 공동구매 상품 비교',heading:'인스타 공구 상품 찾기',
+ {key:'all',label:'전체',title:'공동구매 상품 목록 | 식품·리빙·뷰티 공구 비교',heading:'인스타 공구 상품 찾기',
  summary:'공동구매 벤더사 S2H의 공개 상품을 비교해 보세요. 최대 세 가지를 담아 동료에게 공유하거나 샘플과 공급 조건을 한 번에 문의할 수 있습니다.',
  faq:[
  ['처음 공구를 여는 셀러는 어떤 상품부터 골라야 하나요?','팔로워가 최근에 구매처를 물어본 장면을 떠올려 보세요. 저녁 메뉴에 질문이 많았다면 한 끼 식품, 집 정리 영상에 질문이 많았다면 살림용품부터 고릅니다. 비슷한 두 상품의 샘플 도착일과 실제 배송비를 같은 조건으로 비교해 보세요.'],
@@ -79,16 +80,17 @@ export function collectionPages({products,header,guard,answerFor}){
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(g.summary)}"><meta name="twitter:image" content="${esc(img)}">
 <link rel="icon" href="favicon.svg"><link rel="alternate" type="application/rss+xml" title="S2H 공동구매 가이드" href="https://s2hcorp.com/rss.xml">
 <script type="application/ld+json">${safeJSON(graph)}</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="assets/s2h-base.css?v=20261126-10"><link rel="stylesheet" href="assets/s2h-responsive.css?v=20261208-r52"><link rel="stylesheet" href="assets/sourcing.css?v=1">
-<script src="assets/s2h-traffic.js?v=20261230-geo2" async></script><script src="assets/s2h-motion.js?v=20261230-2" defer></script><script src="assets/catalog-layout.js?v=20261230-public" defer></script><script src="assets/sourcing.js?v=1" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><link rel="stylesheet" href="assets/s2h-base.css?v=20261126-10"><link rel="stylesheet" href="assets/s2h-responsive.css?v=20261208-r52"><link rel="stylesheet" href="assets/sourcing.css?v=2">
+<script src="assets/s2h-traffic.js?v=20261230-geo2" async></script><script src="assets/s2h-motion.js?v=20261230-2" defer></script><script src="assets/catalog-layout.js?v=20261230-public" defer></script><script src="assets/catalog-search.js?v=1" defer></script><script src="assets/sourcing.js?v=2" defer></script>
 </head><body class="sourcing"><a class="s2h-skip" href="#main-content">본문 바로가기</a>${header}
 <main id="main-content"><div class="source-intro"><a href="seller.html">S2H 셀러 파트너십</a><h1>${esc(g.heading)}</h1><p>${esc(g.summary)}</p></div>
 <nav aria-label="공구 상품 찾기" id="source-nav">${groups.map(x=>`<a href="${pathFor(x)}"${x===g?' aria-current="page"':''}>${x.label}</a>`).join('')}</nav>
-<div class="chooser" hidden><label>상품 검색<input id="source-filter" type="search" placeholder="상품명, 브랜드, 키워드" maxlength="90"></label><span id="source-count" role="status"></span></div>
-<p id="loading" role="status">공개 상품을 확인하고 있습니다.</p><ul class="choices">${cards}</ul>
+<div class="chooser" hidden><label>상품 검색<input id="source-filter" type="search" placeholder="상품명, 브랜드, 사용 장면" maxlength="90"></label><span id="source-count" role="status"></span></div>
+<p id="loading" role="status" data-nosnippet>공개 상품을 확인하고 있습니다.</p><ul class="choices">${cards}</ul>
+${comparison(g,items,answerFor)}
 <section class="questions"><h2>${g.key==='all'?'공동구매 상품 소싱':esc(g.label)+' 공구'} 자주 묻는 질문</h2>
 ${g.faq.map(([q,a])=>`<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section>
-<nav class="resources" aria-label="셀러 실무 자료"><a href="vendor-guide.html#comparison">공동구매 벤더사 비교 기준</a><a href="instagram-sourcing.html#brief">인스타 공구 제안서 만들기</a><a href="quote-calculator.html">배송비 포함 단가 비교</a><a href="contact.html?type=seller#contactForm">셀러 제휴 문의</a></nav>
+<nav class="resources" aria-label="셀러 실무 자료"><a href="vendor-guide.html#comparison">공동구매 벤더사 비교 기준</a><a href="instagram-sourcing.html#brief">인스타 공구 제안서 만들기</a><a href="quote-calculator.html">배송비 포함 단가 비교</a><a href="commission-calculator.html">공구 수수료 계산기</a><a href="contact.html?type=seller#contactForm">셀러 제휴 문의</a></nav>
 </main>
 <aside id="tray" aria-label="선택한 상품" hidden><div class="tray-inner"><div id="picks"></div><div class="options"><button type="button" id="copy-picks">목록 공유</button><a id="ask" href="contact.html?type=product#contactForm">상품 문의하기</a></div></div><span id="pick-state" role="status"></span><input readonly id="manual-link" aria-label="공유할 상품 목록 주소" hidden></aside>
 <footer><strong>S2H CORPORATION</strong><a href="product.html">전체 제품</a><a href="brand.html">브랜드</a><a href="privacy.html">개인정보처리방침</a></footer></body></html>\n`;

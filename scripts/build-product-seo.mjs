@@ -40,10 +40,10 @@ async function liveLayout(){
  assert.ok(res.ok,'Public catalog request failed: '+res.status);
  const d=await res.json(); assert.ok(map(d.fields),'Public layout is missing');
  const allowed=['hidden','trashedProducts','purgedProducts','productEdits','newProducts'];
- const result=Object.fromEntries([...allowed,'order','brandOrder','showroomProducts'].filter(k=>k in d.fields).map(k=>[k,decode(d.fields[k])]));
+ const result=Object.fromEntries([...allowed,'home','order','brandOrder','showroomProducts'].filter(k=>k in d.fields).map(k=>[k,decode(d.fields[k])]));
  assert.ok(Array.isArray(result.hidden),'Public layout does not contain explicit hidden list');
  for(const k of allowed.slice(1)){if(!(k in result))result[k]={};assert.ok(map(result[k]),'Invalid '+k);}
- for(const key of ['order','brandOrder'])assert.ok(!result[key]||Array.isArray(result[key]));
+ for(const key of ['home','order','brandOrder'])assert.ok(!result[key]||Array.isArray(result[key]));
  assert.ok(!result.showroomProducts||map(result.showroomProducts));
  return result;
 }
@@ -151,12 +151,23 @@ const categories=[
 ];
 function categoryGuide(template,items){
  let result=template.replace(/<!--catalog:start-->[\s\S]*?<!--catalog:end-->/g,'');
+ const breakdown=categories.map(([id,name])=>[id,name,items.filter(p=>p.category===name).length]);
+ assert.equal(breakdown.reduce((n,r)=>n+r[2],0),items.length,'Unmapped product category');
+ result=result.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(old,raw)=>{
+  const doc=JSON.parse(raw),web=doc['@graph'].find(x=>x['@type']==='WebPage');
+  web.mainEntity={'@type':'ItemList','@id':origin+'category-guide.html#range',name:'공동구매 상품 카테고리',numberOfItems:breakdown.length,
+   itemListElement:breakdown.map(([id,name,n],i)=>({'@type':'ListItem',position:i+1,item:{'@type':'ItemList',name,url:origin+'category-guide.html#'+id,numberOfItems:n}}))};
+  return '<script type="application/ld+json">'+json(doc)+'</script>';
+ });
+ const counts=breakdown.map(([id,name,n])=>`<a href="#${id}">${name} <b>${n}종</b></a>`).join('');
+ result=result.replace(/<nav class="cg-nav"[^>]*>[\s\S]*?<\/nav>/,()=>`<nav class="cg-nav" aria-label="카테고리 바로가기">${counts}</nav>`);
+ result=result.replace(/<p id="range">[\s\S]*?<\/p>/,()=>`<p id="range">S2H가 공개한 공동구매 상품은 총 <strong>${items.length}종</strong>입니다. 아래 여섯 분류에서 상품명을 누르면 상세 정보를 볼 수 있습니다. 한 상품의 색상과 묶음 옵션은 한 종으로 셉니다. 판매 가능 여부와 수량은 상담 시 확인하세요.</p>`);
  for(const [id,name,q,a] of categories){
   const selected=items.filter(p=>p.category===name);
   const section=result.match(new RegExp('<section id="'+id+'">[\\s\\S]*?</section>'))?.[0];
   assert.ok(section,'Missing category '+id);
   const links=selected.map(p=>'<li><a data-guide-product="'+p.id+'" data-guide-category="'+esc(name)+'" href="'+filename(p)+'">'+esc(p.name)+'</a>'+(seo.answerFor(p)?'<small>'+esc(seo.answerFor(p).hook)+'</small>':'')+'</li>').join('');
-  const pickLinks=ranges.filter(g=>g.category===name).map(g=>'<a href="'+pathFor(g)+'">'+esc(g.label)+' 상품 비교</a>').join(' · ');
+  const pickLinks=ranges.filter(g=>g.category===name).map(g=>'<a href="'+pathFor(g)+'">'+esc(g.label)+' 비교</a>').join(' · ');
   const body=(pickLinks?'<p>'+pickLinks+'</p>':'')+'<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>'+(links?'<details class="catalog-options"><summary>'+esc(name)+' 공동구매 상품 목록</summary><ul>'+links+'</ul></details>':'');
   result=replace(result,section,section.replace('</section>',()=>'<!--catalog:start-->'+body+'<!--catalog:end--></section>'));
  }
@@ -182,6 +193,7 @@ function sourceIndex(items,groups){
   link('Korean Instagram group buying vendor for brands and creators',guides[1]),link('韩国达人团购选品与品牌对接',guides[2]),
   link('인스타 공구 셀러 모집과 소량 진행 문의','seller.html'),link('인스타그램 공동구매 시작 방법과 준비 목록','seller-guide.html'),
   link('인플루언서 공동구매 대행 범위와 브랜드 입점','brand-partnership.html'),
+  link('공동구매 셀러 수수료와 취소 반영 정산액 계산기','commission-calculator.html'),
   link('카테고리별 상품 선택 기준','category-guide.html'),link('공동구매 FAQ','faq.html'),
   '', '## 상품 제휴와 소비자 구매',
   '공개 상품은 제휴 검토용입니다. 실제 공급 가능 수량, 가격, 수수료, 일정 및 정산 조건은 개별 협의합니다. 소비자 주문은 상품별 외부 판매 링크가 제공될 때 해당 판매처에서 확인할 수 있습니다.',
@@ -214,7 +226,7 @@ for(const entry of fs.readdirSync(root,{withFileTypes:true})){
 }
 
 const pairs=examples(products,seo.answerFor);
-for(const pathName of guides)fs.writeFileSync(path.join(out,pathName),vendorPage(pathName,pairs));
+for(const pathName of guides)fs.writeFileSync(path.join(out,pathName),vendorPage(pathName,pairs,products));
 fs.writeFileSync(path.join(out,'instagram-sourcing.html'),instagramPage(read('instagram-sourcing.html'),pairs));
 fs.writeFileSync(path.join(out,'category-guide.html'),categoryGuide(read('category-guide.html'),products));
 const ids=products.map(p=>p.id);
@@ -254,7 +266,13 @@ let catalog=read('product.html');
 catalog=catalog.replace(/<noscript>[\s\S]*?<\/noscript>/,()=>'<noscript><p>공동구매 상품 목록</p><ul>'+products.map(p=>'<li><a href="'+filename(p)+'">'+esc(p.name)+'</a> · '+esc(seo.answerFor(p)?.hook||p.category)+'</li>').join('')+'</ul></noscript>');
 catalog=catalog.replace(/(<script[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,a,b,c)=>{const j=JSON.parse(b),list=j['@graph']?.find(x=>x['@type']==='ItemList');if(!list)return all;list.numberOfItems=products.length;list.itemListElement=products.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:url(p)}));return a+json(j)+c});
 fs.writeFileSync(path.join(out,'product.html'),catalog);
-const home=read('index.html');
+// The first collection mirrors the administrator's home selection and public sort order.
+const selected=new Set(layout.home||[]);
+const picks=products.filter(p=>p.category==='식품').sort((a,b)=>Number(selected.has(b.id))-Number(selected.has(a.id))).slice(0,5);
+const fallback=picks.map(p=>'<a class="s05-card" href="'+filename(p)+'">'+(img(p.thumbnail)?'<img loading="lazy" decoding="async" src="'+esc(p.thumbnail)+'" alt="">':'')+'<span>'+esc(p.name)+'</span><small>'+esc(p.category)+'</small><span class="r44-description">'+esc(seo.answerFor(p)?.hook||p.category)+'</span></a>').join('');
+const priorHome=read('index.html');
+const home=replace(priorHome,priorHome.match(/<!--home:begin-->[\s\S]*?<!--home:end-->/)[0],'<!--home:begin-->'+fallback+'<!--home:end-->');
+fs.writeFileSync(path.join(out,'index.html'),home);
 const header=home.match(/<header class="top">[\s\S]*?<\/header>/)[0].replace(' aria-current="page"','').replace('href="magazine.html"', 'href="magazine.html" aria-current="page"');
 const guard=home.match(/<script data-s2h-https>[\s\S]*?<\/script>/)[0];
 const magazine=renderMagazine(products,header,guard);
@@ -263,12 +281,12 @@ const collection=collectionPages({products,guard,header:header.replace('href="ma
 for(const name of sourceFiles)fs.writeFileSync(path.join(out,name),collection[name]);
 const publicChoices=products.map(p=>{
  const a=seo.answerFor(p);
- return {id:p.id,name:p.name,category:p.category,thumbnail:img(p.thumbnail),hook:a?.hook||p.category,words:[p.brand,a?.question,...(a?.search||[])].filter(Boolean).join(' ')};
+ return {id:p.id,name:p.name,category:p.category,thumbnail:img(p.thumbnail),hook:a?.hook||p.category,words:[p.brand,a?.aliases,a?.question,...(a?.search||[])].filter(Boolean).join(' ')};
 });
 fs.writeFileSync(path.join(out,'data/sourcing.json'),json(publicChoices)+'\n');
 // Feed titles and descriptions stay in step with the visible Korean entry pages.
 let feed=sourceFeed(magazineRss(read('rss.xml')));
-for(const name of ['vendor-guide.html','instagram-sourcing.html','seller-guide.html','seller.html','brand-partnership.html']){
+for(const name of ['vendor-guide.html','instagram-sourcing.html','seller-guide.html','seller.html','brand-partnership.html','commission-calculator.html']){
  const source=fs.readFileSync(path.join(out,name),'utf8'),href=origin+name;
  const title=source.match(/<title>([^<]+)<\/title>/)[1],desc=source.match(/name="description" content="([^"]+)"/)[1];
  const item=`<item><title>${title}</title><link>${href}</link><guid isPermaLink="true">${href}</guid><description>${desc}</description></item>`;
@@ -296,7 +314,7 @@ if(process.argv.includes('--sync')){
   assert.ok(path.basename(name)===name);
   if(fs.existsSync(name))assert.ok(read(name).includes('id="seoInitial'),'Refusing to replace a hand-written page');
  }
- for(const name of [...current,...guides,'instagram-sourcing.html',...magazineFiles,...sourceFiles,'data/sourcing.json','rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
+ for(const name of [...current,...guides,'index.html','instagram-sourcing.html',...magazineFiles,...sourceFiles,'data/sourcing.json','rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
  for(const name of oldFiles){
   if(!current.has(name)&&path.basename(name)===name&&/^(product-s2h-\d+|showroom-.+)\.html$/.test(name)&&fs.existsSync(name)&&read(name).includes('id="seoInitial'))fs.unlinkSync(name);
  }
