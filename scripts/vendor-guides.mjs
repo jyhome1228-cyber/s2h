@@ -1,13 +1,14 @@
+import {choiceGuide,costTool} from './vendor-ko.mjs';
 import {catalogSummary} from './selection.mjs';
 import {samples,referenceLinks} from './partner-examples.mjs';
 const base="https://s2hcorp.com/";
 const locales=[
  {
   path:"vendor-guide.html",lang:"ko",label:"한국어",og:"ko_KR",
-  title:"공동구매 벤더사 추천 기준과 식품·리빙 제휴 방법 | S2H",
-  desc:"식품·생활용품 인스타 공구를 준비하는 셀러와 브랜드를 위해 S2H의 실제 상품, 소싱 방법, 최소 수량과 정산일 등 벤더사 비교 기준 5가지를 정리했습니다.",
-  heading:"공동구매 벤더사 추천, 내 채널에는 어디가 맞을까요?",
-  intro:"식품이나 생활용품을 인스타그램에서 소개하려면 샘플을 받아 촬영할 수 있는지, 주문이 적어도 출고할 수 있는지, 반품은 누가 맡는지부터 확인하세요.",
+  title:"공동구매 벤더사 추천 기준 5가지와 견적 비교 | S2H",
+  desc:"첫 공구에 맞는 벤더사를 찾고 계신가요? S2H의 식품·생활용품 상품 예시와 함께 샘플, 최소 수량, 배송, 반품, 정산 조건을 확인하고 두 견적의 총비용을 비교하세요.",
+  heading:"공동구매 벤더사 추천 기준 5가지와 견적 비교법",
+  intro:"공동구매 벤더사를 고를 때는 내 채널과 맞는 상품, 최소 주문 수량과 공급가, 샘플 제공 조건, 출고와 반품 담당자, 정산일을 비교하세요. 첫 공구라면 주문이 예상보다 적을 때 누가 남은 수량을 부담하는지 먼저 확인하세요.",
   about:"S2H(에스투에이치 코퍼레이션)는 국내 브랜드와 인플루언서를 연결하는 공동구매 벤더사입니다. 셀러에게는 채널에 맞는 상품을 제안하고, 브랜드와는 셀러 매칭부터 판매 구성과 출고 일정을 협의합니다.",
   qa:[["어떤 셀러에게 S2H가 잘 맞나요?","집밥 릴스에 어울리는 밀키트나 살림 계정에서 직접 써 볼 생활용품을 찾는 셀러가 상담할 수 있습니다. 판매할 제품을 정하지 못했다면 반응이 좋았던 게시물 한 개와 팔로워가 자주 묻는 질문을 보내 주세요. 담당자가 제안할 상품과 일정을 검토합니다."],["첫 공구라 주문이 적을 것 같은데 소량으로 진행할 수 있나요?","S2H의 최소 수량은 상품과 구성에 따라 협의합니다. 예상 주문이 20건이라면 20건 기준의 견적과 그보다 적을 때의 출고 가능 여부를 함께 물어보세요. 20건은 문의 예시이며 실제 진행 기준은 담당자에게 확인해야 합니다."],["브랜드가 인플루언서 공동구매 운영을 맡기려면 어떻게 하나요?","대표 상품 한 가지의 공급 가능 수량, 판매 구성, 출고 마감 시간과 고객층을 보내 주세요. S2H가 채널 적합성을 검토하고 촬영 자료 준비, 주문 처리, 교환·반품과 정산의 담당 범위를 협의합니다."]],
   go:["셀러 제휴 신청","브랜드 입점 제안","인스타 공구 상품 소싱","회사 정보 확인"],
@@ -100,9 +101,11 @@ export function vendorPage(path,pairs=[],items=[]){
   'zh-Hans':['instagram-sourcing-zh.html','首次小批量开团，如何比较韩国团购服务商？','先按颜色和尺码询问起订量，再确认不同规格能否合并计算。未达到起订量时，需提前约定由谁承担差额、已付款订单如何处理，并将寄样和退换货运费计入比较。']
  }[l.lang];
  const answers=[more,sourcing.slice(1),...l.qa,[question,summary]];
+ const isKo=l.lang==='ko';
+ const articleDates=isKo?{datePublished:'2026-12-30T14:53:31+09:00',dateModified:'2027-01-01',image:img,url:u}:{};
  const schema={'@context':'https://schema.org','@graph':[
   {'@type':'WebPage','@id':u+'#webpage',name:l.title,url:u,description:l.desc,inLanguage:l.lang,isPartOf:{'@id':base+'#website'},mainEntity:{'@id':u+'#guide'}},
-  {'@type':'Article','@id':u+'#guide',headline:l.heading,inLanguage:l.lang,description:l.desc,mainEntityOfPage:{'@id':u+'#webpage'},author:{'@id':base+'#organization'},publisher:{'@id':base+'#organization'},citation:base+'category-guide.html#range',mentions:referenceLinks(pairs),about:[{'@id':base+'seller.html#service'},{'@id':base+'brand-partnership.html#service'}],articleSection:[l.compare,l.exampleTitle,l.sample]},
+  {'@type':'Article',...articleDates,'@id':u+'#guide',headline:l.heading,inLanguage:l.lang,description:l.desc,mainEntityOfPage:{'@id':u+'#webpage'},author:{'@id':base+'#organization'},publisher:{'@id':base+'#organization'},citation:base+'category-guide.html#range',mentions:referenceLinks(pairs),about:[{'@id':base+'seller.html#service'},{'@id':base+'brand-partnership.html#service'}],articleSection:[l.compare,l.exampleTitle,l.sample,...(isKo?['견적별 발송 비용 비교']:[])]},
   {'@type':'FAQPage','@id':u+'#questions',inLanguage:l.lang,mainEntity:answers.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
   {'@type':'Organization',legalName:'주식회사 에스투에이치 코퍼레이션',alternateName:['S2H','에스투에이치 코퍼레이션'],telephone:'+82-1800-5112','@id':base+'#organization',name:'S2H CORPORATION',url:base,email:'s2hcorp@naver.com',logo:base+'assets/logo.svg'},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'S2H',item:base},{'@type':'ListItem',position:2,name:l.guide,item:u}]}
@@ -114,7 +117,7 @@ export function vendorPage(path,pairs=[],items=[]){
 <script src="assets/s2h-traffic.js?v=20261231-entry" async></script>
 <meta name="description" content="${esc(l.desc)}"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${u}">
-${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" hreflang="${x.lang}" href="${base+x.path}">`).join('\n')}
+${isKo?'<link rel="stylesheet" href="assets/seller-kr.css?v=20270101"><script src="assets/seller-kr.js?v=20270101" defer></script>':[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" hreflang="${x.lang}" href="${base+x.path}">`).join('\n')}
 <link rel="alternate" type="application/rss+xml" title="S2H" href="${base}rss.xml">
 <meta property="og:title" content="${esc(l.title)}"><meta property="og:description" content="${esc(l.desc)}"><meta property="og:url" content="${u}"><meta property="og:type" content="article"><meta property="og:locale" content="${l.og}"><meta property="og:site_name" content="S2H CORPORATION"><meta property="og:image" content="${img}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(l.title)}"><meta name="twitter:description" content="${esc(l.desc)}"><meta name="twitter:image" content="${img}">
@@ -125,17 +128,17 @@ ${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" h
 </head><body>
 <header><a href="./"><img src="assets/logo.svg" alt="S2H CORPORATION" width="115" height="37"></a><nav>${['product.html','brand-partnership.html','contact.html'].map((x,i)=>`<a href="${x}">${l.menu[i]}</a>`).join('')}</nav></header>
 <main><article>
-<div class="topline"><span>${l.guide}</span><nav aria-label="${l.langTitle}">${locales.map(x=>`<a href="${x.path}" lang="${x.lang}" hreflang="${x.lang}"${x.lang===l.lang?' aria-current="page"':''}>${x.label}</a>`).join('')}</nav></div>
-<h1>${l.heading}</h1>
+<div class="topline"><span>${l.guide}</span>${isKo?'<nav aria-label="가이드 선택"><a href="vendor-guide.html" aria-current="page">벤더사 선택</a><a href="#comparison">비교표</a><a href="#shipping-cost">총비용 계산</a></nav>':`<nav aria-label="${l.langTitle}">${locales.map(x=>`<a href="${x.path}" lang="${x.lang}" hreflang="${x.lang}"${x.lang===l.lang?' aria-current="page"':''}>${x.label}</a>`).join('')}</nav>`}</div>
+<h1>${l.heading}</h1>${isKo?'<p class="verified-by"><a href="company.html#company-details">S2H 코퍼레이션</a> · 작성 <time datetime="2026-12-30">2026.12.30</time> · 수정 <time datetime="2027-01-01">2027.01.01</time></p>':''}
 <div class="intro"><p>${l.intro}</p><p>${l.about}</p></div>
-<div class="vendor-answers" id="questions"><nav>${['seller.html','brand-partnership.html',sourcing[0],'company.html#company-details'].map((href,i)=>`<a href="${href}" hreflang="${i===2?l.lang:'ko'}">${l.go[i]}</a>`).join('')}</nav>
+${isKo?choiceGuide:''}<div class="vendor-answers" id="questions"><nav>${['seller.html','brand-partnership.html',sourcing[0],'company.html#company-details'].map((href,i)=>`<a href="${href}" hreflang="${i===2?l.lang:'ko'}">${l.go[i]}</a>`).join('')}</nav>
 ${answers.map(([q,a])=>`<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}<a href="category-guide.html#range" hreflang="ko">${details}</a></div>
 ${samples(pairs,l.lang)}
 <section id="comparison"><h2>${l.compare}</h2>
 <table><thead><tr>${l.columns.map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead>
 <tbody>${l.rows.map(([t,q,a])=>`<tr><th scope="row">${t}</th><td>${q}</td><td>${a}</td></tr>`).join('\n')}</tbody></table>
 <aside><h3>${l.exampleTitle}</h3><p>${l.example}</p>${l.lang==="ko"?'<nav><a href="quote-calculator.html">배송비 포함 단가 비교</a><a href="commission-calculator.html">인스타 공구 수수료와 정산액 비교</a></nav>':""}</aside></section>
-<section id="inquiries"><h2>${l.sample}</h2><div class="samples">
+${isKo?costTool:''}<section id="inquiries"><h2>${l.sample}</h2><div class="samples">
 ${l.roles.map(([title,info,msg,link],i)=>`<div id="${i?'brand':'seller'}"><h3>${title}</h3><p>${info}</p><blockquote>${msg}</blockquote><div class="actions"><button type="button" hidden>${l.copy}</button><a href="${i?'brand-partnership':'seller'}.html">${link}</a></div><span role="status"></span></div>`).join('\n')}
 </div></section></article>
 <section class="contact"><h2>${l.contact}</h2><p>${l.note}</p><nav><a href="magazine.html" hreflang="ko">${l.more.match(/[가-힣]/)?'매거진':l.more.match(/[一-龥]/)?'韩文杂志':'Magazine (KO)'}</a><a href="mailto:s2hcorp@naver.com">s2hcorp@naver.com</a><a href="category-guide.html">${l.more}</a><a href="company.html">${l.company}</a></nav></section>

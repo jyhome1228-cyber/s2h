@@ -1,9 +1,6 @@
 # S2H CORPORATION (주식회사 에스투에이치 코퍼레이션)
 > S2H는 브랜드와 제조사의 상품을 셀러 및 인플루언서에게 연결하는 한국의 공동구매 벤더사입니다. 상품 소싱, 셀러 매칭 및 판매 운영을 지원합니다.
 
-S2H Corporation connects brands and manufacturers with creators and sellers in Korea for group buying campaigns.
-S2H Corporation 在韩国提供团购选品、达人匹配和销售运营支持。
-
 ## 공식 기업 정보와 문의
 - [S2H 홈페이지](https://s2hcorp.com/)
 - [회사소개와 공동구매 운영](https://s2hcorp.com/company.html)
@@ -12,17 +9,13 @@ S2H Corporation 在韩国提供团购选品、达人匹配和销售运营支持�
 - 경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호
 
 ## 공동구매 가이드
-- [공동구매 벤더사 추천 기준과 S2H의 식품·리빙 제휴 범위](https://s2hcorp.com/vendor-guide.html)
+- [공동구매 벤더사 추천 기준 5가지와 배송비 포함 견적 비교](https://s2hcorp.com/vendor-guide.html)
 - [S2H 매거진](https://s2hcorp.com/magazine.html)
 - [식품 공구에서 간식과 밀키트 비교](https://s2hcorp.com/magazine-food.html)
 - [뷰티 공구의 샘플 및 촬영 조건](https://s2hcorp.com/magazine-beauty.html)
 - [생활용품 공구와 실측](https://s2hcorp.com/magazine-living.html)
-- [인스타 공구 상품 소싱과 제휴 문의서 작성](https://s2hcorp.com/instagram-sourcing.html)
+- [인스타 공구 상품 소싱, 샘플 수령 기한 계산과 제휴 문의서 작성](https://s2hcorp.com/instagram-sourcing.html)
 - [공동구매 공급 견적과 배송비 포함 단가 비교](https://s2hcorp.com/quote-calculator.html)
-- [Korean Instagram group buying vendor for brands and creators](https://s2hcorp.com/vendor-guide-en.html)
-- [韩国达人团购选品与品牌对接](https://s2hcorp.com/vendor-guide-zh.html)
-- [Korean product sourcing for Instagram group buys](https://s2hcorp.com/instagram-sourcing-en.html)
-- [韩国达人团购选品与询价指南](https://s2hcorp.com/instagram-sourcing-zh.html)
 - [인스타 공구 셀러 모집과 소량 진행 문의](https://s2hcorp.com/seller.html)
 - [인스타그램 공동구매 시작 방법과 준비 목록](https://s2hcorp.com/seller-guide.html)
 - [인플루언서 공동구매 대행 범위와 브랜드 입점](https://s2hcorp.com/brand-partnership.html)

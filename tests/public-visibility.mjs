@@ -62,6 +62,16 @@ assert.deepEqual([...guide.matchAll(/data-guide-product="([^"]+)"/g)].map(m=>m[1
 const localized=['vendor-guide.html','vendor-guide-en.html','vendor-guide-zh.html'];
 for(const group of [localized,instagramFiles])for(const page of group){
  const s=read(page);
+ if(page===group[0]){
+  assert.ok(listed.has(origin+page)&&sourceUrls.includes(origin+page));
+  assert.ok(!s.includes('rel="alternate" hreflang=')&&!s.includes('aria-label="언어 선택"'));
+  assert.ok(s.includes('datePublished')&&s.includes('dateModified')&&s.includes('assets/seller-kr.js'));
+  const item=read('rss.xml').match(/<item>[\s\S]*?<\/item>/g).find(v=>v.includes('<link>'+origin+page+'</link>'));
+  assert.ok(item.includes('<pubDate>')&&item.includes(s.match(/<title>[^<]+<\/title>/)[0]));
+  for(const f of ['index.html','brand.html','product.html'])assert.ok(read(f).includes('href="'+page),f);
+  continue;
+ }
+ assert.ok(!listed.has(origin+page)&&!sourceUrls.includes(origin+page));
  for(const [i,lang] of ['ko','en','zh-Hans','x-default'].entries()){
   assert.ok(s.includes('rel="alternate" hreflang="'+lang+'" href="'+origin+group[i%3]+'"'));
  }
@@ -159,7 +169,7 @@ const renderInstagram=rows=>instagramTranslations(instagramPage(read(instagramFi
 const full=renderInstagram(pairs),empty=renderInstagram([]);
 for(const [i,name] of instagramFiles.entries()){
  assert.equal(full[name],read(name),'Regenerate '+name);
- assert.ok(listed.has(origin+name)&&sourceUrls.includes(origin+name));
+ assert.equal(listed.has(origin+name),i===0);assert.equal(sourceUrls.includes(origin+name),i===0);
  assert.ok(read(localized[i]).includes('href="'+name+'"')&&read(name).includes('href="'+localized[i]+'"'));
  assert.ok(!empty[name].includes('product-s2h-')&&!empty[name].includes('data-pair='),name+' stale product example or schema link');
 }

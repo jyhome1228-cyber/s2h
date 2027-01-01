@@ -69,9 +69,7 @@ export function instagramTranslations(ko,pairs){
  const company=JSON.parse(ko.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'].find(x=>x['@type']==='Organization');
  const pages={};
  pages[instagramFiles[0]]=ko.replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n/g,'')
-  .replace('<link rel="alternate" type=',alternates+'\n<link rel="alternate" type=')
-  .replace(/<nav aria-label="언어 선택">[\s\S]*?<\/nav>/,'')
-  .replace('<span>셀러 가이드</span>','<span>셀러 가이드</span>'+menu('ko','언어 선택'));
+  .replace(/<nav aria-label="언어 선택">[\s\S]*?<\/nav>/,'');
  for(const l of locales.slice(1)){
   const url=base+l.path, title=esc(l.title), desc=esc(l.desc), img=base+'assets/social-preview-blue.png?v=20261217';
   const article={'@type':'Article','@id':url+'#article',headline:l.heading,inLanguage:l.lang,description:l.desc,mainEntityOfPage:{'@id':url+'#webpage'},author:{'@id':company['@id']},publisher:{'@id':company['@id']},citation:base+'category-guide.html#range',mentions:referenceLinks(pairs),about:{'@id':base+'seller.html#service'},articleSection:[l.section,l.brief],translationOfWork:{'@id':base+instagramFiles[0]+'#article'}};

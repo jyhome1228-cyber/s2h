@@ -164,7 +164,20 @@ try {
      await page.locator("#copy").click();
      await page.waitForFunction(()=>document.querySelector("#compose [role=status]").textContent);
     }
+    if(path==="vendor-guide.html"){
+     const fee=page.locator("#vendor-cost output");
+     assert.match(await fee.innerText(),/B의 총비용이 10,000원/);
+     const count=page.locator("#vendor-cost .total input");
+     await count.fill("0");assert.match(await fee.innerText(),/정수/);
+     await page.locator("#vendor-cost button").click();
+     assert.match(await fee.innerText(),/A 260,000원.*B 250,000원/);
+    }
     if(path==="instagram-sourcing.html"){
+     const date=page.locator("#sourcing-date input[type=date]"), deadline=page.locator("#sourcing-date output");
+     await date.fill("2096-03-03");
+     assert.match(await deadline.innerText(),/2096년 2월 27일/);
+     await page.locator("#sourcing-date input[type=number]").first().fill("91");
+     assert.match(await deadline.innerText(),/준비 기간/);
      for(const [pair,product,question] of [["098,099","홍익동태탕","합배송"],["032,043","바나코 타월","교환 조건"],["025,062","듀얼테트라","영상의 재사용"]]){
        await page.locator('[data-pair="'+pair+'"] button').click();
        const value=await page.locator("#preview").innerText();

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const origin = 'https://s2hcorp.com/';
 const key = '5b1ed49791c49684fd67122808c98214';
-const paths = [...sourceFiles,'magazine.html','magazine-food.html','magazine-beauty.html','magazine-living.html','', 'company.html', 'product.html', 'seller.html', 'brand.html', 'brand-partnership.html', 'contact.html', 'seller-guide.html', 'category-guide.html', 'faq.html', 'vendor-guide.html', 'vendor-guide-en.html', 'vendor-guide-zh.html',...instagramFiles,'quote-calculator.html','commission-calculator.html'];
+const paths = [...sourceFiles,'magazine.html','magazine-food.html','magazine-beauty.html','magazine-living.html','', 'company.html', 'product.html', 'seller.html', 'brand.html', 'brand-partnership.html', 'contact.html', 'seller-guide.html', 'category-guide.html', 'faq.html', 'vendor-guide.html',instagramFiles[0],'quote-calculator.html','commission-calculator.html'];
 // Include the exact public entities from this build after verifying the live sitemap.
 const entities = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(m=>m[1]).filter(s=>s.startsWith(origin+'product-s2h-')||s.startsWith(origin+'showroom-'));
@@ -76,6 +76,8 @@ async function ready() {
 }
 if(process.argv.includes('--test')){
   assert.ok(/^[a-f0-9]{32}$/.test(key));
+  assert.ok(!urls.some(u=>/-(en|zh)\.html$/.test(u)));
+  assert.deepEqual(changedEntries(new Set(['vendor-guide.html','instagram-sourcing.html'])),[origin+'vendor-guide.html',origin+'instagram-sourcing.html']);
   assert.equal(fs.readFileSync(key+'.txt','utf8').trim(),key);
   assert.equal(new Set(urls).size,urls.length);
   assert.ok(urls.every(url=>new URL(url).origin===new URL(origin).origin&&!url.includes('/admin/')));

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://s2hcorp.com/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://s2hcorp.com/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://s2hcorp.com/company.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://s2hcorp.com/product.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://s2hcorp.com/product.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://s2hcorp.com/seller.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://s2hcorp.com/brand.html</loc></url>
+  <url><loc>https://s2hcorp.com/brand.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://s2hcorp.com/brand-partnership.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://s2hcorp.com/contact.html</loc></url>
   <url><loc>https://s2hcorp.com/privacy.html</loc></url>
@@ -12,13 +12,9 @@
   <url><loc>https://s2hcorp.com/category-guide.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://s2hcorp.com/faq.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://s2hcorp.com/vendor-guide.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://s2hcorp.com/vendor-guide-en.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://s2hcorp.com/vendor-guide-zh.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://s2hcorp.com/commission-calculator.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://s2hcorp.com/quote-calculator.html</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://s2hcorp.com/instagram-sourcing.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://s2hcorp.com/instagram-sourcing-en.html</loc><lastmod>2027-01-01</lastmod></url>
-  <url><loc>https://s2hcorp.com/instagram-sourcing-zh.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://s2hcorp.com/magazine.html</loc></url>
   <url><loc>https://s2hcorp.com/magazine-food.html</loc></url>
   <url><loc>https://s2hcorp.com/magazine-beauty.html</loc></url>

@@ -1,0 +1,33 @@
+.verified-by{font-size:14px;line-height:1.6;margin:-6px 0 20px;color:#425c6b}
+.kr-guide{margin:36px 0 30px;border-top:2px solid var(--ink);padding-top:20px}
+.kr-guide h2{font-size:21px;margin-bottom:9px}
+.kr-guide p{max-width:840px;line-height:1.7;font-size:15px}
+.kr-guide .guide-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:16px}
+.kr-guide .guide-choices>div{border-top:1px solid var(--line);padding-top:14px}
+.kr-guide .guide-choices h3{font-size:17px}
+.kr-guide .guide-choices a{display:inline-block;margin-top:8px;font-size:15px}
+.kr-tool{background:var(--pale);padding:20px;margin-top:18px}
+.kr-tool[hidden]{display:none}
+.kr-tool label{display:flex;flex-direction:column;gap:5px;font-size:14px;min-width:0}
+.kr-tool input{border:1px solid #92a3ad;background:#fff;min-width:0;width:100%;border-radius:0;font:inherit;font-size:16px;min-height:44px;padding:8px;letter-spacing:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.kr-tool input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.kr-tool .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kr-tool fieldset{padding:12px 0 0;margin:15px 0 0;border:0;border-top:1px solid var(--line);min-width:0}
+.kr-tool legend{font-weight:650;padding:0 10px 0 0}
+.kr-tool .total{max-width:300px}
+.kr-tool output{display:block;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-weight:650;color:var(--blue);font-size:16px;white-space:pre-line}
+.kr-guide .fineprint{font-size:14px;color:#425c6b;margin-top:10px}
+.kr-tool button{margin-top:12px;padding:8px 11px;font-size:14px}
+.kr-tool button:disabled{opacity:.6;cursor:default}
+.kr-guide,.kr-tool,#brief,#inquiries,#comparison{scroll-margin-top:16px}
+@media(max-width:740px){
+ .kr-guide .guide-choices{grid-template-columns:1fr;gap:15px}
+ .kr-guide h2{font-size:19px}
+ .kr-tool{padding:15px}
+ .kr-tool .fields{grid-template-columns:1fr 1fr;gap:10px}
+ .kr-tool label:first-child{grid-column:1/-1}
+ .kr-tool .total{max-width:none}
+ .kr-tool input[type=date]{appearance:none}
+ .kr-tool output{font-size:15px}
+ .verified-by{font-size:13px}
+}

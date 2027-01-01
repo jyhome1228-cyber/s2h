@@ -180,19 +180,15 @@ function sourceIndex(items,groups){
  const lines=[
   '# S2H CORPORATION (주식회사 에스투에이치 코퍼레이션)',
   '> S2H는 브랜드와 제조사의 상품을 셀러 및 인플루언서에게 연결하는 한국의 공동구매 벤더사입니다. 상품 소싱, 셀러 매칭 및 판매 운영을 지원합니다.',
-  '', 'S2H Corporation connects brands and manufacturers with creators and sellers in Korea for group buying campaigns.',
-  'S2H Corporation 在韩国提供团购选品、达人匹配和销售运营支持。',
   '', '## 공식 기업 정보와 문의',
   link('S2H 홈페이지',''),link('회사소개와 공동구매 운영','company.html'),link('제휴 문의','contact.html'),
   '- 대표전화 1800-5112 · s2hcorp@naver.com',
   '- 경기도 남양주시 다산순환로 20, 디에이동 7층 07-011호',
   '', '## 공동구매 가이드',
-  link('공동구매 벤더사 추천 기준과 S2H의 식품·리빙 제휴 범위',guides[0]),
+  link('공동구매 벤더사 추천 기준 5가지와 배송비 포함 견적 비교',guides[0]),
   link('S2H 매거진','magazine.html'),link('식품 공구에서 간식과 밀키트 비교','magazine-food.html'),
   link('뷰티 공구의 샘플 및 촬영 조건','magazine-beauty.html'),link('생활용품 공구와 실측','magazine-living.html'),
-  link('인스타 공구 상품 소싱과 제휴 문의서 작성','instagram-sourcing.html'),link('공동구매 공급 견적과 배송비 포함 단가 비교','quote-calculator.html'),
-  link('Korean Instagram group buying vendor for brands and creators',guides[1]),link('韩国达人团购选品与品牌对接',guides[2]),
-  link('Korean product sourcing for Instagram group buys',instagramFiles[1]),link('韩国达人团购选品与询价指南',instagramFiles[2]),
+  link('인스타 공구 상품 소싱, 샘플 수령 기한 계산과 제휴 문의서 작성','instagram-sourcing.html'),link('공동구매 공급 견적과 배송비 포함 단가 비교','quote-calculator.html'),
   link('인스타 공구 셀러 모집과 소량 진행 문의','seller.html'),link('인스타그램 공동구매 시작 방법과 준비 목록','seller-guide.html'),
   link('인플루언서 공동구매 대행 범위와 브랜드 입점','brand-partnership.html'),
   link('공동구매 셀러 수수료와 취소 반영 정산액 계산기','commission-calculator.html'),
@@ -292,7 +288,8 @@ let feed=sourceFeed(magazineRss(read('rss.xml')));
 for(const name of ['vendor-guide.html','instagram-sourcing.html','seller-guide.html','seller.html','brand-partnership.html','commission-calculator.html']){
  const source=fs.readFileSync(path.join(out,name),'utf8'),href=origin+name;
  const title=source.match(/<title>([^<]+)<\/title>/)[1],desc=source.match(/name="description" content="([^"]+)"/)[1];
- const item=`<item><title>${title}</title><link>${href}</link><guid isPermaLink="true">${href}</guid><description>${desc}</description></item>`;
+ const published={'vendor-guide.html':'Wed, 30 Dec 2026 14:53:31 +0900','instagram-sourcing.html':'Wed, 30 Dec 2026 15:15:41 +0900'}[name];
+ const item=`<item><title>${title}</title><link>${href}</link><guid isPermaLink="true">${href}</guid>${published?'<pubDate>'+published+'</pubDate>':''}<description>${desc}</description></item>`;
  if(feed.includes('<link>'+href+'</link>'))feed=feed.replace(/<item>[\s\S]*?<\/item>/g,v=>v.includes('<link>'+href+'</link>')?item:v);
  else feed=feed.replace('<!--sourcing:start-->',()=>item+'\n<!--sourcing:start-->');
 }
@@ -301,7 +298,8 @@ const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]
  const path=new URL(href).pathname;
  return !/^\/(product-detail|brand-showroom|product-s2h-\d+|showroom-.+)\.html$/.test(path);
 });
-for(const file of [...guides,...instagramFiles,...magazineFiles,...sourceFiles])if(!urls.includes(origin+file))urls.push(origin+file);
+// Retain translated URLs for existing links. Submit only Korean guides.
+for(const file of [guides[0],instagramFiles[0],...magazineFiles,...sourceFiles])if(!urls.includes(origin+file))urls.push(origin+file);
 urls.push(...products.map(url),...Object.values(brands).map(p=>origin+p));
 assert.equal(new Set(urls).size,urls.length);
 // Retain editorial revision dates supplied by the site, never refresh dates on every rebuild.
