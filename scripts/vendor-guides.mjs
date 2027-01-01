@@ -91,7 +91,7 @@ export function vendorPage(path,pairs=[],items=[]){
  const l=locales.find(x=>x.path===path),u=base+path,img=base+'assets/social-preview-blue.png?v=20261217';
  const [question,summary,details]=catalogSummary(items,l.lang);
  const more={
-  ko:['공동구매 벤더사를 통할 때와 제조사에 직접 연락할 때 무엇이 다른가요?','관심 브랜드와 판매 구성이 정해졌다면 제조사에 바로 공급 조건을 물어볼 수 있습니다. 여러 브랜드를 비교하거나 출고·고객 응대까지 함께 조율할 파트너가 필요하면 S2H 같은 벤더사에 채널과 희망 일정을 보내세요. 두 방식 모두 업무별 담당자와 정산 기준을 문서로 확인하세요.'],
+  ko:['추천받은 공동구매 벤더사에 어떤 자료부터 요청할까요?','견적서와 함께 출고 일정표, 고객 문의 담당자 연락처, 개인정보를 가린 정산서 예시를 요청하세요. 예를 들어 20건 중 2건이 취소됐다면 판매 수수료를 몇 건에 적용하고 이미 발송한 주문의 반품비는 누가 부담하는지 확인하세요. 업체마다 답이 다르면 같은 주문 사례로 다시 계산해 달라고 하세요.'],
   en:['Should I approach the manufacturer or a group buying vendor?','If you know the brand and pack size, request a direct quote. If you are comparing several brands or need help coordinating fulfillment and customer support, send S2H a channel link and campaign dates. Confirm the division of work and payout terms in writing.'],
   'zh-Hans':['直接联系厂家还是找团购服务商？','如果已选定品牌和规格，可以直接向厂家询价。需要跨品牌选品或协调发货和售后时，可把账号链接和开团时间发给 S2H。无论选择哪种方式，都建议书面确认分工和结算依据。']
  }[l.lang];
