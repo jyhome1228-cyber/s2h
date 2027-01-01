@@ -1,3 +1,4 @@
+import {instagramTranslations,instagramFiles} from './instagram-locales.mjs';
 import {examples,instagramPage} from './partner-examples.mjs';
 import {collectionPages,sourceFiles,groups as ranges,pathFor,sourceFeed} from './sourcing.mjs';
 import {magazineFiles,renderMagazine,magazineRss} from './magazine.mjs';
@@ -191,6 +192,7 @@ function sourceIndex(items,groups){
   link('뷰티 공구의 샘플 및 촬영 조건','magazine-beauty.html'),link('생활용품 공구와 실측','magazine-living.html'),
   link('인스타 공구 상품 소싱과 제휴 문의서 작성','instagram-sourcing.html'),link('공동구매 공급 견적과 배송비 포함 단가 비교','quote-calculator.html'),
   link('Korean Instagram group buying vendor for brands and creators',guides[1]),link('韩国达人团购选品与品牌对接',guides[2]),
+  link('Korean product sourcing for Instagram group buys',instagramFiles[1]),link('韩国达人团购选品与询价指南',instagramFiles[2]),
   link('인스타 공구 셀러 모집과 소량 진행 문의','seller.html'),link('인스타그램 공동구매 시작 방법과 준비 목록','seller-guide.html'),
   link('인플루언서 공동구매 대행 범위와 브랜드 입점','brand-partnership.html'),
   link('공동구매 셀러 수수료와 취소 반영 정산액 계산기','commission-calculator.html'),
@@ -227,7 +229,8 @@ for(const entry of fs.readdirSync(root,{withFileTypes:true})){
 
 const pairs=examples(products,seo.answerFor);
 for(const pathName of guides)fs.writeFileSync(path.join(out,pathName),vendorPage(pathName,pairs,products));
-fs.writeFileSync(path.join(out,'instagram-sourcing.html'),instagramPage(read('instagram-sourcing.html'),pairs));
+const instagram=instagramTranslations(instagramPage(read('instagram-sourcing.html'),pairs),pairs);
+for(const name of instagramFiles)fs.writeFileSync(path.join(out,name),instagram[name]);
 fs.writeFileSync(path.join(out,'category-guide.html'),categoryGuide(read('category-guide.html'),products));
 const ids=products.map(p=>p.id);
 const groups=groupBrands(products,layout);
@@ -298,7 +301,7 @@ const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]
  const path=new URL(href).pathname;
  return !/^\/(product-detail|brand-showroom|product-s2h-\d+|showroom-.+)\.html$/.test(path);
 });
-for(const file of [...guides,...magazineFiles,...sourceFiles])if(!urls.includes(origin+file))urls.push(origin+file);
+for(const file of [...guides,...instagramFiles,...magazineFiles,...sourceFiles])if(!urls.includes(origin+file))urls.push(origin+file);
 urls.push(...products.map(url),...Object.values(brands).map(p=>origin+p));
 assert.equal(new Set(urls).size,urls.length);
 // Retain editorial revision dates supplied by the site, never refresh dates on every rebuild.
@@ -314,7 +317,7 @@ if(process.argv.includes('--sync')){
   assert.ok(path.basename(name)===name);
   if(fs.existsSync(name))assert.ok(read(name).includes('id="seoInitial'),'Refusing to replace a hand-written page');
  }
- for(const name of [...current,...guides,'index.html','instagram-sourcing.html',...magazineFiles,...sourceFiles,'data/sourcing.json','rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
+ for(const name of [...current,...guides,'index.html',...instagramFiles,...magazineFiles,...sourceFiles,'data/sourcing.json','rss.xml','llms.txt','assets/resolve-entry.js','category-guide.html','assets/catalog-layout.js','product.html','brand.html','sitemap.xml'])fs.copyFileSync(path.join(out,name),path.join(root,name));
  for(const name of oldFiles){
   if(!current.has(name)&&path.basename(name)===name&&/^(product-s2h-\d+|showroom-.+)\.html$/.test(name)&&fs.existsSync(name)&&read(name).includes('id="seoInitial'))fs.unlinkSync(name);
  }

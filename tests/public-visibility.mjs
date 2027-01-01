@@ -1,5 +1,7 @@
 // Verify the exact checked-in public build without contacting production.
 import fs from 'node:fs';
+import {instagramFiles,instagramTranslations} from '../scripts/instagram-locales.mjs';
+import {examples,instagramPage} from '../scripts/partner-examples.mjs';
 import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const origin='https://s2hcorp.com/';
@@ -58,10 +60,10 @@ for(const e of entities)assert.ok(sourceUrls.includes(origin+e),'Missing source 
 const guide=read('category-guide.html');
 assert.deepEqual([...guide.matchAll(/data-guide-product="([^"]+)"/g)].map(m=>m[1]).sort(),[...dir.products].sort());
 const localized=['vendor-guide.html','vendor-guide-en.html','vendor-guide-zh.html'];
-for(const page of localized){
+for(const group of [localized,instagramFiles])for(const page of group){
  const s=read(page);
  for(const [i,lang] of ['ko','en','zh-Hans','x-default'].entries()){
-  assert.ok(s.includes('rel="alternate" hreflang="'+lang+'" href="'+origin+localized[i%3]+'"'));
+  assert.ok(s.includes('rel="alternate" hreflang="'+lang+'" href="'+origin+group[i%3]+'"'));
  }
 }
 const questions=new Set(),leads=new Set();
@@ -117,7 +119,7 @@ console.log('Verified all sourcing collections and '+sourcingAnswers+' visible s
 
 const normalize=v=>v.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 let partnerAnswers=0;
-for(const name of [...localized,'commission-calculator.html','instagram-sourcing.html','seller.html','brand-partnership.html','seller-guide.html','faq.html']){
+for(const name of [...localized,'commission-calculator.html',...instagramFiles,'seller.html','brand-partnership.html','seller-guide.html','faq.html']){
  const doc=read(name);
  const visible=normalize(doc.split('<body')[1].replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<[^>]*>/g,''));
  const graph=[...doc.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>{
@@ -129,7 +131,7 @@ for(const name of [...localized,'commission-calculator.html','instagram-sourcing
   assert.ok(visible.includes(normalize(q.name))&&visible.includes(normalize(q.acceptedAnswer.text)),name+' missing '+q.name);
   partnerAnswers++;
  }
- if(localized.includes(name)||name==='instagram-sourcing.html'){
+ if(localized.includes(name)||instagramFiles.includes(name)){
   const ids=[...doc.matchAll(/data-pid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,2*(doc.match(/data-pair="/g)||[]).length,name+' incomplete pair');
   for(const id of ids)assert.ok(choiceIds.has(id)&&doc.includes('href="product-'+id+'.html"'),name+' invalid product '+id);
@@ -151,3 +153,14 @@ for(const file of ['meals','living','snacks','drinks','beauty','health']){
 assert.ok(listed.has(origin+'commission-calculator.html')&&sourceUrls.includes(origin+'commission-calculator.html'));
 assert.ok(read('rss.xml').includes('<link>'+origin+'commission-calculator.html</link>'));
 console.log('Verified the home collection, sourcing comparisons and settlement calculator.');
+
+const pairs=examples(choices,p=>p);
+const renderInstagram=rows=>instagramTranslations(instagramPage(read(instagramFiles[0]),rows),rows);
+const full=renderInstagram(pairs),empty=renderInstagram([]);
+for(const [i,name] of instagramFiles.entries()){
+ assert.equal(full[name],read(name),'Regenerate '+name);
+ assert.ok(listed.has(origin+name)&&sourceUrls.includes(origin+name));
+ assert.ok(read(localized[i]).includes('href="'+name+'"')&&read(name).includes('href="'+localized[i]+'"'));
+ assert.ok(!empty[name].includes('product-s2h-')&&!empty[name].includes('data-pair='),name+' stale product example or schema link');
+}
+console.log('Verified localized Instagram guide rebuilds, reciprocal links and removal of unavailable examples.');

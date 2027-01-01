@@ -37,7 +37,7 @@ const locales=[
   intro:"S2H Corporation is a Korean group buying vendor. We help Instagram creators source products and match brands with sellers for campaigns in Korea. Start with a sample request or a product proposal.",
   about:"Ask each vendor to quote the same pack size and delivery destination. Compare total shipping costs, who handles returns and when the seller receives payment. S2H agrees on those terms for each campaign.",
   qa:[["Can a creator ask for a small first run?","Yes. Send S2H a channel link, audience profile, estimated orders and launch window. Ask for the minimum quantity per option and whether orders below that threshold can ship. Availability and pricing depend on the product."],["What should a brand send to reach Korean creators?","Share one product sheet, stock by option, a sample date, shipping restrictions and the audience you want to reach. S2H reviews the potential match, then discusses campaign responsibilities. Confirm the supported delivery area before advertising a launch."]],
-  go:["Creator application (KO)","Brand proposal (KO)","Sourcing guide (KO)","Company details (KO)"],
+  go:["Creator application (KO)","Brand proposal (KO)","Instagram product sourcing","Company details (KO)"],
   menu:["Products","For brands","Contact"],langTitle:"Language",guide:"Group buying in Korea",
   compare:"Vendor comparison checklist",columns:["Topic","Ask the vendor","Request"],
   rows:[
@@ -64,7 +64,7 @@ const locales=[
   intro:"S2H Corporation 是一家韩国团购服务商，协助 Instagram 达人挑选商品，也为希望进入韩国团购渠道的品牌寻找合适的合作达人。",
   about:"选择合作商时，请用相同的商品规格、数量和收货地区询价。除供货价外，还要核对样品到货时间、运费、售后责任和结算日期。具体分工由双方按商品协商。",
   qa:[["第一次做团购，可以先咨询小批量供货吗？","可以向 S2H 提供账号链接、粉丝偏好、预计订单量和计划开团时间。请按规格确认起订量、未达起订量时的处理方式和样品费用。是否可以小批量发货取决于具体商品。"],["品牌方想在韩国找团购达人，需要准备什么？","请先提供一款主打商品的规格、供货条件、可用库存、样品寄送日期及目标客群。S2H 将评估销售渠道，再与品牌方商定素材使用权限、配送范围、退换货和结算方式。"]],
-  go:["达人合作（韩文）","品牌入驻（韩文）","选品指南（韩文）","公司信息（韩文）"],
+  go:["达人合作（韩文）","品牌入驻（韩文）","Instagram 选品询价","公司信息（韩文）"],
   menu:["查看商品","品牌合作","联系我们"],langTitle:"选择语言",guide:"韩国团购合作指南",
   compare:"团购合作商对比清单",columns:["项目","需要询问的问题","建议索取的资料"],
   rows:[
@@ -94,7 +94,12 @@ export function vendorPage(path,pairs=[],items=[]){
   en:['Should I approach the manufacturer or a group buying vendor?','If you know the brand and pack size, request a direct quote. If you are comparing several brands or need help coordinating fulfillment and customer support, send S2H a channel link and campaign dates. Confirm the division of work and payout terms in writing.'],
   'zh-Hans':['直接联系厂家还是找团购服务商？','如果已选定品牌和规格，可以直接向厂家询价。需要跨品牌选品或协调发货和售后时，可把账号链接和开团时间发给 S2H。无论选择哪种方式，都建议书面确认分工和结算依据。']
  }[l.lang];
- const answers=[more,...l.qa,[question,summary]];
+ const sourcing={
+  ko:['instagram-sourcing.html','첫 공구에서 벤더사 두 곳의 소량 발주 조건은 어떻게 비교하나요?','두 곳에 같은 주문 예상표를 보내세요. 한 곳은 색상을 합쳐 계산하고 다른 곳은 색상마다 최소 수량을 정할 수 있습니다. 주문이 적은 색상만 발주를 취소할 수 있는지, 부족한 수량을 셀러가 매입해야 하는지까지 비교하세요.'],
+  en:['instagram-sourcing-en.html','How should I compare vendors for a small first campaign?','Request the minimum for each size or color, then ask whether you can combine options. Confirm who pays for any shortfall and what happens to prepaid orders if the minimum is missed. Include sample and return shipping in the comparison.'],
+  'zh-Hans':['instagram-sourcing-zh.html','首次小批量开团，如何比较韩国团购服务商？','先按颜色和尺码询问起订量，再确认不同规格能否合并计算。未达到起订量时，需提前约定由谁承担差额、已付款订单如何处理，并将寄样和退换货运费计入比较。']
+ }[l.lang];
+ const answers=[more,sourcing.slice(1),...l.qa,[question,summary]];
  const schema={'@context':'https://schema.org','@graph':[
   {'@type':'WebPage','@id':u+'#webpage',name:l.title,url:u,description:l.desc,inLanguage:l.lang,isPartOf:{'@id':base+'#website'},mainEntity:{'@id':u+'#guide'}},
   {'@type':'Article','@id':u+'#guide',headline:l.heading,inLanguage:l.lang,description:l.desc,mainEntityOfPage:{'@id':u+'#webpage'},author:{'@id':base+'#organization'},publisher:{'@id':base+'#organization'},citation:base+'category-guide.html#range',mentions:referenceLinks(pairs),about:[{'@id':base+'seller.html#service'},{'@id':base+'brand-partnership.html#service'}],articleSection:[l.compare,l.exampleTitle,l.sample]},
@@ -123,7 +128,7 @@ ${[...locales,{lang:'x-default',path:guides[0]}].map(x=>`<link rel="alternate" h
 <div class="topline"><span>${l.guide}</span><nav aria-label="${l.langTitle}">${locales.map(x=>`<a href="${x.path}" lang="${x.lang}" hreflang="${x.lang}"${x.lang===l.lang?' aria-current="page"':''}>${x.label}</a>`).join('')}</nav></div>
 <h1>${l.heading}</h1>
 <div class="intro"><p>${l.intro}</p><p>${l.about}</p></div>
-<div class="vendor-answers" id="questions"><nav>${['seller.html','brand-partnership.html','instagram-sourcing.html','company.html#company-details'].map((href,i)=>`<a href="${href}" hreflang="ko">${l.go[i]}</a>`).join('')}</nav>
+<div class="vendor-answers" id="questions"><nav>${['seller.html','brand-partnership.html',sourcing[0],'company.html#company-details'].map((href,i)=>`<a href="${href}" hreflang="${i===2?l.lang:'ko'}">${l.go[i]}</a>`).join('')}</nav>
 ${answers.map(([q,a])=>`<h2>${esc(q)}</h2><p>${esc(a)}</p>`).join('\n')}<a href="category-guide.html#range" hreflang="ko">${details}</a></div>
 ${samples(pairs,l.lang)}
 <section id="comparison"><h2>${l.compare}</h2>

@@ -18,8 +18,9 @@ const hidden=rows.filter(p=>!ids.includes(p.id)).map(p=>p.id);
 const offlineLayout={hidden,order:ids,home:[],brandOrder:[],newProducts:{},productEdits:{},purgedProducts:{},trashedProducts:{},showroomProducts:{}};
 assert.ok(ids.length && brands.length);
 pages.push("brand-partnership.html","product-s2h-013.html","product-detail.html?id=s2h-013","showroom-NGT.html","brand-showroom.html?brand=NGT");
+const instagramPages=["instagram-sourcing.html","instagram-sourcing-en.html","instagram-sourcing-zh.html"];
 const vendorPages=["vendor-guide.html","vendor-guide-en.html","vendor-guide-zh.html"];
-pages.push(...routeList.filter(path=>path.startsWith("sourcing")),"magazine.html","magazine-food.html","magazine-beauty.html","magazine-living.html",...vendorPages,"instagram-sourcing.html","quote-calculator.html","commission-calculator.html","category-guide.html","seller-guide.html","faq.html");
+pages.push(...routeList.filter(path=>path.startsWith("sourcing")),"magazine.html","magazine-food.html","magazine-beauty.html","magazine-living.html",...vendorPages,...instagramPages,"quote-calculator.html","commission-calculator.html","category-guide.html","seller-guide.html","faq.html");
 const sizes = [320,390,768,1024,1440];
 const report = [];
 await mkdir("qa-results",{recursive:true});
@@ -64,7 +65,7 @@ try {
    try {
     const response=await page.goto(base+path,{waitUntil:"domcontentloaded"});
     assert.equal(response?.status(),200,"page response");
-    if(path!=="admin/index.html"&&!vendorPages.includes(path)&&!["instagram-sourcing.html","quote-calculator.html","commission-calculator.html","category-guide.html","seller-guide.html","faq.html"].includes(path)){
+    if(path!=="admin/index.html"&&!vendorPages.includes(path)&&![...instagramPages,"quote-calculator.html","commission-calculator.html","category-guide.html","seller-guide.html","faq.html"].includes(path)){
      await page.locator("#entryScreen").waitFor({state:"hidden",timeout:5000});
      await page.locator(".s2h-mobile-toggle").waitFor({state:"attached"});
      if(width<=760){
@@ -121,7 +122,7 @@ try {
      await page.locator("#copy").click();
      await page.waitForFunction(()=>document.getElementById("result").textContent.length>0);
     }
-    if(vendorPages.includes(path)||path==="instagram-sourcing.html"){
+    if(vendorPages.includes(path)||instagramPages.includes(path)){
      const examples=page.locator("#product-examples .case-grid article");
      await examples.first().waitFor({state:"visible"});
      assert.equal(await examples.count(),3);
@@ -140,6 +141,28 @@ try {
       await page.locator("#"+id+" button").click();
       await page.waitForFunction(id=>document.querySelector("#"+id+" [role=status]").textContent.length>0,id);
      }
+    }
+    if(instagramPages.includes(path)){
+     await page.locator("#estimate").fill("12 + 8 <test>");
+     assert.ok((await page.locator("#preview").innerText()).includes("12 + 8 <test>"));
+     await page.locator("#estimate").fill("");
+     assert.ok(!(await page.locator("#preview").innerText()).includes("12 + 8"));
+    }
+    if(instagramPages.slice(1).includes(path)){
+     const en=path.endsWith("-en.html");
+     assert.equal(await page.locator(".topline [aria-current]").getAttribute("href"),path);
+     for(const card of await page.locator("[data-pair]").all()){
+      await card.locator("button").click();
+      const preview=await page.locator("#preview").innerText();
+      for(const name of await card.locator("[data-pid]").allTextContents())assert.ok(preview.includes(name));
+      assert.ok(preview.includes(en?"minimums by option":"各规格供货价"));
+     }
+     await page.locator("#category").selectOption("0");
+     await page.locator("#item").fill("Example <em>123</em>");
+     const updated=await page.locator("#preview").innerText();
+     assert.ok(updated.includes("Example <em>123</em>")&&updated.includes(en?"combined shipping":"合并配送"));
+     await page.locator("#copy").click();
+     await page.waitForFunction(()=>document.querySelector("#compose [role=status]").textContent);
     }
     if(path==="instagram-sourcing.html"){
      for(const [pair,product,question] of [["098,099","홍익동태탕","합배송"],["032,043","바나코 타월","교환 조건"],["025,062","듀얼테트라","영상의 재사용"]]){

@@ -25,15 +25,15 @@ export function examples(products,answerFor){
 }
 const language={
  ko:['어떤 상품으로 문의할 수 있나요?','S2H 공개 상품으로 구성한 소싱 예시입니다. 상품명을 누르면 상세 정보를, 두 상품 비교를 누르면 선택한 목록을 볼 수 있습니다. 공급 여부와 일정은 상담 후 결정됩니다.','두 상품 비교','이 조합으로 문의서 작성'],
- en:['What can you source through S2H?','These examples link to the Korean product catalog. Confirm availability and terms with S2H for each campaign.','Compare in Korean'],
- 'zh-Hans':['可以通过 S2H 对接哪些商品？','以下为韩国团购选品示例，商品详情为韩文。具体供货条件和销售档期需要逐项确认。','查看韩文商品对比']
+ en:['What can you source through S2H?','These examples link to the Korean product catalog. Confirm availability and terms with S2H for each campaign.','Compare in Korean','Use in request'],
+ 'zh-Hans':['可以通过 S2H 对接哪些商品？','以下为韩国团购选品示例，商品详情为韩文。具体供货条件和销售档期需要逐项确认。','查看韩文商品对比','用这组商品询价']
 };
 export function samples(rows,lang='ko',mode='vendor'){
  if(!rows.length)return '';
  const [heading,caption,compare,fill]=language[lang];
- return `<section id="product-examples" aria-labelledby="examples-heading"><h2 id="examples-heading">${mode==='instagram'?'내 인스타그램 채널에 맞는 첫 공구 상품은?':heading}</h2><p>${caption}</p><div class="case-grid">${rows.map(r=>{
+ return `<section id="product-examples" aria-labelledby="examples-heading"><h2 id="examples-heading">${mode==='instagram'&&lang==='ko'?'내 인스타그램 채널에 맞는 첫 공구 상품은?':heading}</h2><p>${caption}</p><div class="case-grid">${rows.map(r=>{
   const [title,intro]=r[lang];
-  return `<article data-pair="${r.ids.join(',')}"><h3>${title}</h3><p>${intro}</p><ul>${r.pair.map(p=>`<li lang="ko"><a data-pid="${p.id}" href="product-${p.id}.html">${esc(p.name)}</a>${lang==='ko'?`<span>${esc(p.hook)}</span>`:''}</li>`).join('')}</ul><div class="case-actions"><a hreflang="ko" href="sourcing-${r.slug}.html#pick=${r.ids.join(',')}">${compare}</a>${mode==='instagram'?`<button type="button" data-fill="${r.category}" data-topic="${esc(r.topic)}" data-ask="${esc(r.ask)}" hidden>${fill}</button>`:''}</div></article>`;
+  return `<article data-pair="${r.ids.join(',')}"><h3>${title}</h3><p>${intro}</p><ul>${r.pair.map(p=>`<li lang="ko"><a data-pid="${p.id}" href="product-${p.id}.html">${esc(p.name)}</a>${lang==='ko'?`<span>${esc(p.hook)}</span>`:''}</li>`).join('')}</ul><div class="case-actions"><a hreflang="ko" href="sourcing-${r.slug}.html#pick=${r.ids.join(',')}">${compare}</a>${mode==='instagram'?`<button type="button" data-fill="${r.category}" data-topic="${esc(lang==='ko'?r.topic:title)}" data-ask="${lang==='ko'?esc(r.ask):''}" hidden>${fill}</button>`:''}</div></article>`;
  }).join('\n')}</div></section>`;
 }
 export function referenceLinks(rows){

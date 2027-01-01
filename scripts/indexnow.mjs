@@ -1,10 +1,11 @@
 import {execFileSync} from 'node:child_process';
+import {instagramFiles} from './instagram-locales.mjs';
 import {sourceFiles} from './sourcing.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const origin = 'https://s2hcorp.com/';
 const key = '5b1ed49791c49684fd67122808c98214';
-const paths = [...sourceFiles,'magazine.html','magazine-food.html','magazine-beauty.html','magazine-living.html','', 'company.html', 'product.html', 'seller.html', 'brand.html', 'brand-partnership.html', 'contact.html', 'seller-guide.html', 'category-guide.html', 'faq.html', 'vendor-guide.html', 'vendor-guide-en.html', 'vendor-guide-zh.html','instagram-sourcing.html','quote-calculator.html','commission-calculator.html'];
+const paths = [...sourceFiles,'magazine.html','magazine-food.html','magazine-beauty.html','magazine-living.html','', 'company.html', 'product.html', 'seller.html', 'brand.html', 'brand-partnership.html', 'contact.html', 'seller-guide.html', 'category-guide.html', 'faq.html', 'vendor-guide.html', 'vendor-guide-en.html', 'vendor-guide-zh.html',...instagramFiles,'quote-calculator.html','commission-calculator.html'];
 // Include the exact public entities from this build after verifying the live sitemap.
 const entities = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(m=>m[1]).filter(s=>s.startsWith(origin+'product-s2h-')||s.startsWith(origin+'showroom-'));
@@ -61,7 +62,7 @@ async function ready() {
       assert.ok((await res.text()).trim()===fs.readFileSync(path,'utf8').trim(),'Waiting for current public copy of '+path);
     }));
   }
-  const samples=[origin+'product.html',origin+'sourcing.html',origin+'sourcing-meals.html',...paths.filter(p=>p.startsWith('vendor-guide')||p.startsWith('magazine')||['instagram-sourcing.html','quote-calculator.html','commission-calculator.html'].includes(p)).map(p=>origin+p),entities.find(u=>u.startsWith(origin+'product-')),entities.find(u=>u.startsWith(origin+'showroom-'))];
+  const samples=[origin+'product.html',origin+'sourcing.html',origin+'sourcing-meals.html',...paths.filter(p=>p.startsWith('vendor-guide')||p.startsWith('magazine')||[...instagramFiles,'quote-calculator.html','commission-calculator.html'].includes(p)).map(p=>origin+p),entities.find(u=>u.startsWith(origin+'product-')),entities.find(u=>u.startsWith(origin+'showroom-'))];
   for(const u of samples.filter(Boolean)){
     const page=await request(u);
     assert.equal(page.status,200);
